@@ -115,6 +115,8 @@
     border-radius: 8px; padding: 6px 12px; cursor: pointer;
   }
   .viewer button:hover { background: rgb(255 255 255 / .2); }
+  .viewer label { display: flex; align-items: center; gap: 8px; color: #8d9dab; }
+  .viewer select { color: inherit; background: #151f27; border-color: #26343f; }
   .viewer .spacer { flex: 1; }
   .viewer .stage { flex: 1; min-height: 0; position: relative; margin: 0 16px 16px; user-select: none; }
   .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; touch-action: none; }
@@ -161,8 +163,9 @@
 <div class="viewer" id="viewer" aria-modal="true" role="dialog" aria-label="Enlarged correction">
   <div class="bar">
     <span class="name" id="v-name"></span>
-    <span class="hint">Hold <kbd>Space</kbd> or press on the image to see the original · <kbd>←</kbd> <kbd>→</kbd> to switch</span>
+    <span class="hint">Hold <kbd>Space</kbd> or press on the image to flicker to the baseline · <kbd>←</kbd> <kbd>→</kbd> to switch</span>
     <span class="spacer"></span>
+    <label>Baseline <select id="v-baseline"></select></label>
     <button id="v-prev" aria-label="Previous">←</button>
     <button id="v-next" aria-label="Next">→</button>
     <button id="v-close">Close</button>
@@ -267,6 +270,7 @@ function onResult({ id, name, ms, buffer }) {
   const tile = job.tiles.get(name);
   paint(tile, job.width, job.height, new Uint8ClampedArray(buffer));
   tile.ms.textContent = `${(ms / 1000).toFixed(1)} s`;
+  if (viewing) fillBaselineMenu();
 }
 
 async function load(file) {
@@ -334,24 +338,44 @@ document.addEventListener("drop", (e) => { e.preventDefault(); if (e.target !== 
 
 // --- viewer --------------------------------------------------------------
 let viewing = null;
-let showingOriginal = false;
+let showingBaseline = false;
+let baseline = "original";  // what holding flickers to; kept across photos while it exists
 
 function readyNames() {
   return [...job.tiles.values()].filter((t) => t.ready).map((t) => t.name);
 }
 
+function displayName(name) {
+  return job.tiles.get(name).approximate ? `${name} (approximate)` : name;
+}
+
+// Rebuilt on every draw and every result, so corrections that finish while
+// the viewer is open become choosable. Only finished tiles are offered.
+function fillBaselineMenu() {
+  const sel = $("v-baseline");
+  const names = readyNames();
+  if (!names.includes(baseline)) baseline = "original";
+  // Rebuilding closes a menu the user has open, so only when the set changed.
+  if ([...sel.options].map((o) => o.value).join() !== names.join()) {
+    sel.replaceChildren(...names.map((n) => new Option(displayName(n), n)));
+  }
+  sel.value = baseline;
+}
+
 function drawViewer() {
-  const name = showingOriginal ? "original" : viewing;
+  fillBaselineMenu();
+  const name = showingBaseline ? baseline : viewing;
   const src = job.tiles.get(name).canvas;
   const dst = $("v-canvas");
   dst.width = src.width; dst.height = src.height;
   dst.getContext("2d").drawImage(src, 0, 0);
-  const label = job.tiles.get(viewing).approximate ? `${viewing} (approximate)` : viewing;
-  $("v-name").textContent = showingOriginal ? `original (holding, ${label})` : label;
+  $("v-name").textContent = showingBaseline
+    ? `${displayName(baseline)} (holding, ${displayName(viewing)})`
+    : displayName(viewing);
 }
 
 function openViewer(name) {
-  viewing = name; showingOriginal = false;
+  viewing = name; showingBaseline = false;
   $("viewer").classList.add("open");
   drawViewer();
   $("v-close").focus();
@@ -367,19 +391,26 @@ function step(delta) {
 }
 
 function hold(on) {
-  if (!viewing || showingOriginal === on) return;
-  showingOriginal = on;
+  if (!viewing || showingBaseline === on) return;
+  showingBaseline = on;
   drawViewer();
 }
 
 $("v-close").addEventListener("click", closeViewer);
 $("v-prev").addEventListener("click", () => step(-1));
 $("v-next").addEventListener("click", () => step(1));
+$("v-baseline").addEventListener("change", (e) => {
+  baseline = e.target.value;
+  // Hand the keyboard back, so Space flickers and arrows step instead of
+  // operating the menu.
+  e.target.blur();
+});
 const vc = $("v-canvas");
 vc.addEventListener("pointerdown", (e) => { vc.setPointerCapture(e.pointerId); hold(true); });
 ["pointerup", "pointercancel"].forEach((ev) => vc.addEventListener(ev, () => hold(false)));
 document.addEventListener("keydown", (e) => {
   if (!viewing) return;
+  if (e.target === $("v-baseline") && e.key !== "Escape") return;  // the menu's own keys
   if (e.key === "Escape") closeViewer();
   else if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "ArrowRight") step(1);
