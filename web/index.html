@@ -45,6 +45,19 @@
   .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
   .drop input { display: none; }
   .drop strong { color: var(--accent); }
+  .samples { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+  .samples .label { color: var(--muted); font-size: .9rem; align-self: center; }
+  .sample {
+    font: inherit; color: var(--muted); background: var(--surface); cursor: pointer;
+    border: 1px solid var(--border); border-radius: 10px; padding: 4px 4px 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: border-color .15s, background .15s;
+  }
+  .sample:hover, .sample:focus-visible { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+  .sample img { display: block; height: 96px; width: auto; border-radius: 6px; }
+  .sample span { font-size: .8rem; }
+  .samples .credit { color: var(--muted); font-size: .8rem; align-self: center; }
+  .samples .credit a { color: var(--accent); }
   label.size { display: flex; align-items: center; gap: 8px; color: var(--muted); }
   select {
     font: inherit; color: var(--text); background: var(--surface);
@@ -135,6 +148,20 @@
     than the library's 1024&nbsp;px, so it differs slightly from the library's output.
   </p>
 
+  <div class="samples" id="samples">
+    <span class="label">Try one:</span>
+    <button class="sample" type="button" data-src="samples/eagle-ray.jpg" title="Spotted eagle ray, by Delia Kulukundis">
+      <img src="samples/eagle-ray.thumb.jpg" alt="Spotted eagle ray over sand, uncorrected"><span>Eagle ray</span>
+    </button>
+    <button class="sample" type="button" data-src="samples/vase-sponge.jpg" title="Azure vase sponge, by Matthew Kulukundis">
+      <img src="samples/vase-sponge.thumb.jpg" alt="Azure vase sponge on a reef, uncorrected"><span>Vase sponge</span>
+    </button>
+    <button class="sample" type="button" data-src="samples/snapper.jpg" title="Snapper over the reef, by Delia Kulukundis">
+      <img src="samples/snapper.thumb.jpg" alt="Snapper over a reef in blue haze, uncorrected"><span>Snapper</span>
+    </button>
+    <span class="credit">Uncorrected originals from <a href="https://mfk.pics/">mfk.pics</a>, 2048&nbsp;px.</span>
+  </div>
+
   <div class="controls">
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
@@ -193,7 +220,7 @@ worker.onmessage = ({ data }) => {
     case "status": setStatus(data.text); break;
     case "ready":
       menu = data.menu;
-      setStatus("Ready. Choose a photo.");
+      setStatus("Ready. Choose a photo, or try a sample.");
       if (pendingFile) { const f = pendingFile; pendingFile = null; load(f); }
       break;
     case "result": onResult(data); break;
@@ -332,6 +359,18 @@ const drop = $("drop");
 ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
 drop.addEventListener("drop", (e) => { e.preventDefault(); load(e.dataTransfer.files[0]); });
+// A sample goes through load() exactly as a chosen file does.
+document.querySelectorAll(".sample").forEach((b) => b.addEventListener("click", async () => {
+  const src = b.dataset.src;
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    load(new File([blob], src.split("/").pop(), { type: blob.type }));
+  } catch (e) {
+    setStatus(`Couldn't fetch the sample ${src}: ${e.message}`, true);
+  }
+}));
 // Dropping anywhere on the page counts; without this the browser navigates to the file.
 document.addEventListener("dragover", (e) => e.preventDefault());
 document.addEventListener("drop", (e) => { e.preventDefault(); if (e.target !== drop && !drop.contains(e.target)) load(e.dataTransfer.files[0]); });

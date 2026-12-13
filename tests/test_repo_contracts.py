@@ -308,6 +308,18 @@ def test_every_file_the_worker_fetches_exists_where_pages_serves_it():
     assert not missing, f"web/worker.js fetches missing file(s): {missing}"
 
 
+
+def test_every_sample_photo_the_page_offers_exists_where_pages_serves_it():
+    """Each sample button's full image and thumbnail, resolved against web/,
+    must be a real file: a missing one shows a broken thumbnail, or fails
+    only when clicked, on the published page."""
+    page = (ROOT / "web" / "index.html").read_text()
+    urls = (re.findall(r'class="sample"[^>]*data-src="([^"]+)"', page)
+            + re.findall(r'<img src="(samples/[^"]+)"', page))
+    assert "samples/eagle-ray.jpg" in urls  # anti-vacuity
+    missing = [u for u in urls if not (ROOT / "web" / u).is_file()]
+    assert not missing, f"web/index.html offers missing sample(s): {missing}"
+
 def test_every_generated_method_has_a_doc():
     """Each method's doc says how it works and cites its primary source."""
     from underwater_color.correct import GENERATED_METHODS

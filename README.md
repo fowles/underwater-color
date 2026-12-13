@@ -90,7 +90,9 @@ Downloads the sha256-pinned DICAM checkpoint into
 ### In the browser
 
 `web/` is a static page: upload a photo and it shows every correction side
-by side. It runs this package's own `correct.py` in
+by side. Three sample photos from [mfk.pics](https://mfk.pics/) (uncorrected
+originals at 2048 px, in `web/samples/`) sit above the upload box for a
+visitor with no photo of their own. It runs this package's own `correct.py` in
 [Pyodide](https://pyodide.org) inside a Web Worker, so the page is not a port:
 its output matches the library's (to within one level, from floating-point
 rounding). `dicam` is the exception. torch has no Pyodide build, so the page
