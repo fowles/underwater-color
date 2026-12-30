@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>Ancuti red compensation as a function of local green</title>
+<rect width="960" height="315" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Red is lifted most where green is strong</text>
+<text x="90.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">red after compensation</text>
+<line x1="90.0" y1="260.0" x2="760.0" y2="260.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="82.0" y="264.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="90.0" y1="210.0" x2="760.0" y2="210.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="214.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="90.0" y1="160.0" x2="760.0" y2="160.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="164.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">80</text>
+<line x1="90.0" y1="110.0" x2="760.0" y2="110.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="114.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">120</text>
+<line x1="90.0" y1="60.0" x2="760.0" y2="60.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="64.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">160</text>
+<text x="90.0" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="258.2" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">64</text>
+<text x="426.3" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">128</text>
+<text x="594.5" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">192</text>
+<text x="760.0" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">255</text>
+<text x="425.0" y="300.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">the pixel's green (0–255)</text>
+<path d="M90.0 257.5L760.0 113.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="760.0" cy="113.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="772.0" y="117.2" font-size="13" fill="#191919" text-anchor="start" font-weight="400">trunkfish, red 2</text>
+<path d="M90.0 98.1L760.0 96.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="760.0" cy="96.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="772.0" y="100.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">filefish, red 129</text>
+<text x="153.1" y="253.8" font-size="13" fill="#666666" text-anchor="start" font-weight="400">where green is dark, red stays dark</text>
+</svg>

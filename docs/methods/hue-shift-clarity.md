@@ -14,11 +14,37 @@ picked as favorite 24 times, ahead of hue-shift's 73% and 4.
 3. **Clarity.** An unsharp mask on L with a wide Gaussian (σ = 1/60 of the
    long side, about 20 px at 1200 px) at strength 0.35:
    `L' = L + 0.35 · gate · (L − blur(L))`.
+
+   ![Lightness along a line across the trunkfish. Where the photo is brighter than its local average, the result is brighter still; where it is darker, darker still. On flat sand at the right, all three lines nearly meet.](figures/hue-shift-clarity-profile.svg)
+
 4. **Texture gate.** Measure fine-detail energy (|L − a σ ≈ 1/600 blur of
    L|, pooled over the same wide window) and ramp the gate from 0 at 0.4 to 1
    at 1.2. Flat water, faint 8-bit banding and backscatter get no clarity,
    which keeps them from sharpening into visible contour rings. Textured reef
    and subjects get the full amount.
+
+   ![The gate against fine-detail energy: 0 up to 0.4, rising to 1 at 1.2. Half of the trunkfish photo and nearly all of the filefish photo is at full strength.](figures/hue-shift-clarity-gate.svg)
+
+**Very red-starved.** The gate is black over the smooth sand behind the
+trunkfish and white over the fish and rock, so only those gain contrast. The
+spots and the shell's plates stand out more, and the color is unchanged:
+
+![The trunkfish after hue-shift, the gate as a black and white map, and the clarity result.](figures/hue-shift-clarity-trunkfish.jpg)
+![Left to right: hue-shift, gate (white is full), hue-shift-clarity.](figures/hue-shift-clarity-labels.svg)
+![Close-up of the trunkfish. With clarity, the blacks are deeper and the white spots are brighter.](figures/hue-shift-clarity-trunkfish-closeup.jpg)
+![Left: hue-shift. Right: hue-shift-clarity.](figures/hue-shift-clarity-closeup-labels.svg)
+
+**Plenty of red.** Nearly all of the filefish photo is textured, so the gate is
+open everywhere except the pale, smooth background in the top right corner:
+
+![The filefish after hue-shift, a gate that is almost entirely white, and the clarity result.](figures/hue-shift-clarity-filefish.jpg)
+![Left to right: hue-shift, gate (white is full), hue-shift-clarity.](figures/hue-shift-clarity-labels.svg)
+![Close-up of the filefish's head. With clarity, the soft corals behind it separate more clearly.](figures/hue-shift-clarity-filefish-closeup.jpg)
+![Left: hue-shift. Right: hue-shift-clarity.](figures/hue-shift-clarity-closeup-labels.svg)
+
+*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
+figures are made by running this library on the full-size photos, with
+[`figures/draw.py`](figures/draw.py).*
 
 ## Source
 

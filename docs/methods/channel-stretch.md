@@ -16,6 +16,32 @@ sensor and compression noise, so stretching it to full range would turn
 ±1 level of noise into heavy red speckle. The cap stops this, at the cost of
 leaving very red-starved photos still somewhat blue.
 
+![Gain against the levels a channel spans. The gain rises as the span shrinks, then stays flat at 6× below about 43 levels. The trunkfish's red sits on the flat part, and the filefish's red is at 1.2×.](figures/channel-stretch-gain.svg)
+
+**Very red-starved.** The trunkfish's red spans only 11 levels, so filling the
+range would take 23×. The cap holds it to 6×, and red still covers only
+about the bottom quarter. The photo gains contrast but stays cyan:
+
+![The trunkfish photo as shot and after channel-stretch: more contrast, but still cyan.](figures/channel-stretch-trunkfish.jpg)
+![Channel histograms before and after. Green and blue fill the range; red still covers only the bottom quarter.](figures/channel-stretch-trunkfish-steps.svg)
+
+Here is why the cap exists, in a close-up of the dark rock on the left. Without
+it, red's noise turns into speckle:
+
+![A close-up of dark rock three times. The original and the capped result are smooth; the uncapped result is covered in red speckle.](figures/channel-stretch-cap.jpg)
+![Left to right: original, with the cap, without it.](figures/channel-stretch-cap-labels.svg)
+
+**Plenty of red.** All three of the filefish's channels are already wide, so
+each needs only about 1.2×. The cap never comes into it, and the result is a
+clean increase in contrast:
+
+![The filefish photo as shot and after channel-stretch, with deeper blacks and richer orange.](figures/channel-stretch-filefish.jpg)
+![Channel histograms before and after. All three channels start wide and end up filling the range.](figures/channel-stretch-filefish-steps.svg)
+
+*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
+figures are made by running this library on the full-size photos, with
+[`figures/draw.py`](figures/draw.py).*
+
 It has a clip-wide closed form (ffmpeg `colorlevels`), so it is one of the
 two methods offered for video.
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>channel-stretch gain as a function of channel span</title>
+<rect width="960" height="315" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">The narrower the channel, the bigger the gain, up to the cap</text>
+<text x="90.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">gain</text>
+<line x1="90.0" y1="260.0" x2="900.0" y2="260.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="82.0" y="264.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0×</text>
+<line x1="90.0" y1="220.0" x2="900.0" y2="220.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="224.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">2×</text>
+<line x1="90.0" y1="180.0" x2="900.0" y2="180.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="184.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">4×</text>
+<line x1="90.0" y1="140.0" x2="900.0" y2="140.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="144.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">6×</text>
+<line x1="90.0" y1="100.0" x2="900.0" y2="100.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="104.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">8×</text>
+<line x1="90.0" y1="60.0" x2="900.0" y2="60.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="64.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">10×</text>
+<text x="90.0" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="248.8" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="407.6" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="566.5" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">150</text>
+<text x="725.3" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<text x="900.0" y="280.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">255</text>
+<text x="495.0" y="300.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">levels the channel spans (0.5th to 99.5th percentile)</text>
+<path d="M171.0 60.0L172.9 64.5L174.7 68.8L176.6 72.9L178.4 76.8L180.3 80.6L182.2 84.2L184.0 87.7L185.9 91.1L187.8 94.3L189.6 97.4L191.5 100.4L193.3 103.2L195.2 106.0L197.1 108.7L198.9 111.3L200.8 113.8L202.7 116.2L204.5 118.5L206.4 120.8L208.2 123.0L210.1 125.1L212.0 127.2L213.8 129.2L215.7 131.1L217.6 133.0L219.4 134.8L221.3 136.6L223.1 138.3L225.0 140.0" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="194.8" y="80.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">without the cap</text>
+<path d="M90.0 140.0L225.0 140.0L233.5 147.1L242.1 153.5L250.6 159.1L259.2 164.2L267.7 168.8L276.3 173.0L284.8 176.8L293.4 180.3L301.9 183.5L310.4 186.5L319.0 189.3L327.5 191.8L336.1 194.2L344.6 196.4L353.2 198.4L361.7 200.4L370.3 202.2L378.8 203.9L387.3 205.5L395.9 207.0L404.4 208.5L413.0 209.8L421.5 211.1L430.1 212.4L438.6 213.5L447.2 214.6L455.7 215.7L464.2 216.7L472.8 217.7L481.3 218.6L489.9 219.5L498.4 220.3L507.0 221.1L515.5 221.9L524.1 222.7L532.6 223.4L541.1 224.1L549.7 224.8L558.2 225.4L566.8 226.0L575.3 226.6L583.9 227.2L592.4 227.8L600.9 228.3L609.5 228.8L618.0 229.3L626.6 229.8L635.1 230.3L643.7 230.7L652.2 231.2L660.8 231.6L669.3 232.0L677.8 232.4L686.4 232.8L694.9 233.2L703.5 233.6L712.0 234.0L720.6 234.3L729.1 234.7L737.7 235.0L746.2 235.3L754.7 235.6L763.3 235.9L771.8 236.2L780.4 236.5L788.9 236.8L797.5 237.1L806.0 237.4L814.6 237.6L823.1 237.9L831.6 238.2L840.2 238.4L848.7 238.6L857.3 238.9L865.8 239.1L874.4 239.3L882.9 239.6L891.5 239.8L900.0 240.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="124.9" cy="140.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="118.9" y="164.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish red, 6.0×</text>
+<circle cx="766.6" cy="236.1" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="760.6" y="223.1" font-size="13" fill="#191919" text-anchor="start" font-weight="600">filefish red, 1.2×</text>
+</svg>

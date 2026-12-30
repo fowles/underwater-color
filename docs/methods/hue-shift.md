@@ -50,9 +50,8 @@ the stretch adds some contrast:
 ![The dial's arrow has moved only 29° and still points near red. R′ = 0.99·R + 0.23·G − 0.23·B. All three channels cover nearly the full range from the start.](figures/hue-shift-filefish-steps.svg)
 
 *Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are drawn from the library's own constants and code by
-[`figures/hue_shift.py`](figures/hue_shift.py), and the histograms are measured
-on the full-size photos.*
+figures are made by running this library on the full-size photos, with
+[`figures/draw.py`](figures/draw.py).*
 
 Red is *synthesised* from green and blue rather than amplified, so unlike
 [channel-stretch](channel-stretch.md) it needs no gain cap and stays much

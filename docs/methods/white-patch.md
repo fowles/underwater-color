@@ -25,6 +25,26 @@ When nothing in the frame is actually white, as with a blue-water background
 and no bright subject, the result is pushed toward whatever the brightest
 region happens to be.
 
+![Each channel's 99th percentile in linear light, with a dashed line at white. For the trunkfish, red is close to 0 and needs 412×, green 1.64×, blue 1×. For the filefish, all three need between 1.04× and 1.10×.](figures/white-patch-gains.svg)
+
+**Very red-starved.** Even the brightest red in the trunkfish photo is close
+to black, so white-patch gives it 412×. The sand comes out white, but the rock
+goes green, the shadows go red, and the close-up is mostly amplified noise:
+
+![The trunkfish photo, then the white-patch result with white sand, green rock, and red shadows, then a close-up of dark rock covered in red speckle.](figures/white-patch-trunkfish.jpg)
+![Left to right: original, white-patch, close-up of the result.](figures/white-patch-labels.svg)
+
+**Plenty of red.** The filefish photo has bright sand behind the fish, which
+is just what the method assumes. All three gains are at most 1.1×, so the
+photo gets slightly brighter and little else changes:
+
+![The filefish photo, a slightly brighter white-patch result, and a clean close-up.](figures/white-patch-filefish.jpg)
+![Left to right: original, white-patch, close-up of the result.](figures/white-patch-labels.svg)
+
+*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
+figures are made by running this library on the full-size photos, with
+[`figures/draw.py`](figures/draw.py).*
+
 It is photo-only and never in `DEFAULT_VARIANTS`. When photogen used it, it
 was approved in 15% of the photos where it was shown (0% on noise-prone
 frames) across 141 consensus labels, and it was never the only approved

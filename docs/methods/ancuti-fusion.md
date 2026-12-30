@@ -11,6 +11,9 @@ pixel by pixel wherever each one looks better.
    `Rc = R + α · (mean(G) − mean(R)) · (1 − R) · G`.
    The `(1 − R) · G` factor matters: dark shadows, whose red is only noise,
    are barely touched instead of being amplified into red speckle.
+
+   ![Red after compensation against the pixel's green, for a pixel with each photo's average red. For the trunkfish it climbs from 2 to about 118 as green rises. For the filefish it stays near 130.](figures/ancuti-fusion-lift.svg)
+
 2. **White balance.** Gray-world illuminant estimate in linear RGB,
    excluding the top and bottom 5% of pixels.
 3. **Two inputs.** A sharpened copy (unsharp mask, σ = 20) and a gamma-2
@@ -19,6 +22,29 @@ pixel by pixel wherever each one looks better.
    saliency.
 5. **Multi-scale fusion.** Blend the inputs using a 5-level Laplacian
    pyramid of each input and a Gaussian pyramid of its normalized weight.
+
+**Very red-starved.** Compensation and white balance (steps 1 and 2) do most of
+the work here, taking the trunkfish photo from cyan to nearly gray. The weight
+map shows where the sharpened copy counts for more. It is mostly mid-gray, so
+the result is close to an even blend, and the gamma copy leaves it darker than
+the white-balanced photo:
+
+![The trunkfish photo as shot, white balanced to gray and olive, and sharpened.](figures/ancuti-fusion-trunkfish-inputs.jpg)
+![Left to right: original, step 2 white balanced, step 3a sharpened.](figures/ancuti-fusion-inputs-labels.svg)
+![The dark gamma copy, a mostly gray weight map that is brighter along edges, and the fused result.](figures/ancuti-fusion-trunkfish-fused.jpg)
+![Left to right: step 3b gamma 2, step 4 weight (white favors 3a), step 5 fused.](figures/ancuti-fusion-fused-labels.svg)
+
+**Plenty of red.** The filefish photo's channels already agree, so steps 1 and
+2 barely change it. What the method adds is contrast and a darker overall look:
+
+![The filefish photo as shot, white balanced with little change, and sharpened.](figures/ancuti-fusion-filefish-inputs.jpg)
+![Left to right: original, step 2 white balanced, step 3a sharpened.](figures/ancuti-fusion-inputs-labels.svg)
+![The dark gamma copy, the weight map, and the fused result, darker and with more contrast than the original.](figures/ancuti-fusion-filefish-fused.jpg)
+![Left to right: step 3b gamma 2, step 4 weight (white favors 3a), step 5 fused.](figures/ancuti-fusion-fused-labels.svg)
+
+*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
+figures are made by running this library on the full-size photos, with
+[`figures/draw.py`](figures/draw.py).*
 
 ## Source
 
