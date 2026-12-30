@@ -214,6 +214,10 @@ def measure(arr: np.ndarray) -> dict:
             name: {"span": [float(los[k]), float(his[k])],
                    "counts": np.bincount(frame[..., k].ravel(), minlength=256).tolist()}
             for k, (name, _) in enumerate(CHANNELS)}
+    _, los, his = correct.hue_shift_params(arr)
+    for k, (name, _) in enumerate(CHANNELS):
+        # What the stretch really used: measured before red was rounded.
+        frames["red rebuilt"][name]["span"] = [float(los[k]), float(his[k])]
     return {"size": [arr.shape[1], arr.shape[0]],
             "mean_red": float(arr[..., 0].mean()), "stages": frames}
 
@@ -234,7 +238,7 @@ def measure_originals(paths: dict[str, str]) -> None:
 def stages(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """The frame as shot, after the red row, and after the stretch."""
     row, _, _ = correct.hue_shift_params(arr)
-    return arr, correct._mix_red(arr, row).astype(np.uint8), correct.hue_shift(arr)
+    return arr, np.rint(correct._mix_red(arr, row)).astype(np.uint8), correct.hue_shift(arr)
 
 
 def dial(heading: str, photo: dict) -> list[str]:
@@ -252,6 +256,20 @@ def dial(heading: str, photo: dict) -> list[str]:
             text(190, 52, f"{heading}: mean red {m:.0f}", size=16, fill=INK, weight=600),
             text(190, 88, f"h = {h:.0f}°", size=26, fill=INK, weight=600),
             text(190, 116, equation, size=15, fill=INK)]
+
+
+def spread(counts: list[int], lo: float, hi: float) -> np.ndarray:
+    """64-bin histogram of ``counts`` after [lo, hi] is stretched to [0, 255],
+    each level drawn across the width it was stretched to.
+
+    Binning the stretched pixels themselves zigzags: their levels are 255 /
+    (hi - lo) apart, so neighboring bins catch different numbers of them. That
+    pattern belongs to the bin width, not to the photo."""
+    edges = (np.arange(257) - 0.5 - lo) * (255.0 / (hi - lo))
+    total = np.concatenate([[0], np.cumsum(counts)])
+    at = np.interp(np.linspace(-0.5, 255.5, 65), edges, total)
+    at[0], at[-1] = 0, total[-1]  # what the stretch clips lands in the end bins
+    return np.diff(at)
 
 
 def histograms(heading: str, photo: dict) -> str:
@@ -272,7 +290,11 @@ def histograms(heading: str, photo: dict) -> str:
         out.append(line(px(0), bottom, px(255), bottom, AXIS))
         for k, (name, color) in enumerate(CHANNELS):
             channel = photo["stages"][stage][name]
-            counts = np.reshape(channel["counts"], (64, 4)).sum(axis=1)
+            if stage == "stretched":
+                rebuilt = photo["stages"]["red rebuilt"][name]
+                counts = spread(rebuilt["counts"], *rebuilt["span"])
+            else:
+                counts = np.reshape(channel["counts"], (64, 4)).sum(axis=1)
             lo, hi = channel["span"]
             # Each curve is scaled to its own peak: the figure is about where
             # a channel sits, not how many pixels share a level.
@@ -290,7 +312,11 @@ def histograms(heading: str, photo: dict) -> str:
                     f"Bars: each channel from its {lo_pct}th to its {hi_pct}th "
                     "percentile. Curves are each scaled to their own peak. "
                     f"Measured at {width} × {height}."))
-    return svg(483, f"{heading}: rotation angle and channel histograms", out)
+    out.append(text(18, bottom + 130,
+                    "Stretched curves draw each 8-bit level across the width it "
+                    "was stretched to; the stretched photo itself has gaps "
+                    "between levels."))
+    return svg(501, f"{heading}: rotation angle and channel histograms", out)
 
 
 def strip(frames: tuple[np.ndarray, ...]) -> Image.Image:

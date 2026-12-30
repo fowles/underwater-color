@@ -62,3 +62,26 @@ def test_the_measured_photos_still_match_the_code():
             replayed = np.bincount(correct.hue_shift(arr)[..., 1].ravel(), minlength=256)
             assert np.array_equal(replayed, after), (
                 "measure the originals again: see docs/methods/figures/hue_shift.py")
+
+
+def test_spreading_levels_moves_no_pixels():
+    """The stretched curves are drawn with each level spread over its new
+    width. That may only fill gaps: no stretch changes nothing, and a real
+    stretch keeps every pixel, within one level of where the code puts it."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hue_shift_figures", SCRIPT)
+    fig = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fig)
+
+    counts = np.random.default_rng(3).integers(0, 1000, 256)
+    assert np.allclose(fig.spread(counts, 0, 255), counts.reshape(64, 4).sum(axis=1))
+    for photo in fig.measured().values():
+        for name in "RGB":
+            rebuilt = photo["stages"]["red rebuilt"][name]
+            drawn = fig.spread(rebuilt["counts"], *rebuilt["span"])
+            real = np.reshape(photo["stages"]["stretched"][name]["counts"], (64, 4)).sum(axis=1)
+            assert np.isclose(drawn.sum(), real.sum())
+            # mean distance pixels were moved, in levels
+            moved = np.abs(np.cumsum(drawn - real)).sum() * 4 / real.sum()
+            assert moved < 1, (name, moved)
