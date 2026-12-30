@@ -19,7 +19,9 @@ from PIL import Image
 from underwater_color import correct
 
 HERE = Path(__file__).resolve().parent
-SAMPLE = HERE.parents[2] / "web" / "samples" / "snapper.jpg"
+# (name, heading): one frame near each end of the table.
+EXAMPLES = (("trunkfish", "Very red-starved"),
+            ("filefish", "Plenty of red"))
 
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 RED, GREEN, BLUE = "#ec4647", "#008a17", "#257de0"
@@ -77,26 +79,32 @@ def arrow(cx: float, cy: float, angle: float, length: float, color: str) -> str:
             + f'<polygon points="{head}" fill="{color}"/>')
 
 
+def hue_circle(cx: float, cy: float, radius: float, *,
+               labels: bool = True) -> list[str]:
+    """The six primaries and secondaries at their angles in the YIQ plane."""
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{AXIS}"/>']
+    hues = (("red", (1, 0, 0), RED), ("yellow", (1, 1, 0), "#f2a600"),
+            ("green", (0, 1, 0), GREEN), ("cyan", (0, 1, 1), "#00b8c4"),
+            ("blue", (0, 0, 1), BLUE), ("magenta", (1, 0, 1), "#d94fc4"))
+    for name, rgb, color in hues:
+        i, q = IQ @ np.array(rgb, dtype=float)
+        theta = math.atan2(q, i)
+        ux, uy = math.cos(theta), -math.sin(theta)
+        out.append(dot(cx + ux * radius, cy + uy * radius, color, 8 if labels else 6))
+        if labels:
+            anchor = "start" if ux > 0.2 else ("end" if ux < -0.2 else "middle")
+            out.append(text(cx + ux * (radius + 17), cy + uy * (radius + 17) + 4,
+                            name, fill=INK, anchor=anchor))
+    return out
+
+
 def rotation() -> str:
     """Left: which hues feed red as h grows. Right: the resulting weights."""
     out = [text(30, 30, "Which hues feed red", size=16, fill=INK, weight=600),
            text(30, 50, "Hue circle (YIQ chroma plane). Hues near the arrow add to R′,"),
            text(30, 67, "hues on the far side subtract from it.")]
     cx, cy, radius = 235.0, 252.0, 125.0
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" '
-               f'stroke="{AXIS}"/>')
-    hues = (("red", (1, 0, 0), RED), ("yellow", (1, 1, 0), "#f2a600"),
-            ("green", (0, 1, 0), GREEN), ("cyan", (0, 1, 1), "#00b8c4"),
-            ("blue", (0, 0, 1), BLUE), ("magenta", (1, 0, 1), "#d94fc4"))
-    for name, rgb, color in hues:
-        i, q = IQ @ np.array(rgb, dtype=float)
-        angle = math.atan2(q, i)
-        x, y = cx + math.cos(angle) * radius, cy - math.sin(angle) * radius
-        out.append(dot(x, y, color, 8))
-        lx, ly = cx + math.cos(angle) * (radius + 17), cy - math.sin(angle) * (radius + 17)
-        anchor = "start" if math.cos(angle) > 0.2 else (
-            "end" if math.cos(angle) < -0.2 else "middle")
-        out.append(text(lx, ly + 4, name, fill=INK, anchor=anchor))
+    out += hue_circle(cx, cy, radius)
 
     # Rotating the colors by +h is the same as turning the readout by -h.
     start = math.atan2(RED_READOUT[1], RED_READOUT[0])
@@ -166,33 +174,64 @@ def angle() -> str:
     # np.interp clamps past the last knot.
     out.append(path([(px(m), py(h)) for m, h in [*knots, (160, knots[-1][1])]], BLUE))
     out += [dot(px(m), py(h), BLUE) for m, h in knots]
-    out += [text(px(20), py(77) + 28, "red-starved: green rebuilds red", fill=INK),
-            text(px(136), py(20) + 24, "already red: small rotation", fill=INK,
+    out += [text(px(20), py(77) + 28, "red-starved: green rebuilds red"),
+            text(px(136), py(20) + 24, "already red: small rotation",
                  anchor="middle")]
+    for name, _ in EXAMPLES:
+        m = mean_red(load(name))
+        h = correct._hue_shift_angle(m)
+        out.append(dot(px(m), py(h), INK, 7))
+        out.append(text(px(m) + 12, py(h) - 8, f"{name}, {h:.0f}°", fill=INK,
+                        weight=600))
     return svg(315, "Hue rotation angle as a function of mean red", out)
 
 
-def stages() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """The sample frame as shot, after the red row, and after the stretch."""
-    with Image.open(SAMPLE) as im:
-        arr = np.asarray(im.convert("RGB"))
+def load(name: str) -> np.ndarray:
+    with Image.open(HERE / "samples" / f"{name}.jpg") as im:
+        return np.asarray(im.convert("RGB"))
+
+
+def mean_red(arr: np.ndarray) -> float:
+    return float(arr[..., 0].mean())
+
+
+def stages(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The frame as shot, after the red row, and after the stretch."""
     row, _, _ = correct.hue_shift_params(arr)
     return arr, correct._mix_red(arr, row).astype(np.uint8), correct.hue_shift(arr)
 
 
-def histograms(frames: tuple[np.ndarray, ...]) -> str:
-    """Per-channel histograms of each stage, with the percentile span below."""
+def dial(heading: str, arr: np.ndarray) -> list[str]:
+    """The frame's own angle, on a small copy of the hue circle."""
+    m = mean_red(arr)
+    h = correct._hue_shift_angle(m)
+    a, b, c = correct._hue_shift_row(h)
+    cx, cy = 88.0, 84.0
+    start = math.atan2(RED_READOUT[1], RED_READOUT[0])
+    equation = f"R′ = {a:.2f}·R + {b:.2f}·G − {abs(c):.2f}·B"
+    assert b > 0 > c  # the signs written into the equation
+    return [*hue_circle(cx, cy, 62, labels=False),
+            arrow(cx, cy, start, 50, AXIS),
+            arrow(cx, cy, start - math.radians(h), 50, INK), dot(cx, cy, INK, 4),
+            text(190, 52, f"{heading}: mean red {m:.0f}", size=16, fill=INK, weight=600),
+            text(190, 88, f"h = {h:.0f}°", size=26, fill=INK, weight=600),
+            text(190, 116, equation, size=15, fill=INK)]
+
+
+def histograms(heading: str, frames: tuple[np.ndarray, ...]) -> str:
+    """The frame's angle, then per-channel histograms of each stage with the
+    percentile span below."""
     titles = ("Original", "1. Red rebuilt", "3. Stretched")
     lo_pct, hi_pct = correct.HUE_SHIFT_LOW_PCT, correct.HUE_SHIFT_HIGH_PCT
-    panel, gap, top, bottom = 296.0, 36.0, 48.0, 190.0
-    out = []
+    panel, gap, top, bottom = 296.0, 36.0, 216.0, 358.0
+    out = dial(heading, frames[0])
     for n, (title, frame) in enumerate(zip(titles, frames)):
         left = n * (panel + gap)
 
         def px(v: float) -> float:
             return left + 18 + v / 255 * (panel - 36)
 
-        out.append(text(px(0), 26, title, size=16, fill=INK, weight=600))
+        out.append(text(px(0), top - 22, title, size=16, fill=INK, weight=600))
         out.append(line(px(0), bottom, px(255), bottom, AXIS))
         los, his = correct._percentile_bounds(frame, lo_pct, hi_pct)
         for k, (name, color) in enumerate(CHANNELS):
@@ -212,7 +251,7 @@ def histograms(frames: tuple[np.ndarray, ...]) -> str:
     out.append(text(18, bottom + 112,
                     f"Bars: each channel from its {lo_pct}th to its {hi_pct}th "
                     "percentile. Curves are each scaled to their own peak."))
-    return svg(315, "Channel histograms before, during, and after hue-shift", out)
+    return svg(483, f"{heading}: rotation angle and channel histograms", out)
 
 
 def strip(frames: tuple[np.ndarray, ...]) -> Image.Image:
@@ -228,11 +267,13 @@ def strip(frames: tuple[np.ndarray, ...]) -> Image.Image:
 
 def main(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    frames = stages()
     (out_dir / "hue-shift-rotation.svg").write_text(rotation(), encoding="utf-8")
     (out_dir / "hue-shift-angle.svg").write_text(angle(), encoding="utf-8")
-    (out_dir / "hue-shift-histograms.svg").write_text(histograms(frames), encoding="utf-8")
-    strip(frames).save(out_dir / "hue-shift-stages.jpg", quality=88)
+    for name, heading in EXAMPLES:
+        frames = stages(load(name))
+        strip(frames).save(out_dir / f"hue-shift-{name}-stages.jpg", quality=88)
+        (out_dir / f"hue-shift-{name}-steps.svg").write_text(
+            histograms(heading, frames), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -26,21 +26,32 @@ form for video.
    mean red (`HUE_SHIFT_MEAN_RED` → `HUE_SHIFT_ANGLES`): about 90° for a
    red-starved frame, down to about 20° for one that already has red.
 
-   ![The rotation angle against the frame's mean red: 92° at 0, a plateau near 77° from 15 to 55, then a fall to 20° at 140 and above.](figures/hue-shift-angle.svg)
+   ![The rotation angle against the frame's mean red: 92° at 0, a plateau near 77° from 15 to 55, then a fall to 20° at 140 and above. The two example photos below are marked: trunkfish at 90° and filefish at 29°.](figures/hue-shift-angle.svg)
 
 3. **Stretch.** Map each channel's 0.4th / 99.9th percentile (measured after
    step 1) to 0 / 255.
 
-Here is one frame going through it (mean red about 45, so `h` is about 76°).
-Rebuilding red barely changes how the photo looks, but it gives red a wider
-spread of levels, borrowed from green. The stretch then lines the three
-channels up, and the color appears:
+Here are two frames from opposite ends of the table. In each set, the photos
+and histograms run left to right: as shot, after step 1, and after step 3. The
+dial shows the frame's own angle.
 
-![The same reef photo three times: as shot, flat and blue; after red is rebuilt, almost the same; and after the stretch, with brown coral and pale water.](figures/hue-shift-stages.jpg)
-![Histograms of the three photos above. As shot, red, green, and blue sit in separate narrow bands. Rebuilding red widens the red band. After the stretch, all three span the full 0 to 255 range.](figures/hue-shift-histograms.svg)
+**Very red-starved.** This frame has almost no red (mean 3 of 255), so `h` is
+90° and the new red is mostly green. Step 1 gives red a real spread of levels
+to work with, and the stretch turns that into neutral sand and warm rock:
 
-*Photo: Delia Kulukundis. The figures are drawn from the library's own
-constants and code by [`figures/hue_shift.py`](figures/hue_shift.py).*
+![A smooth trunkfish over rock and sand, three times: as shot, everything is cyan; after red is rebuilt, a softer blue; after the stretch, white sand and brown rock.](figures/hue-shift-trunkfish-stages.jpg)
+![The dial's arrow has swung 90°, from red to between yellow and green. R′ = 0.46·R + 0.92·G − 0.38·B. Red starts squeezed against 0, spreads to about 100 when rebuilt, and fills the full range after the stretch.](figures/hue-shift-trunkfish-steps.svg)
+
+**Plenty of red.** Here red already matches green and blue (mean 130), so `h`
+is only 29° and the new red is nearly the old one. Step 1 changes little, and
+the stretch adds some contrast:
+
+![An orange filefish among soft corals, three times. The first two look almost the same; the third has deeper orange and more contrast.](figures/hue-shift-filefish-stages.jpg)
+![The dial's arrow has moved only 29° and still points near red. R′ = 0.99·R + 0.23·G − 0.22·B. All three channels cover nearly the full range from the start.](figures/hue-shift-filefish-steps.svg)
+
+*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
+figures are drawn from the library's own constants and code by
+[`figures/hue_shift.py`](figures/hue_shift.py).*
 
 Red is *synthesised* from green and blue rather than amplified, so unlike
 [channel-stretch](channel-stretch.md) it needs no gain cap and stays much
