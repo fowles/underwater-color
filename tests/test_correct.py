@@ -388,8 +388,40 @@ def test_hue_shift_params_agree_with_hue_shift():
     f = arr.astype(np.float32)
     r1 = np.clip(row[0] * f[..., 0] + row[1] * f[..., 1] + row[2] * f[..., 2], 0, 255)
     mixed = np.stack([r1, f[..., 1], f[..., 2]], axis=-1)
-    expected = np.clip((mixed - los) * (255.0 / (his - los)), 0, 255).astype(np.uint8)
-    assert np.array_equal(hue_shift(arr), expected)
+    exact = np.clip((mixed - los) * (255.0 / (his - los)), 0, 255)
+    assert np.array_equal(hue_shift(arr), np.rint(exact).astype(np.uint8))
+
+
+def test_hue_shift_rounds_rather_than_truncates():
+    """Truncating the stretched value darkens every photo by about half a
+    level on average; rounding leaves no bias."""
+    from underwater_color.correct import _mix_red, hue_shift, hue_shift_params
+
+    arr = np.random.default_rng(5).integers(20, 180, size=(96, 96, 3), dtype=np.uint8)
+    row, los, his = hue_shift_params(arr)
+    exact = np.clip((_mix_red(arr, row) - los) * (255.0 / (his - los)), 0, 255)
+    error = hue_shift(arr) - exact
+    assert np.abs(error).max() <= 0.501
+    assert abs(error.mean()) < 0.02
+
+
+def test_clarity_works_from_the_unrounded_hue_shift():
+    """Clarity amplifies local differences, so it must not start from values
+    already rounded to 8 bits: that error would be amplified with them."""
+    import cv2
+    from underwater_color.correct import _ClarityPrep, _mix_red, hue_shift, hue_shift_params
+
+    arr = np.random.default_rng(6).integers(20, 180, size=(96, 96, 3), dtype=np.uint8)
+    row, los, his = hue_shift_params(arr)
+    exact = np.clip((_mix_red(arr, row) - los) * (255.0 / (his - los)), 0, 255)
+
+    def lab(rgb):
+        return cv2.cvtColor(rgb.astype(np.float32) / 255.0, cv2.COLOR_RGB2LAB)
+
+    got = _ClarityPrep(arr).lab
+    assert np.abs(got - lab(exact)).max() < 0.01
+    # anti-vacuity: the rounded frame really is distinguishable at that bound
+    assert np.abs(got - lab(hue_shift(arr))).max() > 0.05
 
 
 def test_hue_shift_registered_next_to_channel_stretch():

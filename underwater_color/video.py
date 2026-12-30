@@ -161,7 +161,9 @@ def hue_shift_filter(row, los, his) -> str:
     ``colorlevels`` stretch of [lo, hi] -> [0, 255] per channel. Like
     levels_filter, the parameters are estimated once from sampled frames and
     frozen for the whole clip — never re-estimated per frame. The mixer clips
-    to [0, 255] before the levels stage, matching correct._mix_red.
+    to [0, 255] before the levels stage, matching correct._mix_red. ffmpeg
+    truncates where correct.hue_shift rounds, so a clip sits up to about one
+    level darker than the same frame as a still.
     """
     a, b, c = (float(v) for v in row)
     mixer = ("colorchannelmixer="

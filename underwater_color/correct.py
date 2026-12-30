@@ -176,13 +176,19 @@ def hue_shift_params(arr: np.ndarray) -> tuple[tuple[float, float, float],
     return row, los, his
 
 
+def _hue_shift_exact(arr: np.ndarray) -> np.ndarray:
+    """hue_shift before it is rounded to 8 bits: float32 in [0, 255]. For a
+    caller that goes on computing, so rounding happens once, at its end."""
+    row, los, his = hue_shift_params(arr)
+    out = (_mix_red(arr, row) - los) * (255.0 / (his - los))
+    return np.clip(out, 0, 255).astype(np.float32)
+
+
 def hue_shift(arr: np.ndarray) -> np.ndarray:
     """Red rebuilt as a luma-axis rotation of the red primary (angle from the
     frame's mean red), then a per-channel [HUE_SHIFT_LOW_PCT,
     HUE_SHIFT_HIGH_PCT] -> [0, 255] stretch. uint8 in/out."""
-    row, los, his = hue_shift_params(arr)
-    out = (_mix_red(arr, row) - los) * (255.0 / (his - los))
-    return np.clip(out, 0, 255).astype(np.uint8)
+    return np.rint(_hue_shift_exact(arr)).astype(np.uint8)
 
 
 # --- hue-shift-clarity -------------------------------------------------------
@@ -237,8 +243,7 @@ class _ClarityPrep:
     differ only in what they multiply into ``texture`` before ``finish``."""
 
     def __init__(self, arr: np.ndarray):
-        base = hue_shift(arr)
-        self.lab = cv2.cvtColor(base.astype(np.float32) / 255.0, cv2.COLOR_RGB2LAB)
+        self.lab = cv2.cvtColor(_hue_shift_exact(arr) / 255.0, cv2.COLOR_RGB2LAB)
         self.L = np.ascontiguousarray(self.lab[..., 0])          # 0-100
         h, w = self.L.shape
         long = max(h, w)

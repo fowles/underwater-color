@@ -103,6 +103,10 @@ web page links each tile to its doc on GitHub (so it renders).
 - **`_mix_red` clips before the stretch**, exactly as ffmpeg's
   `colorchannelmixer` clips before `colorlevels`, so the photo and video paths
   agree on the same pixels.
+- **`hue_shift` rounds to 8 bits once, at the very end.** Truncating darkened
+  every photo by half a level (`test_hue_shift_rounds_rather_than_truncates`),
+  and the clarity variants start from `_hue_shift_exact`, not from rounded
+  output (`test_clarity_works_from_the_unrounded_hue_shift`).
 - **Video bakes ONE frozen filter per clip**, its parameters estimated from 12
   sampled frames and then held for the clip's whole length. Per-frame
   estimation breathes — the color visibly pulses shot to shot.
