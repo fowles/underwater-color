@@ -570,3 +570,43 @@ def test_hue_shift_clarity_near_registered_after_clarity_and_photo_only():
 
 def test_video_capable_subset():
     assert correct.VIDEO_CAPABLE == ("channel-stretch", "hue-shift")
+
+
+# --- rounding ----------------------------------------------------------------
+
+def _assert_rounded(out, exact):
+    """``out`` is ``exact`` rounded: truncation would leave errors up to a
+    whole level and darken the image by half of one on average."""
+    assert out.dtype == np.uint8
+    error = out - exact
+    assert np.abs(error).max() <= 0.501
+    assert abs(error.mean()) < 0.02
+
+
+def test_channel_stretch_rounds_rather_than_truncates():
+    from underwater_color.correct import channel_gains, channel_stretch
+
+    arr = np.random.default_rng(7).integers(20, 180, size=(96, 96, 3), dtype=np.uint8)
+    gains, los = channel_gains(arr)
+    _assert_rounded(channel_stretch(arr), np.clip((arr - los) * gains, 0, 255))
+
+
+def test_ancuti_fusion_rounds_rather_than_truncates(monkeypatch):
+    from underwater_color import correct
+
+    rng = np.random.default_rng(8)
+    fused = rng.uniform(0, 255, size=(96, 96, 3)).astype(np.float32)
+    monkeypatch.setattr(correct, "_pyramid_fuse", lambda *a, **k: fused)
+    arr = rng.integers(0, 256, size=(96, 96, 3), dtype=np.uint8)
+    _assert_rounded(correct.ancuti_fusion(arr), fused)
+
+
+def test_ancuti_contrast_weight_sees_differences_below_one_level():
+    """The weights are measured on a float image; casting it to 8 bits first
+    hides detail smaller than a level and invents edges between levels."""
+    from underwater_color.correct import _weight_maps
+
+    checker = np.indices((64, 64)).sum(axis=0) % 2
+    gray = 100.0 + 0.4 * checker          # every pixel truncates to 100
+    w = _weight_maps(np.repeat(gray[..., None], 3, axis=2).astype(np.float32))
+    assert w[32, 32] > 1.0                # |Laplacian| = 4 neighbors x 0.4

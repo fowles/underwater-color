@@ -86,3 +86,14 @@ def test_download_checkpoint_fetches_when_absent(monkeypatch, tmp_path):
     monkeypatch.setattr(dc, "_verify_sha256", lambda p: True)
     dc.download_checkpoint(log=lambda *a: None)
     assert calls["n"] == 1 and dest.exists()
+
+
+def test_transfer_rounds_rather_than_truncates():
+    """Truncating would darken every photo by about half a level."""
+    arr = np.random.default_rng(9).integers(20, 180, size=(64, 64, 3), dtype=np.uint8)
+    small = dc.work_input(arr)
+    out_small = np.clip(small * 1.237, 0, 1)
+    exact = arr * ((out_small + dc.RATIO_EPS) / (small + dc.RATIO_EPS))
+    error = dc.transfer(arr, small, out_small) - exact
+    assert np.abs(error).max() <= 0.501
+    assert abs(error.mean()) < 0.02

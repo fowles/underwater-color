@@ -155,7 +155,7 @@ def transfer(arr: np.ndarray, small_f: np.ndarray,
     ratio_small = np.clip((out_small + RATIO_EPS) / (small_f + RATIO_EPS), 0.0, RATIO_CLIP)
     ratio_full = cv2.resize(ratio_small, (w, h), interpolation=cv2.INTER_LINEAR)
     enhanced = np.clip(arr.astype(np.float32) * ratio_full, 0, 255)
-    return enhanced.astype(np.uint8)
+    return np.rint(enhanced).astype(np.uint8)
 
 
 def enhance(arr: np.ndarray) -> np.ndarray:

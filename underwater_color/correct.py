@@ -54,7 +54,7 @@ def channel_stretch(arr: np.ndarray) -> np.ndarray:
     """Per-channel histogram stretch: remap [LOW_PCT, HIGH_PCT] to [0, 255]."""
     gains, los = channel_gains(arr)
     out = (arr.astype(np.float32) - los) * gains
-    return np.clip(out, 0, 255).astype(np.uint8)
+    return np.rint(np.clip(out, 0, 255)).astype(np.uint8)
 
 
 # --- gray-world and white-patch ----------------------------------------------
@@ -384,7 +384,7 @@ def _sharpen(arr_f: np.ndarray) -> np.ndarray:
 def _weight_maps(arr_f: np.ndarray) -> np.ndarray:
     """Sum of Laplacian-contrast, saturation, and saliency weight maps.
     Returns float32 (H,W), strictly positive."""
-    gray = cv2.cvtColor(arr_f.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    gray = cv2.cvtColor(arr_f.astype(np.float32), cv2.COLOR_RGB2GRAY)
     laplacian = np.abs(cv2.Laplacian(gray, cv2.CV_32F))
     chan_mean = arr_f.mean(axis=2)
     saturation = np.sqrt(((arr_f - chan_mean[..., None]) ** 2).mean(axis=2))
@@ -437,7 +437,7 @@ def ancuti_fusion(arr: np.ndarray) -> np.ndarray:
     wsum = w1 + w2
     w1n, w2n = w1 / wsum, w2 / wsum
     fused = _pyramid_fuse([inp1, inp2], [w1n, w2n])
-    return np.clip(fused, 0, 255).astype(np.uint8)
+    return np.rint(np.clip(fused, 0, 255)).astype(np.uint8)
 
 
 def dicam_correct(arr: np.ndarray) -> np.ndarray:
