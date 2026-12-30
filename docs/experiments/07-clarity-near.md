@@ -6,7 +6,7 @@
 
 Two choices are independent: the stretch (full, as in
 [`hue-shift`](../methods/hue-shift.md), or
-[adaptive](../methods/hue-shift-adaptive.md)) and the clarity pass (none,
+adaptive, from [06](06-dicam-matrix-fit.md)) and the clarity pass (none,
 [everywhere](../methods/hue-shift-clarity.md), or "near": `hue-shift-clarity`
 with its gate also closed where the corrected frame is still blue, from full
 at b\* = 0 to none at −25). That makes six methods. Which of them differ enough
@@ -45,7 +45,8 @@ though compression cost less there (0.60).
 ## Decision
 
 `hue-shift-clarity-near` is removed, and no near version of the adaptive
-stretch will be made.
+stretch will be made. The adaptive stretch itself was then dropped after a
+blinded comparison ([06](06-dicam-matrix-fit.md), section 7).
 
 ## Caveats
 

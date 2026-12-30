@@ -1,0 +1,122 @@
+[
+ {
+  "name": "2025-10-07-krispy-kreme__eace1cddc284a3ed",
+  "group": "any",
+  "water": 0.26,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2019-10-15-turtle-cove__e55bc57b34a36766",
+  "group": "open",
+  "water": 0.59,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2025-08-14-invisibles__87d2471d6e86ff7f",
+  "group": "any",
+  "water": 0.0,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2025-08-13-pink-beach__a4db9620404f00c1",
+  "group": "open",
+  "water": 0.71,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2026-10-24-playa-lagun__5ca95a687504865d",
+  "group": "open",
+  "water": 0.93,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2019-10-17-new-drop__3a47e864533488cb",
+  "group": "open",
+  "water": 0.58,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2025-10-06-sponge-garden__9f944a891836b0e8",
+  "group": "any",
+  "water": 0.0,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2019-10-14-big-drop__29e55b9f14c1fc9f",
+  "group": "any",
+  "water": 0.0,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2019-10-18-sand-bar__b47cffdc38d13f22",
+  "group": "open",
+  "water": 0.5,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2019-10-14-jellyfish-lake__767e80aaef9063cf",
+  "group": "any",
+  "water": 0.28,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2019-10-16-blue-corner__332b65865fe1d446",
+  "group": "open",
+  "water": 0.43,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2024-07-09-candyland__2c951f58e5729069",
+  "group": "open",
+  "water": 0.6,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2024-07-10-bachelors-beach__107dac560ebfbfe3",
+  "group": "open",
+  "water": 0.54,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2025-10-09-wreck-2__ad80743679c05987",
+  "group": "any",
+  "water": 0.0,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2019-10-16-clarences-drop__10adfc77c5dc5fff",
+  "group": "any",
+  "water": 0.0,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2019-10-12-rock-islands__440b536870c41d76",
+  "group": "open",
+  "water": 0.51,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2024-11-07-salt-pier__03608337c9ada28e",
+  "group": "open",
+  "water": 0.6,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2019-10-14-german-channel__ff77c2de444fe596",
+  "group": "any",
+  "water": 0.46,
+  "adaptive_left": 1
+ },
+ {
+  "name": "2023-04-06-los-morros__8ba1503d47e29cea",
+  "group": "any",
+  "water": 0.25,
+  "adaptive_left": 0
+ },
+ {
+  "name": "2024-11-11-angel-city__b22baf97449a560b",
+  "group": "any",
+  "water": 0.05,
+  "adaptive_left": 0
+ }
+]

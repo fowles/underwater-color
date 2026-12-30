@@ -49,7 +49,7 @@ def test_the_photos_were_made_by_the_current_methods(figures, name):
     made; if it moves, they show an older method."""
     _, draw = figures
     then, now = _measured()[name]["digest"], draw.digest(name)
-    assert len(now) >= 7  # anti-vacuity: every method but dicam
+    assert len(now) >= 6  # anti-vacuity: every method but dicam
     assert then.keys() == now.keys()
     moved = [m for m in now if not np.allclose(then[m], now[m], atol=0.02)]
     assert not moved, f"{moved} changed: run `{REDRAW} --originals ...` (see draw.py)"
@@ -59,8 +59,7 @@ def test_every_method_doc_shows_every_photo_and_every_figure_is_used():
     from underwater_color.correct import GENERATED_METHODS
 
     used = set()
-    # hue-shift-adaptive is documented and drawn, but only proposed.
-    for method in (*GENERATED_METHODS, "hue-shift-adaptive"):
+    for method in GENERATED_METHODS:
         shown = IMAGE.findall((METHODS / f"{method}.md").read_text())
         assert all(alt.strip() for alt, _ in shown), f"{method}: figure with no alt text"
         targets = {target for _, target in shown}

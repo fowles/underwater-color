@@ -1,0 +1,5 @@
+picks L==LRLR===RRRL=LLLLL set 06c2891287
+
+all {'adaptive': 8, 'tie': 6, 'hue-shift': 6} one-sided p that adaptive wins 0.395
+any {'adaptive': 2, 'tie': 4, 'hue-shift': 4} one-sided p that adaptive wins 0.891
+open {'tie': 2, 'adaptive': 6, 'hue-shift': 2} one-sided p that adaptive wins 0.145

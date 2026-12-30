@@ -139,13 +139,34 @@ where the old angle table had been extended by hand. The two versions differ by
 a median of 2.0 levels and are hard to tell apart by eye. So DICAM and Dive+
 largely agree on how to rebuild red, and disagree about the stretch.
 
+**7. In a blinded comparison, the adaptive levels did not win.** The author
+compared `hue-shift` with round 2 plus the roll-off, side by side and unnamed,
+on 20 photos from 20 dive sites (`blind.py`, `blindpage.py`, `blind.txt`). Both had
+the clarity pass, both were rendered from the full-size photo, and the levels
+came from a fit that never saw the photo's dive. Photos the author had already
+seen labeled were left out. Ten photos were at least 40% open water, and ten
+were drawn at random from the rest:
+
+| | adaptive | `hue-shift` | no preference |
+| --- | ---: | ---: | ---: |
+| open water | 6 | 2 | 2 |
+| other | 2 | 4 | 4 |
+| **all** | **8** | **6** | **6** |
+
+The rule set beforehand was that adaptive needed about three quarters of the
+pairs with a preference. It got 8 of 14 (one-sided sign test p = 0.40). The
+lean toward it in open water (p = 0.14) is a hint, not a result.
+
 ## Decision
 
 `hue-shift` takes the new red row (section 6), and so do the clarity variants
 built on it. Everywhere above, "today's" row and `hue-shift` mean the angle
-table it replaced. Round 2 with the roll-off is documented as
-[hue-shift-adaptive](../methods/hue-shift-adaptive.md), a candidate for a
-labeling round, and is not in the library.
+table it replaced.
+
+The adaptive levels are not adopted (section 7). Using them only in open water
+was not pursued: it would need a second comparison, and a rule for detecting
+open water. The prototype and its fitted numbers are kept as
+`hue_shift_adaptive.py` and `.json` in the raw files.
 
 ## Caveats
 
@@ -168,6 +189,9 @@ labeling round, and is not in the library.
   which if anything flatters it.
 - The locked dives are from the same library as the rest: same photographers,
   cameras and often the same sites.
+
+- Section 7 is one rater, 20 photos, and that rater had already seen the two
+  looks compared by name on other photos.
 
 ## Provenance
 
