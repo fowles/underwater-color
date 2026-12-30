@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Figures for hue-shift-clarity and hue-shift-clarity-near. Run through draw.py."""
+"""Figures for hue-shift-clarity. Run through draw.py."""
 from __future__ import annotations
 
 import cv2
 import numpy as np
 
 from common import (
-    AXIS, BLUE, EXAMPLES, GRID, HAZE, INK, MUTED, SUBJECT, crop, dot, gray, labels, line,
+    AXIS, BLUE, EXAMPLES, GRID, INK, MUTED, SUBJECT, crop, dot, gray, labels, line,
     measured, path, shown, svg, text,
 )
 from underwater_color import correct
@@ -21,15 +21,8 @@ def _energy(prep: correct._ClarityPrep) -> np.ndarray:
     return prep.pool(np.abs(prep.L - cv2.GaussianBlur(prep.L, (0, 0), sigmaX=fine_sigma)))
 
 
-def _warmth(prep: correct._ClarityPrep) -> tuple[np.ndarray, np.ndarray]:
-    bstar = prep.pool(prep.lab[..., 2])
-    lo, hi = correct.CLARITY_NEAR_B_LO, correct.CLARITY_NEAR_B_HI
-    return bstar, np.clip((bstar - lo) / (hi - lo), 0, 1)
-
-
 def measure(arr: np.ndarray) -> dict:
     prep = correct._ClarityPrep(arr)
-    bstar, _ = _warmth(prep)
     h, w = prep.L.shape
     cols = slice(round(PROFILE_X[0] * w), round(PROFILE_X[1] * w))
     row = round(PROFILE_ROW * h)
@@ -40,7 +33,7 @@ def measure(arr: np.ndarray) -> dict:
                for key, p in (("before", light), ("blur", blur), ("after", after))}
     pct = (10, 50, 90)
     return {"energy": np.percentile(_energy(prep), pct).tolist(),
-            "bstar": np.percentile(bstar, pct).tolist(), "profile": profile}
+            "profile": profile}
 
 
 def ramp(title: str, axis: str, ticks: tuple, lo: float, hi: float, key: str,
@@ -113,29 +106,13 @@ def graphs() -> dict[str, str]:
                                             "hue-shift-clarity"]),
         "hue-shift-clarity-closeup-labels": labels(["Close-up: hue-shift",
                                                     "Close-up: hue-shift-clarity"]),
-        "hue-shift-clarity-near-gate": ramp(
-            "Areas that are still blue get less", "b* after hue-shift (blue ← 0 → yellow)",
-            tuple(range(-70, 21, 10)), correct.CLARITY_NEAR_B_LO,
-            correct.CLARITY_NEAR_B_HI, "bstar", "still blue", "neutral or warm: full"),
-        "hue-shift-clarity-near-gates-labels": labels(["Texture gate", "Warmth", "Both combined"]),
-        "hue-shift-clarity-near-labels": labels(["hue-shift-clarity", "hue-shift-clarity-near"]),
-        "hue-shift-clarity-near-haze-labels": labels(["Distant reef: hue-shift-clarity",
-                                                      "Distant reef: hue-shift-clarity-near"]),
     }
 
 
 def pictures(name: str, arr: np.ndarray) -> dict[str, list[np.ndarray]]:
-    prep = correct._ClarityPrep(arr)
-    _, warmth = _warmth(prep)
+    texture = correct._ClarityPrep(arr).texture
     plain, full = correct.hue_shift(arr), correct.hue_shift_clarity(arr)
-    near = correct.hue_shift_clarity_near(arr)
-    out = {
-        f"hue-shift-clarity-{name}": [plain, gray(prep.texture), full],
+    return {
+        f"hue-shift-clarity-{name}": [plain, gray(texture), full],
         f"hue-shift-clarity-{name}-closeup": [crop(f, SUBJECT[name]) for f in (plain, full)],
-        f"hue-shift-clarity-near-{name}-gates": [gray(prep.texture), gray(warmth),
-                                                 gray(prep.texture * warmth)],
-        f"hue-shift-clarity-near-{name}": [full, near],
     }
-    if name == "eagle-ray":  # the photo where the two visibly differ
-        out[f"hue-shift-clarity-near-{name}-haze"] = [crop(f, HAZE) for f in (full, near)]
-    return out

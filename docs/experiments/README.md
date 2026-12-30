@@ -21,6 +21,7 @@ page says where that applies.
 | [04](04-scorer-and-removal.md) | scorers against round-1 labels | removing `gray-world` / `white-patch` | raw + data |
 | [05](05-label-round-2.md) | round-2 labels | the fixed menu, `DEFAULT_VARIANTS` | **reproducible** |
 | [06](06-dicam-matrix-fit.md) | fitting `hue-shift` to raw DICAM | `hue-shift`'s red weights; `hue-shift-adaptive` is a candidate for labeling | raw |
+| [07](07-clarity-near.md) | how visibly the clarity and stretch options differ | removing `hue-shift-clarity-near` | raw |
 
 **Evidence tiers.** *Reproducible:* recomputed from committed data by a
 committed script, and checked by the test suite. *Raw:* the original tool
@@ -62,7 +63,6 @@ messages or design notes survive.
 ## What it does not yet support
 
 - That `hue-shift-clarity` beats plain `hue-shift` (28–20, p ≈ 0.31).
-- Anything about `hue-shift-clarity-near`, which has never been labeled.
 - Anything about the current linear-light `gray-world` and `white-patch`:
   the labels judged earlier sRGB versions.
 - Anything about the current `dicam`: every label judged it before the
@@ -103,8 +103,7 @@ What these results suggest running next, roughly in order of value:
    `hue-shift-clarity` against `hue-shift` with adequate power (the round-2
    split would need several hundred discordant photos).
 2. **Held-out photos** for every tuned parameter, chosen before tuning.
-3. **Label `hue-shift-clarity-near`** and the linear-light classical
-   baselines.
+3. **Label the linear-light classical baselines.**
 4. **Other photographers' images**, and public benchmarks (for example
    UIEB, whose reference images are themselves chosen by human preference),
    so the results can be compared with published methods.

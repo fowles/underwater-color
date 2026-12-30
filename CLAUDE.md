@@ -62,7 +62,7 @@ docs/experiments/  every eval behind the methods and menu: one page each,
 every scorer tried; do not re-add one.
 
 `correct.GENERATED_METHODS` is the whole generated vocabulary:
-`channel-stretch`, `hue-shift`, `hue-shift-clarity`, `hue-shift-clarity-near`,
+`channel-stretch`, `hue-shift`, `hue-shift-clarity`,
 `ancuti-fusion`, and `dicam`. `VIDEO_CAPABLE` is `channel-stretch` and
 `hue-shift` — the two with a clip-wide closed form; everything else is
 per-frame and is never offered for video. `DEFAULT_VARIANTS` is what a caller

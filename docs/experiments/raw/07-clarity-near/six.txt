@@ -1,0 +1,62 @@
+all photos, 1024 px: n=1940
+pair | median mean-dE | median % of frame dE>2 | photos with >10% of frame dE>2 | >25%
+full vs full+clarity                    2.08  40.3%    90%    73%
+full vs full+near                       1.55  28.1%    80%    55%
+full vs adaptive                        6.16  99.6%   100%   100%
+full vs adaptive+clarity                6.54  98.2%   100%   100%
+full vs adaptive+near                   6.45  98.4%   100%   100%
+full+clarity vs full+near               0.30   1.6%    23%     8%
+full+clarity vs adaptive                6.55  99.1%   100%   100%
+full+clarity vs adaptive+clarity        6.05  98.4%   100%   100%
+full+clarity vs adaptive+near           6.11  98.3%   100%   100%
+full+near vs adaptive                   6.40  99.3%   100%   100%
+full+near vs adaptive+clarity           6.16  98.3%   100%   100%
+full+near vs adaptive+near              6.09  98.5%   100%   100%
+adaptive vs adaptive+clarity            2.11  41.2%    87%    73%
+adaptive vs adaptive+near               1.72  32.6%    80%    61%
+adaptive+clarity vs adaptive+near       0.23   1.1%    15%     4%
+site WebP                               2.10  41.6%    95%    79%
+clarity edit, full vs adaptive: correlation 0.99 | mean |dL| clarity full/adaptive [2.59 2.62] near [1.91 2.13]
+L contrast p5-p95 {'full': np.float64(76.2), 'full+clarity': np.float64(84.1), 'full+near': np.float64(82.5), 'adaptive': np.float64(77.8), 'adaptive+clarity': np.float64(85.6), 'adaptive+near': np.float64(84.7)}
+
+36 random, full size: n=36
+pair | median mean-dE | median % of frame dE>2 | photos with >10% of frame dE>2 | >25%
+full vs full+clarity                    1.99  38.7%    89%    67%
+full vs full+near                       1.13  20.4%    72%    44%
+full vs adaptive                        6.98  99.6%    97%    97%
+full vs adaptive+clarity                7.17  98.5%   100%   100%
+full vs adaptive+near                   7.16  98.6%    97%    97%
+full+clarity vs full+near               0.31   2.7%    31%    11%
+full+clarity vs adaptive                7.21  99.5%   100%   100%
+full+clarity vs adaptive+clarity        6.82  98.3%    97%    97%
+full+clarity vs adaptive+near           6.97  98.2%   100%   100%
+full+near vs adaptive                   7.19  99.5%    97%    97%
+full+near vs adaptive+clarity           6.84  98.2%   100%   100%
+full+near vs adaptive+near              6.84  98.3%    97%    97%
+adaptive vs adaptive+clarity            2.00  37.9%    81%    72%
+adaptive vs adaptive+near               1.36  24.6%    75%    50%
+adaptive+clarity vs adaptive+near       0.25   1.5%    17%     8%
+site WebP                               0.60   0.9%     0%     0%
+clarity edit, full vs adaptive: correlation 0.99 | mean |dL| clarity full/adaptive [2.5 2.5] near [1.37 1.66]
+L contrast p5-p95 {'full': np.float64(76.9), 'full+clarity': np.float64(82.3), 'full+near': np.float64(80.3), 'adaptive': np.float64(77.7), 'adaptive+clarity': np.float64(83.8), 'adaptive+near': np.float64(83.6)}
+
+same 36, 1024 px: n=36
+pair | median mean-dE | median % of frame dE>2 | photos with >10% of frame dE>2 | >25%
+full vs full+clarity                    2.04  39.4%    86%    69%
+full vs full+near                       1.38  25.2%    75%    50%
+full vs adaptive                        6.62  99.5%   100%    97%
+full vs adaptive+clarity                7.04  98.2%   100%   100%
+full vs adaptive+near                   7.02  98.2%   100%    97%
+full+clarity vs full+near               0.29   2.4%    25%     8%
+full+clarity vs adaptive                7.20  99.3%   100%   100%
+full+clarity vs adaptive+clarity        6.52  97.9%   100%    97%
+full+clarity vs adaptive+near           6.84  97.7%   100%   100%
+full+near vs adaptive                   6.91  99.3%   100%    97%
+full+near vs adaptive+clarity           6.59  97.6%   100%   100%
+full+near vs adaptive+near              6.62  98.1%   100%    97%
+adaptive vs adaptive+clarity            2.01  38.3%    81%    72%
+adaptive vs adaptive+near               1.45  25.7%    75%    50%
+adaptive+clarity vs adaptive+near       0.21   1.4%    14%     8%
+site WebP                               1.96  37.5%    92%    72%
+clarity edit, full vs adaptive: correlation 0.99 | mean |dL| clarity full/adaptive [2.52 2.49] near [1.69 1.79]
+L contrast p5-p95 {'full': np.float64(77.8), 'full+clarity': np.float64(83.9), 'full+near': np.float64(82.2), 'adaptive': np.float64(78.5), 'adaptive+clarity': np.float64(84.6), 'adaptive+near': np.float64(83.9)}

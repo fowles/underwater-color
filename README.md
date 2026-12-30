@@ -25,7 +25,6 @@ missing ffmpeg is reported at runtime.
 | [`channel-stretch`](docs/methods/channel-stretch.md) | Per-channel percentile histogram stretch (0.5–99.5 → 0–255), gain capped at 6.0 so a near-empty channel is not amplified into speckle. |
 | [`hue-shift`](docs/methods/hue-shift.md) | One global 3×3 color matrix (per-pixel, no spatial filtering) rebuilding red as a mix of all three channels, the weights chosen from the frame's mean red, then a 0.4/99.9 per-channel stretch. |
 | [`hue-shift-clarity`](docs/methods/hue-shift-clarity.md) | `hue-shift`, then a texture-gated local-contrast pass on CIELAB **L** only — color never moves, and flat open water gets none. |
-| [`hue-shift-clarity-near`](docs/methods/hue-shift-clarity-near.md) | `hue-shift-clarity` with the clarity additionally gated by post-correction warmth (pooled b\*), so still-blue far regions and haze are left alone. |
 | [`ancuti-fusion`](docs/methods/ancuti-fusion.md) | Ancuti color-balance-and-fusion: red compensation, gray-world white balance, then a multi-scale pyramid fusion of a sharpened and a gamma-corrected input. |
 | [`dicam`](docs/methods/dicam.md) | The one learned method — the DICAM network, run at a capped working size with the correction transferred to native resolution. Needs the `[dicam]` extra and a one-off `underwater-color init`. |
 | [`gray-world`](docs/methods/gray-world.md) | Classical gray-world white balance: in linear light, gain each channel so its mean matches the frame's overall gray. No gain cap; an opt-in baseline, never a default. |
@@ -35,8 +34,7 @@ Each method's doc covers how it works and the paper or code it comes from.
 The evaluations behind the methods and the default menu, with their data
 and raw results, are in [`docs/experiments/`](docs/experiments/).
 
-The default menu is `hue-shift-clarity`, `hue-shift-clarity-near`,
-`hue-shift`. **Order is precedence**: the first entry a photo actually has is
+The default menu is `hue-shift-clarity`, then `hue-shift`. **Order is precedence**: the first entry a photo actually has is
 the one a consumer shows. There is deliberately no scorer and no per-photo
 "best" — a fixed rule out-scored every scorer tried.
 

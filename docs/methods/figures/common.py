@@ -29,7 +29,6 @@ SUBJECT = {"trunkfish": (0.47, 0.29, 0.36), "filefish": (0.42, 0.22, 0.36),
 # Where amplified noise shows: dark rock, a shadow, and plain water.
 NOISY = {"trunkfish": (0.03, 0.55, 0.14), "filefish": (0.03, 0.55, 0.14),
          "eagle-ray": (0.78, 0.25, 0.14)}
-HAZE = (0.28, 0.02, 0.36)  # the eagle ray's distant reef
 
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 RED, GREEN, BLUE = "#ec4647", "#008a17", "#257de0"

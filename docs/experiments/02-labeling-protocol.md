@@ -113,7 +113,8 @@ removed between them:
 
 `gray-world` and `white-patch` here are the earlier sRGB-encoded versions,
 not the linear-light ones the library now ships. `hue-shift-clarity-near`
-was added after round 2 and has never been labeled.
+was added after round 2, and removed without ever being labeled
+([07](07-clarity-near.md)).
 
 ## Analysis conventions
 

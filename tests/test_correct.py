@@ -87,20 +87,17 @@ def test_channel_stretch_is_near_identity_on_balanced_image():
     assert np.abs(out.astype(int) - arr.astype(int)).mean() < 5
 
 
-def test_generated_methods_are_exactly_these_eight():
+def test_generated_methods_are_exactly_these_seven():
     # hue-shift was added 2026-08-15: one global matrix rebuilding red as a
     # mix of R/G/B, weights from mean red, then a per-channel
     # stretch. hue-shift-clarity (2026-08-16) is
     # hue-shift plus a gated luminance-only clarity pass, in for a labeling
-    # round. hue-shift-clarity-near (2026-08-17) is the same pass with the
-    # gate also scaled by post-correction warmth (b*), so still-blue far
-    # regions get no clarity — in for a larger eval. gray-world and
+    # round. gray-world and
     # white-patch were removed 2026-08-15 and restored 2026-09-30 as opt-in
     # classical baselines, last in the order and never in DEFAULT_VARIANTS.
     assert list(GENERATED_METHODS) == [
         "channel-stretch", "hue-shift", "hue-shift-clarity",
-        "hue-shift-clarity-near", "ancuti-fusion", "dicam",
-        "gray-world", "white-patch",
+        "ancuti-fusion", "dicam", "gray-world", "white-patch",
     ]
     assert GENERATED_METHODS["gray-world"] is gray_world
     assert GENERATED_METHODS["white-patch"] is white_patch
@@ -511,60 +508,8 @@ def test_hue_shift_clarity_registered_next_to_hue_shift_and_photo_only():
     assert "hue-shift-clarity" not in correct.VIDEO_CAPABLE
 
 
-def test_default_variants_is_clarity_then_near_then_hue_shift():
-    assert correct.DEFAULT_VARIANTS == (
-        "hue-shift-clarity", "hue-shift-clarity-near", "hue-shift")
-
-# --- hue-shift-clarity-near --------------------------------------------------
-
-
-def _warm_and_blue_texture():
-    """Left half: the textured reef (warm after hue-shift). Right half: the
-    same texture pattern on a strongly blue base that hue-shift cannot bring
-    back to neutral. Both halves carry identical fine-detail energy, so the
-    texture gate alone treats them alike; only the warmth gate tells them
-    apart."""
-    reef = _textured_reef()                       # 400x600, mid-tone bluish
-    tex = reef.astype(int) - np.array([60, 140, 170])[None, None, :]
-    blue = np.clip(np.array([5, 60, 200])[None, None, :] + tex, 0, 255).astype(np.uint8)
-    return np.concatenate([reef, blue], axis=1)   # 400x1200
-
-
-def test_hue_shift_clarity_near_preserves_shape_dtype():
-    from underwater_color.correct import hue_shift_clarity_near
-
-    for shape in ((1, 1, 3), (3, 5, 3), (40, 60, 3)):
-        arr = np.random.default_rng(3).integers(0, 256, shape).astype(np.uint8)
-        out = hue_shift_clarity_near(arr)
-        assert out.shape == shape and out.dtype == np.uint8
-
-
-def test_hue_shift_clarity_near_gates_blue_regions_but_not_warm_ones():
-    """The point of the variant: on a frame that is textured everywhere, the
-    half hue-shift left blue gets (almost) no clarity while the warm half
-    gets the same clarity hue_shift_clarity gives it."""
-    from underwater_color.correct import hue_shift, hue_shift_clarity, hue_shift_clarity_near
-
-    arr = _warm_and_blue_texture()
-    hs, hc, hn = hue_shift(arr), hue_shift_clarity(arr), hue_shift_clarity_near(arr)
-    L = lambda a: _lab(a)[..., 0]
-    warm, blue = (slice(None), slice(0, 500)), (slice(None), slice(700, None))
-    # texture-only clarity moves L on both halves
-    assert np.abs(L(hc) - L(hs))[blue].mean() > 0.5
-    # near: warm half matches hue-shift-clarity, blue half matches hue-shift
-    assert np.abs(L(hn) - L(hc))[warm].mean() < 0.15
-    assert np.abs(L(hn) - L(hs))[blue].mean() < 0.15
-    # color untouched, as for the sibling (the saturated blue half round-trips
-    # through uint8 RGB a touch more coarsely than the reef fixture alone)
-    assert np.abs(_lab(hn)[..., 1:] - _lab(hs)[..., 1:]).max() <= 2.5
-
-
-def test_hue_shift_clarity_near_registered_after_clarity_and_photo_only():
-    from underwater_color.correct import hue_shift_clarity_near
-
-    assert GENERATED_METHODS["hue-shift-clarity-near"] is hue_shift_clarity_near
-    assert list(GENERATED_METHODS)[2:4] == ["hue-shift-clarity", "hue-shift-clarity-near"]
-    assert "hue-shift-clarity-near" not in correct.VIDEO_CAPABLE
+def test_default_variants_is_clarity_then_hue_shift():
+    assert correct.DEFAULT_VARIANTS == ("hue-shift-clarity", "hue-shift")
 
 
 def test_video_capable_subset():

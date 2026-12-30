@@ -25,7 +25,7 @@ other byte was altered. Because they are verbatim, these files are exempt
 from the repository's license-header rule, and are covered by its MIT
 license like everything else.
 
-Experiment 06 was saved directly from the session that ran it, with nothing
+Experiments 06 and 07 were saved directly from the session that ran them, with nothing
 recovered or altered.
 
 ## Re-running
@@ -42,6 +42,7 @@ maintained to run from this repository.
 | `04-scorer-and-removal/` | [04](../04-scorer-and-removal.md) |
 | `05-label-round-2/` | [05](../05-label-round-2.md) |
 | `06-dicam-matrix-fit/` | [06](../06-dicam-matrix-fit.md) |
+| `07-clarity-near/` | [07](../07-clarity-near.md) |
 
 Experiment 01 has no directory: its raw output was not kept anywhere.
 Experiment 02 describes a protocol and has none.

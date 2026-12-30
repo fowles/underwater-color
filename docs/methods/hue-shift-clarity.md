@@ -44,9 +44,9 @@ open everywhere except the pale, smooth background in the top right corner:
 
 **Open water.** The gate closes over the smooth water and stays open over the
 whole reef, however far away. The ray's spots and the near coral get crisper,
-but so does the hazy reef in the distance.
-[hue-shift-clarity-near](hue-shift-clarity-near.md) is the version that leaves
-that part alone:
+but so does the hazy reef in the distance. A version that left distant, still-blue
+areas alone was removed: on most photos it looked the same
+([experiment 07](../experiments/07-clarity-near.md)).
 
 ![The eagle ray after hue-shift, a gate that is white over all of the reef and black over the open water, and the clarity result.](figures/hue-shift-clarity-eagle-ray.jpg)
 ![Left to right: hue-shift, gate (white is full), hue-shift-clarity.](figures/hue-shift-clarity-labels.svg)

@@ -68,8 +68,7 @@ committed data; it is from `raw/05-label-round-2/round2_scorer.txt`.
 photogen deleted its scorer — `contrast-nr`, UCIQE, CLIP-IQA and the
 per-photo "best" — for a fixed menu, ordered by precedence:
 `hue-shift-clarity`, then `hue-shift`. That is this library's
-`DEFAULT_VARIANTS` today (with `hue-shift-clarity-near`, added later and never
-labeled, between them).
+`DEFAULT_VARIANTS` today.
 
 ## Caveats
 
