@@ -13,6 +13,7 @@ import pytest
 METHODS = Path(__file__).resolve().parents[1] / "docs" / "methods"
 FIGURES = METHODS / "figures"
 REDRAW = "uv run python docs/methods/figures/draw.py"
+PHOTOS = ("trunkfish", "filefish", "eagle-ray")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 
 
@@ -27,7 +28,7 @@ def figures(monkeypatch):
 
 def _measured() -> dict:
     photos = json.loads((FIGURES / "samples" / "measured.json").read_text())
-    assert set(photos) == {"trunkfish", "filefish"}  # anti-vacuity
+    assert set(photos) == set(PHOTOS)  # anti-vacuity
     return photos
 
 
@@ -41,7 +42,7 @@ def test_the_committed_graphs_are_fresh(tmp_path):
     assert not stale, f"stale figures {stale}: run `{REDRAW}`"
 
 
-@pytest.mark.parametrize("name", ["trunkfish", "filefish"])
+@pytest.mark.parametrize("name", PHOTOS)
 def test_the_photos_were_made_by_the_current_methods(figures, name):
     """The photo strips come from originals that are not in the repo. Each
     method's result on the small committed copy was recorded when they were
@@ -54,7 +55,7 @@ def test_the_photos_were_made_by_the_current_methods(figures, name):
     assert not moved, f"{moved} changed: run `{REDRAW} --originals ...` (see draw.py)"
 
 
-def test_every_method_doc_shows_both_photos_and_every_figure_is_used():
+def test_every_method_doc_shows_every_photo_and_every_figure_is_used():
     from underwater_color.correct import GENERATED_METHODS
 
     used = set()
@@ -64,7 +65,7 @@ def test_every_method_doc_shows_both_photos_and_every_figure_is_used():
         targets = {target for _, target in shown}
         missing = [t for t in targets if not (METHODS / t).is_file()]
         assert not missing, f"{method}: missing figure(s) {missing}"
-        for photo in ("trunkfish", "filefish"):
+        for photo in PHOTOS:
             assert any(photo in t for t in targets), f"{method} does not show the {photo}"
         used |= {Path(t).name for t in targets}
     drawn = {p.name for p in FIGURES.iterdir() if p.suffix in (".svg", ".jpg")}

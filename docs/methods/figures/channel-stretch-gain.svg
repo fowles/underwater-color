@@ -26,7 +26,9 @@
 <text x="194.8" y="80.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">without the cap</text>
 <path d="M90.0 140.0L225.0 140.0L233.5 147.1L242.1 153.5L250.6 159.1L259.2 164.2L267.7 168.8L276.3 173.0L284.8 176.8L293.4 180.3L301.9 183.5L310.4 186.5L319.0 189.3L327.5 191.8L336.1 194.2L344.6 196.4L353.2 198.4L361.7 200.4L370.3 202.2L378.8 203.9L387.3 205.5L395.9 207.0L404.4 208.5L413.0 209.8L421.5 211.1L430.1 212.4L438.6 213.5L447.2 214.6L455.7 215.7L464.2 216.7L472.8 217.7L481.3 218.6L489.9 219.5L498.4 220.3L507.0 221.1L515.5 221.9L524.1 222.7L532.6 223.4L541.1 224.1L549.7 224.8L558.2 225.4L566.8 226.0L575.3 226.6L583.9 227.2L592.4 227.8L600.9 228.3L609.5 228.8L618.0 229.3L626.6 229.8L635.1 230.3L643.7 230.7L652.2 231.2L660.8 231.6L669.3 232.0L677.8 232.4L686.4 232.8L694.9 233.2L703.5 233.6L712.0 234.0L720.6 234.3L729.1 234.7L737.7 235.0L746.2 235.3L754.7 235.6L763.3 235.9L771.8 236.2L780.4 236.5L788.9 236.8L797.5 237.1L806.0 237.4L814.6 237.6L823.1 237.9L831.6 238.2L840.2 238.4L848.7 238.6L857.3 238.9L865.8 239.1L874.4 239.3L882.9 239.6L891.5 239.8L900.0 240.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="124.9" cy="140.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
-<text x="118.9" y="164.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish red, 6.0×</text>
 <circle cx="766.6" cy="236.1" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
 <text x="760.6" y="223.1" font-size="13" fill="#191919" text-anchor="start" font-weight="600">filefish red, 1.2×</text>
+<circle cx="150.4" cy="140.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="118.9" y="164.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish and</text>
+<text x="118.9" y="182.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">eagle ray red, 6.0×</text>
 </svg>

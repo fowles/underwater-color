@@ -16,7 +16,7 @@ sensor and compression noise, so stretching it to full range would turn
 ±1 level of noise into heavy red speckle. The cap stops this, at the cost of
 leaving very red-starved photos still somewhat blue.
 
-![Gain against the levels a channel spans. The gain rises as the span shrinks, then stays flat at 6× below about 43 levels. The trunkfish's red sits on the flat part, and the filefish's red is at 1.2×.](figures/channel-stretch-gain.svg)
+![Gain against the levels a channel spans. The gain rises as the span shrinks, then stays flat at 6× below about 43 levels. The trunkfish's and the eagle ray's red sit on the flat part, and the filefish's red is at 1.2×.](figures/channel-stretch-gain.svg)
 
 **Very red-starved.** The trunkfish's red spans only 11 levels, so filling the
 range would take 23×. The cap holds it to 6×, and red still covers only
@@ -38,9 +38,16 @@ clean increase in contrast:
 ![The filefish photo as shot and after channel-stretch, with deeper blacks and richer orange.](figures/channel-stretch-filefish.jpg)
 ![Channel histograms before and after. All three channels start wide and end up filling the range.](figures/channel-stretch-filefish-steps.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** The eagle ray photo's red spans only 19 levels, so it hits the
+cap too and ends up covering less than half the range. The haze lifts and the
+ray stands out, but the frame keeps its blue-green cast:
+
+![The eagle ray photo as shot and after channel-stretch: much more contrast, but still blue-green.](figures/channel-stretch-eagle-ray.jpg)
+![Channel histograms before and after. Green and blue fill the range; red covers a little under half of it, with most pixels still near 0.](figures/channel-stretch-eagle-ray-steps.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 It has a clip-wide closed form (ffmpeg `colorlevels`), so it is one of the
 two methods offered for video.

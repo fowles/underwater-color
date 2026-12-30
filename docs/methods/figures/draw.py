@@ -12,7 +12,7 @@ in this repo. After changing a method, run it on them again (about a minute;
 needs the DICAM checkpoint from `underwater-color init`):
 
     uv run python docs/methods/figures/draw.py --originals \\
-        trunkfish=ORIGINAL filefish=ORIGINAL
+        trunkfish=ORIGINAL filefish=ORIGINAL eagle-ray=ORIGINAL
 """
 from __future__ import annotations
 

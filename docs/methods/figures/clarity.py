@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 
 from common import (
-    AXIS, BLUE, EXAMPLES, GRID, INK, MUTED, SUBJECT, crop, dot, gray, labels, line,
-    measured, path, svg, text,
+    AXIS, BLUE, EXAMPLES, GRID, HAZE, INK, MUTED, SUBJECT, crop, dot, gray, labels, line,
+    measured, path, shown, svg, text,
 )
 from underwater_color import correct
 
@@ -67,12 +67,13 @@ def ramp(title: str, axis: str, ticks: tuple, lo: float, hi: float, key: str,
     for n, (name, _) in enumerate(EXAMPLES):
         y = bottom + 72 + n * 26
         low, mid, high = measured()[name]["clarity"][key]
-        out += [text(left - 8, y + 4, name, fill=INK, anchor="end"),
+        out += [text(left - 8, y + 4, shown(name), fill=INK, anchor="end"),
                 line(left, y, right, y),
                 line(px(low), y, px(high), y, MUTED, 6, 'stroke-linecap="round"'),
                 dot(px(mid), y, INK, 7)]
-    out.append(text(left, bottom + 128, "Bars: the middle 80% of each photo. Dots: its median."))
-    return svg(358, title, out)
+    out.append(text(left, bottom + 76 + 26 * len(EXAMPLES),
+                    "Bars: the middle 80% of each photo. Dots: its median."))
+    return svg(306 + 26 * len(EXAMPLES), title, out)
 
 
 def profile() -> str:
@@ -106,7 +107,7 @@ def graphs() -> dict[str, str]:
         "hue-shift-clarity-profile": profile(),
         "hue-shift-clarity-gate": ramp(
             "Only textured areas get clarity", "fine-detail energy (levels of L)",
-            (0, 1, 2, 3, 4), correct.CLARITY_GATE_LO, correct.CLARITY_GATE_HI, "energy",
+            (0, 1, 2, 3, 4, 5, 6), correct.CLARITY_GATE_LO, correct.CLARITY_GATE_HI, "energy",
             "flat", "textured: full clarity"),
         "hue-shift-clarity-labels": labels(["hue-shift", "Gate (white = full)",
                                             "hue-shift-clarity"]),
@@ -114,10 +115,12 @@ def graphs() -> dict[str, str]:
                                                     "Close-up: hue-shift-clarity"]),
         "hue-shift-clarity-near-gate": ramp(
             "Areas that are still blue get less", "b* after hue-shift (blue ← 0 → yellow)",
-            (-40, -30, -20, -10, 0, 10, 20), correct.CLARITY_NEAR_B_LO,
+            tuple(range(-70, 21, 10)), correct.CLARITY_NEAR_B_LO,
             correct.CLARITY_NEAR_B_HI, "bstar", "still blue", "neutral or warm: full"),
         "hue-shift-clarity-near-gates-labels": labels(["Texture gate", "Warmth", "Both combined"]),
         "hue-shift-clarity-near-labels": labels(["hue-shift-clarity", "hue-shift-clarity-near"]),
+        "hue-shift-clarity-near-haze-labels": labels(["Distant reef: hue-shift-clarity",
+                                                      "Distant reef: hue-shift-clarity-near"]),
     }
 
 
@@ -126,10 +129,13 @@ def pictures(name: str, arr: np.ndarray) -> dict[str, list[np.ndarray]]:
     _, warmth = _warmth(prep)
     plain, full = correct.hue_shift(arr), correct.hue_shift_clarity(arr)
     near = correct.hue_shift_clarity_near(arr)
-    return {
+    out = {
         f"hue-shift-clarity-{name}": [plain, gray(prep.texture), full],
         f"hue-shift-clarity-{name}-closeup": [crop(f, SUBJECT[name]) for f in (plain, full)],
         f"hue-shift-clarity-near-{name}-gates": [gray(prep.texture), gray(warmth),
                                                  gray(prep.texture * warmth)],
         f"hue-shift-clarity-near-{name}": [full, near],
     }
+    if name == "eagle-ray":  # the photo where the two visibly differ
+        out[f"hue-shift-clarity-near-{name}-haze"] = [crop(f, HAZE) for f in (full, near)]
+    return out

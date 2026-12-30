@@ -6,8 +6,8 @@ from __future__ import annotations
 import numpy as np
 
 from common import (
-    AXIS, BLUE, CHANNELS, EXAMPLES, GRID, INK, MUTED, SHADOW, as_uint8, channel_panel,
-    crop, dot, labels, line, measured, panel_notes, path, spread, svg, text,
+    AXIS, BLUE, CHANNELS, EXAMPLES, GRID, INK, MUTED, NOISY, as_uint8, channel_panel, crop,
+    dot, labels, line, measured, panel_notes, path, shown, spread, svg, text,
 )
 from underwater_color import correct
 
@@ -55,13 +55,22 @@ def gain_curve() -> str:
             text(px(33), py(9), "without the cap"),
             path([(px(0), py(cap)), *[(px(s), py(255 / s)) for s in np.linspace(knee, 255, 80)]],
                  BLUE)]
-    # Every other channel of both photos crowds the right-hand end, so only
-    # red, the channel the cap is about, is named.
+    # Every other channel crowds the right-hand end, so only red, the channel
+    # the cap is about, is named. The capped ones share one label.
+    capped = []
     for name, _ in EXAMPLES:
         m = measured()[name]["channel_stretch"]
         x, y = px(m["span"][0]), py(m["gains"][0])
-        out += [dot(x, y, INK, 7), text(x - 6, y + (24 if m["gains"][0] >= cap else -13), f"{name} red, {m['gains'][0]:.1f}×",
-                                        fill=INK, weight=600)]
+        out.append(dot(x, y, INK, 7))
+        if m["gains"][0] >= cap:
+            capped.append((x, name))
+            continue
+        out.append(text(x - 6, y - 13, f"{shown(name)} red, {m['gains'][0]:.1f}×", fill=INK,
+                        weight=600))
+    names = " and\n".join(shown(name) for _, name in capped)
+    for n, words in enumerate(f"{names} red, {cap:.1f}×".split("\n")):
+        out.append(text(min(x for x, _ in capped) - 6, py(cap) + 24 + n * 18, words,
+                        fill=INK, weight=600))
     return svg(315, "channel-stretch gain as a function of channel span", out)
 
 
@@ -89,24 +98,24 @@ def gain_bars(title: str, axis: str, key: str, target_label: str) -> str:
     for n, (name, heading) in enumerate(EXAMPLES):
         values = measured()[name][key]
         target = sum(values) / 3 if key == "linear_mean" else 1.0
-        top_value = 0.5 if key == "linear_mean" else 1.0
-        left, right, top = 50.0 + n * 480, 350.0 + n * 480, 96.0
+        top_value = 0.6 if key == "linear_mean" else 1.0
+        left, right, top = 40.0 + n * 322, 230.0 + n * 322, 96.0
 
         def px(v: float) -> float:
             return left + v / top_value * (right - left)
 
-        out.append(text(left, top - 34, f"{heading} ({name})", fill=INK, size=15, weight=600))
-        for t in np.linspace(0, top_value, 6):
+        out.append(text(left - 10, top - 34, f"{heading} ({shown(name)})", fill=INK, size=15, weight=600))
+        for t in np.linspace(0, top_value, 3):
             out += [line(px(t), top, px(t), top + 108, AXIS if t == 0 else GRID),
                     text(px(t), top + 126, f"{t:.3g}", anchor="middle")]
-        out.append(text(right + 14, top + 126, "gain"))
+        out.append(text(right + 22, top + 126, "gain"))
         for k, (channel, color) in enumerate(CHANNELS):
             y = top + 22 + k * 32
             gain = target / max(values[k], 1e-6)
             out += [text(left - 10, y + 5, channel, fill=INK, anchor="end"),
                     f'<path d="M{left:.1f} {y - 9:.1f}H{max(px(values[k]) - 4, left):.1f}'
                     f'q4 0 4 4v10q0 4 -4 4H{left:.1f}z" fill="{color}"/>',
-                    text(right + 14, y + 5,
+                    text(right + 22, y + 5,
                          f"{gain:.0f}×" if gain >= 10 else f"{gain:.2f}×",
                          fill=INK, size=15, weight=600)]
         out += [line(px(target), top - 4, px(target), top + 108, MUTED, 1.5,
@@ -140,8 +149,8 @@ def pictures(name: str, arr: np.ndarray) -> dict[str, list[np.ndarray]]:
     out = {f"channel-stretch-{name}": [arr, stretched]}
     if name == "trunkfish":  # the filefish never reaches the cap
         uncapped = as_uint8((arr.astype(np.float32) - los) * (255.0 / (his - los)))
-        out["channel-stretch-cap"] = [crop(f, SHADOW[name]) for f in (arr, stretched, uncapped)]
+        out["channel-stretch-cap"] = [crop(f, NOISY[name]) for f in (arr, stretched, uncapped)]
     for method, run in (("gray-world", correct.gray_world), ("white-patch", correct.white_patch)):
         result = run(arr)
-        out[f"{method}-{name}"] = [arr, result, crop(result, SHADOW[name])]
+        out[f"{method}-{name}"] = [arr, result, crop(result, NOISY[name])]
     return out

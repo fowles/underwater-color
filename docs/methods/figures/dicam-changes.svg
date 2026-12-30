@@ -2,39 +2,56 @@
 <title>Average change DICAM makes to each channel</title>
 <rect width="960" height="248" fill="#ffffff"/>
 <text x="30.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">What DICAM changes in each channel</text>
-<text x="70.0" y="62.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Very red-starved (trunkfish)</text>
-<line x1="104.0" y1="78.0" x2="104.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="104.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">−30</text>
-<line x1="160.0" y1="78.0" x2="160.0" y2="186.0" stroke="#c2c2c2" stroke-width="1" />
-<text x="160.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
-<line x1="253.3" y1="78.0" x2="253.3" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="253.3" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+50</text>
-<line x1="346.7" y1="78.0" x2="346.7" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="346.7" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+100</text>
-<line x1="440.0" y1="78.0" x2="440.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="440.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+150</text>
-<text x="86.0" y="105.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">R</text>
-<rect x="160.0" y="91.0" width="214.9" height="18" fill="#ec4647"/>
-<text x="86.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">G</text>
-<rect x="153.7" y="123.0" width="19.2" height="18" fill="#008a17"/>
-<text x="86.0" y="169.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">B</text>
-<rect x="132.5" y="155.0" width="27.5" height="18" fill="#257de0"/>
-<text x="530.0" y="62.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Plenty of red (filefish)</text>
-<line x1="564.0" y1="78.0" x2="564.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="564.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">−30</text>
-<line x1="620.0" y1="78.0" x2="620.0" y2="186.0" stroke="#c2c2c2" stroke-width="1" />
-<text x="620.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
-<line x1="713.3" y1="78.0" x2="713.3" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="713.3" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+50</text>
-<line x1="806.7" y1="78.0" x2="806.7" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="806.7" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+100</text>
-<line x1="900.0" y1="78.0" x2="900.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
-<text x="900.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+150</text>
-<text x="546.0" y="105.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">R</text>
-<rect x="600.6" y="91.0" width="19.8" height="18" fill="#ec4647"/>
-<text x="546.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">G</text>
-<rect x="595.5" y="123.0" width="24.6" height="18" fill="#008a17"/>
-<text x="546.0" y="169.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">B</text>
-<rect x="593.7" y="155.0" width="26.5" height="18" fill="#257de0"/>
-<text x="70.0" y="234.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Average levels taken away (left of 0, done by multiplying) and added (right of 0).</text>
+<text x="30.0" y="62.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Very red-starved (trunkfish)</text>
+<line x1="44.0" y1="78.0" x2="44.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="44.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">−30</text>
+<line x1="82.0" y1="78.0" x2="82.0" y2="186.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="82.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="145.3" y1="78.0" x2="145.3" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="145.3" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+50</text>
+<line x1="208.7" y1="78.0" x2="208.7" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="208.7" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+100</text>
+<line x1="272.0" y1="78.0" x2="272.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="272.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+150</text>
+<text x="34.0" y="105.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">R</text>
+<rect x="82.0" y="91.0" width="145.8" height="18" fill="#ec4647"/>
+<text x="34.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">G</text>
+<rect x="77.7" y="123.0" width="13.0" height="18" fill="#008a17"/>
+<text x="34.0" y="169.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">B</text>
+<rect x="63.4" y="155.0" width="18.6" height="18" fill="#257de0"/>
+<text x="352.0" y="62.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Plenty of red (filefish)</text>
+<line x1="366.0" y1="78.0" x2="366.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="366.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">−30</text>
+<line x1="404.0" y1="78.0" x2="404.0" y2="186.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="404.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="467.3" y1="78.0" x2="467.3" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="467.3" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+50</text>
+<line x1="530.7" y1="78.0" x2="530.7" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="530.7" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+100</text>
+<line x1="594.0" y1="78.0" x2="594.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="594.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+150</text>
+<text x="356.0" y="105.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">R</text>
+<rect x="390.8" y="91.0" width="13.4" height="18" fill="#ec4647"/>
+<text x="356.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">G</text>
+<rect x="387.4" y="123.0" width="16.7" height="18" fill="#008a17"/>
+<text x="356.0" y="169.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">B</text>
+<rect x="386.2" y="155.0" width="18.0" height="18" fill="#257de0"/>
+<text x="674.0" y="62.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Open water (eagle ray)</text>
+<line x1="688.0" y1="78.0" x2="688.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="688.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">−30</text>
+<line x1="726.0" y1="78.0" x2="726.0" y2="186.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="726.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="789.3" y1="78.0" x2="789.3" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="789.3" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+50</text>
+<line x1="852.7" y1="78.0" x2="852.7" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="852.7" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+100</text>
+<line x1="916.0" y1="78.0" x2="916.0" y2="186.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="916.0" y="204.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">+150</text>
+<text x="678.0" y="105.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">R</text>
+<rect x="726.0" y="91.0" width="120.3" height="18" fill="#ec4647"/>
+<text x="678.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">G</text>
+<rect x="723.9" y="123.0" width="13.1" height="18" fill="#008a17"/>
+<text x="678.0" y="169.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">B</text>
+<rect x="689.4" y="155.0" width="36.6" height="18" fill="#257de0"/>
+<text x="30.0" y="234.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Average levels taken away (left of 0, done by multiplying) and added (right of 0).</text>
 </svg>

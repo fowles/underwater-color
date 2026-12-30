@@ -23,7 +23,7 @@ picked as favorite 24 times, ahead of hue-shift's 73% and 4.
    which keeps them from sharpening into visible contour rings. Textured reef
    and subjects get the full amount.
 
-   ![The gate against fine-detail energy: 0 up to 0.4, rising to 1 at 1.2. Half of the trunkfish photo and nearly all of the filefish photo is at full strength.](figures/hue-shift-clarity-gate.svg)
+   ![The gate against fine-detail energy: 0 up to 0.4, rising to 1 at 1.2. Half of the trunkfish photo and nearly all of the filefish photo is at full strength. The eagle ray photo runs from fully closed to far past 1.2.](figures/hue-shift-clarity-gate.svg)
 
 **Very red-starved.** The gate is black over the smooth sand behind the
 trunkfish and white over the fish and rock, so only those gain contrast. The
@@ -42,9 +42,20 @@ open everywhere except the pale, smooth background in the top right corner:
 ![Close-up of the filefish's head. With clarity, the soft corals behind it separate more clearly.](figures/hue-shift-clarity-filefish-closeup.jpg)
 ![Left: hue-shift. Right: hue-shift-clarity.](figures/hue-shift-clarity-closeup-labels.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** The gate closes over the smooth water and stays open over the
+whole reef, however far away. The ray's spots and the near coral get crisper,
+but so does the hazy reef in the distance.
+[hue-shift-clarity-near](hue-shift-clarity-near.md) is the version that leaves
+that part alone:
+
+![The eagle ray after hue-shift, a gate that is white over all of the reef and black over the open water, and the clarity result.](figures/hue-shift-clarity-eagle-ray.jpg)
+![Left to right: hue-shift, gate (white is full), hue-shift-clarity.](figures/hue-shift-clarity-labels.svg)
+![Close-up of the eagle ray. With clarity, its spots and the coral behind it have more contrast.](figures/hue-shift-clarity-eagle-ray-closeup.jpg)
+![Left: hue-shift. Right: hue-shift-clarity.](figures/hue-shift-clarity-closeup-labels.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 ## Source
 

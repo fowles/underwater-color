@@ -12,7 +12,7 @@ pixel by pixel wherever each one looks better.
    The `(1 − R) · G` factor matters: dark shadows, whose red is only noise,
    are barely touched instead of being amplified into red speckle.
 
-   ![Red after compensation against the pixel's green, for a pixel with each photo's average red. For the trunkfish it climbs from 2 to about 118 as green rises. For the filefish it stays near 130.](figures/ancuti-fusion-lift.svg)
+   ![Red after compensation against the pixel's green, for a pixel with each photo's average red. For the trunkfish it climbs from 2 to about 118 as green rises, and for the eagle ray from 2 to about 125. For the filefish it stays near 130.](figures/ancuti-fusion-lift.svg)
 
 2. **White balance.** Gray-world illuminant estimate in linear RGB,
    excluding the top and bottom 5% of pixels.
@@ -42,9 +42,18 @@ the white-balanced photo:
 ![The dark gamma copy, the weight map, and the fused result, darker and with more contrast than the original.](figures/ancuti-fusion-filefish-fused.jpg)
 ![Left to right: step 3b gamma 2, step 4 weight (white favors 3a), step 5 fused.](figures/ancuti-fusion-fused-labels.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** Steps 1 and 2 again take the cast out of the whole frame, and
+here that includes the water, which turns from blue to a flat gray-mauve while
+the reef goes olive. The method has no notion of water that ought to stay blue:
+
+![The eagle ray photo as shot, white balanced to an olive reef and gray-mauve water, and sharpened.](figures/ancuti-fusion-eagle-ray-inputs.jpg)
+![Left to right: original, step 2 white balanced, step 3a sharpened.](figures/ancuti-fusion-inputs-labels.svg)
+![The dark gamma copy, a weight map that is brightest on the near reef, and the fused result with a low-contrast olive reef and gray-mauve water.](figures/ancuti-fusion-eagle-ray-fused.jpg)
+![Left to right: step 3b gamma 2, step 4 weight (white favors 3a), step 5 fused.](figures/ancuti-fusion-fused-labels.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 ## Source
 

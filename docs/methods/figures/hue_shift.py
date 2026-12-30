@@ -7,8 +7,8 @@ import math
 import numpy as np
 
 from common import (
-    AXIS, BLUE, CHANNELS, EXAMPLES, GREEN, GRID, INK, MUTED, RED, arrow, channel_panel,
-    dot, line, measured, panel_notes, path, spread, svg, text,
+    AXIS, BLUE, CHANNELS, EXAMPLES, GREEN, GRID, INK, MUTED, RED, arrow, channel_panel, dot,
+    line, measured, panel_notes, path, shown, spread, svg, text,
 )
 from underwater_color import correct
 
@@ -118,11 +118,16 @@ def angle() -> str:
     out += [text(px(20), py(77) + 28, "red-starved: green rebuilds red"),
             text(px(136), py(20) + 24, "already red: small rotation",
                  anchor="middle")]
+    marked: dict[str, list] = {}  # photos at the same angle share one label
     for name, _ in EXAMPLES:
         m = measured()[name]["mean_red"]
         h = correct._hue_shift_angle(m)
-        out.append(dot(px(m), py(h), INK, 7))
-        out.append(text(px(m) + 12, py(h) - 8, f"{name}, {h:.0f}°", fill=INK,
+        marked.setdefault(f"{h:.0f}°", []).append((m, h, shown(name)))
+    for angle_, photos in marked.items():
+        out += [dot(px(m), py(h), INK, 7) for m, h, _ in photos]
+        m, h, _ = max(photos)
+        out.append(text(px(m) + 12, py(h) - 8,
+                        f"{' and '.join(n for *_, n in photos)}, {angle_}", fill=INK,
                         weight=600))
     return svg(315, "Hue rotation angle as a function of mean red", out)
 

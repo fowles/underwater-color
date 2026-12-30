@@ -21,9 +21,12 @@
 <text x="425.0" y="300.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">the pixel's green (0–255)</text>
 <path d="M90.0 257.5L760.0 113.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="760.0" cy="113.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="772.0" y="117.2" font-size="13" fill="#191919" text-anchor="start" font-weight="400">trunkfish, red 2</text>
 <path d="M90.0 98.1L760.0 96.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="760.0" cy="96.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M90.0 258.1L760.0 104.3" fill="none" stroke="#4a3aa7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="760.0" cy="104.3" r="5" fill="#4a3aa7" stroke="#ffffff" stroke-width="2"/>
 <text x="772.0" y="100.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">filefish, red 129</text>
+<text x="772.0" y="117.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">eagle ray, red 2</text>
+<text x="772.0" y="134.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">trunkfish, red 2</text>
 <text x="153.1" y="253.8" font-size="13" fill="#666666" text-anchor="start" font-weight="400">where green is dark, red stays dark</text>
 </svg>

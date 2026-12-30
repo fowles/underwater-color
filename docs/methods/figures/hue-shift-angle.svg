@@ -35,7 +35,8 @@
 <text x="191.2" y="134.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">red-starved: green rebuilds red</text>
 <text x="778.5" y="244.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">already red: small rotation</text>
 <circle cx="100.1" cy="78.7" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
-<text x="112.1" y="70.7" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish, 91°</text>
+<circle cx="97.6" cy="78.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="112.1" y="70.7" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish and eagle ray, 91°</text>
 <circle cx="745.6" cy="202.4" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
 <text x="757.6" y="194.4" font-size="13" fill="#191919" text-anchor="start" font-weight="600">filefish, 29°</text>
 </svg>

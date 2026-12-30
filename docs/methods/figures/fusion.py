@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from common import (
-    AXIS, BLUE, EXAMPLES, GRID, INK, as_uint8, dot, gray, labels, line, measured, path,
+    AXIS, BLUE, EXAMPLES, GRID, INK, as_uint8, dot, gray, labels, line, measured, path, shown,
     svg, text,
 )
 from underwater_color import correct
@@ -33,13 +33,17 @@ def lift() -> str:
     out += [text(px(v), bottom + 20, str(v), anchor="middle") for v in (0, 64, 128, 192, 255)]
     out.append(text((left + right) / 2, bottom + 40, "the pixel's green (0–255)",
                     anchor="middle"))
-    for (name, _), color in zip(EXAMPLES, (BLUE, "#f47230")):
+    ends = []
+    for (name, _), color in zip(EXAMPLES, (BLUE, "#f47230", "#4a3aa7"), strict=True):
         r, g, _ = (v / 255 for v in measured()[name]["fusion"]["mean"])
         points = [(px(x), py(255 * (r + correct.RED_COMPENSATION_ALPHA * (g - r) * (1 - r)
                                     * x / 255))) for x in (0, 255)]
-        out += [path(points, color), dot(*points[-1], color),
-                text(points[-1][0] + 12, points[-1][1] + 4, f"{name}, red {r * 255:.0f}",
-                     fill=INK)]
+        out += [path(points, color), dot(*points[-1], color)]
+        ends.append((points[-1][1], f"{shown(name)}, red {r * 255:.0f}"))
+    y = 0.0
+    for end, label in sorted(ends):  # keep labels a line apart where the lines meet
+        y = max(end, y + 17)
+        out.append(text(px(255) + 12, y + 4, label, fill=INK))
     out.append(text(px(24), py(5), "where green is dark, red stays dark"))
     return svg(315, "Ancuti red compensation as a function of local green", out)
 

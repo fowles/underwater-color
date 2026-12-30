@@ -25,7 +25,7 @@ When nothing in the frame is actually white, as with a blue-water background
 and no bright subject, the result is pushed toward whatever the brightest
 region happens to be.
 
-![Each channel's 99th percentile in linear light, with a dashed line at white. For the trunkfish, red is close to 0 and needs 412×, green 1.64×, blue 1×. For the filefish, all three need between 1.04× and 1.10×.](figures/white-patch-gains.svg)
+![Each channel's 99th percentile in linear light, with a dashed line at white. For the trunkfish, red is close to 0 and needs 412×, green 1.64×, blue 1×. For the filefish, all three need between 1.04× and 1.10×. For the eagle ray, red needs 272×, green 1.97×, blue 1.13×.](figures/white-patch-gains.svg)
 
 **Very red-starved.** Even the brightest red in the trunkfish photo is close
 to black, so white-patch gives it 412×. The sand comes out white, but the rock
@@ -41,9 +41,17 @@ photo gets slightly brighter and little else changes:
 ![The filefish photo, a slightly brighter white-patch result, and a clean close-up.](figures/white-patch-filefish.jpg)
 ![Left to right: original, white-patch, close-up of the result.](figures/white-patch-labels.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** Nothing in this frame is white and lit without a cast, so there
+is no good reference. Red gets 272×, green nearly doubles, and the photo
+washes out to pale cyan, with lilac bands where the water's red noise is
+amplified:
+
+![The eagle ray photo, then the pale cyan white-patch result with lilac bands across the water, then a close-up of the blocky water.](figures/white-patch-eagle-ray.jpg)
+![Left to right: original, white-patch, close-up of the result.](figures/white-patch-labels.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 It is photo-only and never in `DEFAULT_VARIANTS`. When photogen used it, it
 was approved in 15% of the photos where it was shown (0% on noise-prone

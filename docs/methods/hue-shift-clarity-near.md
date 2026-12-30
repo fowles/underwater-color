@@ -18,10 +18,11 @@ whatever the matrix does. "Still blue after correction" is therefore a free
 proxy for distance. It lets the gate ask whether the correction succeeded at
 each spot: if so, add local contrast; if not, leave the haze unsharpened.
 
-![The warmth gate against b*: 0 below −25, rising to 1 at 0. Most of both photos falls between −10 and +9, on the upper part of the ramp.](figures/hue-shift-clarity-near-gate.svg)
+![The warmth gate against b*: 0 below −25, rising to 1 at 0. Most of the trunkfish and filefish photos falls between −10 and +9, on the upper part of the ramp. Over half of the eagle ray photo is below −25.](figures/hue-shift-clarity-near-gate.svg)
 
-Both example photos are close-ups with little open water, so neither reaches
-the "still blue" end and the two methods differ only slightly.
+The first two example photos are close-ups with little open water, so neither
+reaches the "still blue" end and the two methods differ only slightly. The
+third is a reef fading into blue water, where they visibly differ.
 
 **Very red-starved.** After hue-shift, the trunkfish and rock are close to
 neutral and keep most of their clarity. The bluer sand gets less, though the
@@ -41,9 +42,24 @@ bluish corals behind it get less:
 ![The filefish with hue-shift-clarity and hue-shift-clarity-near. The corals are slightly softer in the second.](figures/hue-shift-clarity-near-filefish.jpg)
 ![Left: hue-shift-clarity. Right: hue-shift-clarity-near.](figures/hue-shift-clarity-near-labels.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** This is the case the method is for. The texture gate is open
+over the whole reef, but the distant part is still blue after hue-shift, so
+warmth closes over it. Only the ray and the nearest coral keep some clarity:
+
+![Gates for the eagle ray photo. Texture is white over all of the reef; warmth is black except for the ray and the near coral at the left and bottom; combined matches warmth.](figures/hue-shift-clarity-near-eagle-ray-gates.jpg)
+![Left to right: texture gate, warmth, both combined.](figures/hue-shift-clarity-near-gates-labels.svg)
+![The eagle ray with both methods. With near, the ray still stands out and the reef behind it is softer.](figures/hue-shift-clarity-near-eagle-ray.jpg)
+![Left: hue-shift-clarity. Right: hue-shift-clarity-near.](figures/hue-shift-clarity-near-labels.svg)
+
+In a close-up of the distant reef, hue-shift-clarity darkens and sharpens the
+haze, and this method leaves it soft:
+
+![Close-up of the distant reef. With hue-shift-clarity it is darker, with harder edges; with near it stays hazy.](figures/hue-shift-clarity-near-eagle-ray-haze.jpg)
+![Left to right: hue-shift-clarity, hue-shift-clarity-near.](figures/hue-shift-clarity-near-haze-labels.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 ## Source
 

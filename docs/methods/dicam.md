@@ -24,7 +24,7 @@ since it comes from the small image, so it is scaled by how bright each pixel
 is compared with its surroundings. The result has DICAM's color and the
 original's detail.
 
-![The average change per channel. The trunkfish photo gains about 115 levels of red and loses about 15 of blue. The filefish photo loses 10 to 14 levels in every channel and gains almost nothing.](figures/dicam-changes.svg)
+![The average change per channel. The trunkfish photo gains about 115 levels of red and loses about 15 of blue. The filefish photo loses 10 to 14 levels in every channel and gains almost nothing. The eagle ray photo gains about 95 levels of red and loses about 29 of blue.](figures/dicam-changes.svg)
 
 **Very red-starved.** Nearly all of the correction is added red. The full-size
 result matches DICAM's color, and its close-up is sharper than the small image
@@ -43,9 +43,18 @@ color to add and the map is black:
 ![The full-size filefish result, a soft close-up of DICAM's own output, and the same close-up of the result with fine detail.](figures/dicam-filefish-closeup.jpg)
 ![Left to right: result, close-up of DICAM's output, close-up of the result.](figures/dicam-closeup-labels.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** DICAM adds red by place. The reef and the ray get a lot and
+turn neutral, while the open water gets little and stays blue. It also takes
+away more blue here than from the trunkfish:
+
+![The eagle ray photo at DICAM's working size, DICAM's output with a neutral reef against blue water, and a map of added red that is bright on the reef and dark over the water.](figures/dicam-eagle-ray-steps.jpg)
+![Left to right: step 1 shrunk photo, step 2 DICAM's output, step 3 color to add.](figures/dicam-steps-labels.svg)
+![The full-size eagle ray result, a soft close-up of the ray in DICAM's output, and the same close-up of the result with crisp spots.](figures/dicam-eagle-ray-closeup.jpg)
+![Left to right: result, close-up of DICAM's output, close-up of the result.](figures/dicam-closeup-labels.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 
 **On the web page** the network runs through onnxruntime-web at 512 px

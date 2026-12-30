@@ -12,12 +12,25 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 MEASURED = HERE / "samples" / "measured.json"
-# (name, heading): one frame with almost no red, and one with plenty.
+# (name, heading): one frame with almost no red, one with plenty, and one of a
+# reef fading into open water.
 EXAMPLES = (("trunkfish", "Very red-starved"),
-            ("filefish", "Plenty of red"))
+            ("filefish", "Plenty of red"),
+            ("eagle-ray", "Open water"))
+
+
+def shown(name: str) -> str:
+    """A photo's file name as a label."""
+    return name.replace("-", " ")
+
+
 # Close-ups, as (left, top, size) fractions of the frame.
-SUBJECT = {"trunkfish": (0.47, 0.29, 0.36), "filefish": (0.42, 0.22, 0.36)}
-SHADOW = {"trunkfish": (0.03, 0.55, 0.14), "filefish": (0.03, 0.55, 0.14)}
+SUBJECT = {"trunkfish": (0.47, 0.29, 0.36), "filefish": (0.42, 0.22, 0.36),
+           "eagle-ray": (0.44, 0.36, 0.36)}
+# Where amplified noise shows: dark rock, a shadow, and plain water.
+NOISY = {"trunkfish": (0.03, 0.55, 0.14), "filefish": (0.03, 0.55, 0.14),
+         "eagle-ray": (0.78, 0.25, 0.14)}
+HAZE = (0.28, 0.02, 0.36)  # the eagle ray's distant reef
 
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 RED, GREEN, BLUE = "#ec4647", "#008a17", "#257de0"

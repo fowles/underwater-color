@@ -26,13 +26,13 @@ form for video.
    mean red (`HUE_SHIFT_MEAN_RED` → `HUE_SHIFT_ANGLES`): about 90° for a
    red-starved frame, down to about 20° for one that already has red.
 
-   ![The rotation angle against the frame's mean red: 92° at 0, a plateau near 77° from 15 to 55, then a fall to 20° at 140 and above. The two example photos below are marked: trunkfish at 91° and filefish at 29°.](figures/hue-shift-angle.svg)
+   ![The rotation angle against the frame's mean red: 92° at 0, a plateau near 77° from 15 to 55, then a fall to 20° at 140 and above. The three example photos below are marked: trunkfish and eagle ray at 91°, filefish at 29°.](figures/hue-shift-angle.svg)
 
 3. **Stretch.** Map each channel's 0.4th / 99.9th percentile (measured after
    step 1) to 0 / 255.
 
-Here are two frames from opposite ends of the table. In each set, the photos
-and histograms run left to right: as shot, after step 1, and after step 3. The
+Here are two frames from opposite ends of the table, and one of a reef fading
+into open water. In each set, the photos and histograms run left to right: as shot, after step 1, and after step 3. The
 dial shows the frame's own angle.
 
 **Very red-starved.** This frame has almost no red (mean 2 of 255), so `h` is
@@ -49,9 +49,17 @@ the stretch adds some contrast:
 ![An orange filefish among soft corals, three times. The first two look almost the same; the third has deeper orange and more contrast.](figures/hue-shift-filefish-stages.jpg)
 ![The dial's arrow has moved only 29° and still points near red. R′ = 0.99·R + 0.23·G − 0.23·B. All three channels cover nearly the full range from the start.](figures/hue-shift-filefish-steps.svg)
 
-*Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The
-figures are made by running this library on the full-size photos, with
-[`figures/draw.py`](figures/draw.py).*
+**Open water.** This frame has as little red as the trunkfish's, so it gets the
+same 91°. The ray and the nearest coral come out close to neutral, but the
+water stays blue, and so does the reef behind it. One matrix for the whole
+frame cannot undo the extra blue that distance adds:
+
+![A spotted eagle ray over a reef that fades into blue water, three times: as shot, all cyan and blue; after red is rebuilt, a paler blue; after the stretch, a black and white ray against deep blue.](figures/hue-shift-eagle-ray-stages.jpg)
+![The dial's arrow has swung 91°. R′ = 0.45·R + 0.93·G − 0.38·B. Red starts squeezed against 0, spreads out when rebuilt, and is stretched to the full range, but most of its pixels stay dark while most of blue's stay bright.](figures/hue-shift-eagle-ray-steps.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running this library on the full-size
+photos, with [`figures/draw.py`](figures/draw.py).*
 
 Red is *synthesised* from green and blue rather than amplified, so unlike
 [channel-stretch](channel-stretch.md) it needs no gain cap and stays much

@@ -10,7 +10,7 @@ import numpy as np
 
 from common import (
     AXIS, CHANNELS, EXAMPLES, GRID, INK, SUBJECT, as_uint8, crop, labels, line, measured,
-    svg, text,
+    shown, svg, text,
 )
 from underwater_color import dicam
 
@@ -45,13 +45,13 @@ def measure(arr: np.ndarray) -> dict:
 
 def changes() -> str:
     """How far DICAM moves each channel on average, down and up."""
-    top, zero = 78.0, 160.0
-    scale = 280.0 / 150  # px per level
+    top, zero = 78.0, 82.0
+    scale = 190.0 / 150  # px per level
 
     out = [text(30, 30, "What DICAM changes in each channel", size=16, fill=INK, weight=600)]
     for n, (name, heading) in enumerate(EXAMPLES):
-        x0 = zero + n * 460
-        out.append(text(x0 - 90, top - 16, f"{heading} ({name})", fill=INK, size=15, weight=600))
+        x0 = zero + n * 322
+        out.append(text(x0 - 52, top - 16, f"{heading} ({shown(name)})", fill=INK, size=15, weight=600))
         for t in (-30, 0, 50, 100, 150):
             x = x0 + t * scale
             out += [line(x, top, x, top + 108, AXIS if t == 0 else GRID),
@@ -61,10 +61,10 @@ def changes() -> str:
         for k, (channel, color) in enumerate(CHANNELS):
             y = top + 22 + k * 32
             down, up = change["darker"][k] * scale, change["brighter"][k] * scale
-            out += [text(x0 - 74, y + 5, channel, fill=INK, anchor="end"),
+            out += [text(x0 - 48, y + 5, channel, fill=INK, anchor="end"),
                     f'<rect x="{x0 + down:.1f}" y="{y - 9:.1f}" width="{up - down:.1f}" '
                     f'height="18" fill="{color}"/>']
-    out.append(text(70, top + 156, "Average levels taken away (left of 0, done by multiplying) "
+    out.append(text(30, top + 156, "Average levels taken away (left of 0, done by multiplying) "
                     "and added (right of 0)."))
     return svg(248, "Average change DICAM makes to each channel", out)
 
@@ -76,12 +76,16 @@ def graphs() -> dict[str, str]:
             "dicam-closeup-labels": labels(["Result", "Close-up: DICAM's output",
                                             "Close-up: result"])}
 
+# A tighter close-up than SUBJECT, to show fine detail.
+DETAIL = {name: (*SUBJECT[name][:2], 0.16) for name, _ in EXAMPLES}
+DETAIL["eagle-ray"] = (0.52, 0.46, 0.16)
+
 
 def pictures(name: str, arr: np.ndarray) -> dict[str, list[np.ndarray]]:
     small, out, result = run(arr)
     h, w = arr.shape[:2]
     enlarged = cv2.resize(as_uint8(out * 255), (w, h), interpolation=cv2.INTER_LINEAR)
-    box = (SUBJECT[name][0], SUBJECT[name][1], 0.16)
+    box = DETAIL[name]
     return {f"dicam-{name}-steps": [as_uint8(small * 255), as_uint8(out * 255),
                                     as_uint8((out - small) * 255)],
             f"dicam-{name}-closeup": [result, crop(enlarged, box), crop(result, box)]}
