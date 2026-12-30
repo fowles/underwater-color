@@ -12,32 +12,35 @@ so memory grows with image size. This library therefore:
 
 1. shrinks the photo so its long side is at most 1024 px (`WORK_LONGEST`);
 2. runs DICAM on that;
-3. takes the per-pixel ratio of DICAM's output to its input, which is
-   smooth, scales that ratio map back up to full resolution, and multiplies
-   it into the original.
+3. compares DICAM's output with its input, scales that color change up to full
+   resolution, and applies it to the original photo. Where DICAM darkens a
+   channel, the original is multiplied. Where it brightens one, the difference
+   is added.
 
-The result keeps the original's full-resolution detail. It also has DICAM's
-color, unless a channel is so dark that it needs more than 10× (`RATIO_CLIP`).
-The cap is there because a ratio over a value near zero is mostly noise.
+Brightening is added because underwater red is often close to zero. Reaching
+DICAM's red by multiplying would take a gain of about 60× on the trunkfish
+photo below, and that would mostly amplify noise. The added color is blurry,
+since it comes from the small image, so it is scaled by how bright each pixel
+is compared with its surroundings. The result has DICAM's color and the
+original's detail.
 
-![The median multiplier per channel. For the filefish, all three are near 0.9×. For the trunkfish, green and blue are near 1× and red sits at the 10× limit.](figures/dicam-ratios.svg)
+![The average change per channel. The trunkfish photo gains about 115 levels of red and loses about 15 of blue. The filefish photo loses 10 to 14 levels in every channel and gains almost nothing.](figures/dicam-changes.svg)
 
-**Plenty of red.** The filefish photo shows the method working as intended. The
-ratio is close to 1× everywhere, the result matches DICAM's own output, and
-the close-up is sharper than the small image DICAM produced:
+**Very red-starved.** Nearly all of the correction is added red. The full-size
+result matches DICAM's color, and its close-up is sharper than the small image
+DICAM produced:
 
-![The filefish photo at DICAM's working size, DICAM's output with a little more contrast, and a ratio map that is close to mid-gray.](figures/dicam-filefish-steps.jpg)
-![Left to right: step 1 shrunk photo, step 2 DICAM's output, step 3 ratio (gray is 1×).](figures/dicam-steps-labels.svg)
-![The full-size filefish result, a soft close-up of DICAM's own output, and the same close-up of the result with fine detail.](figures/dicam-filefish-closeup.jpg)
+![The trunkfish photo at DICAM's working size, DICAM's output with white sand and brown rock, and the red that is added.](figures/dicam-trunkfish-steps.jpg)
+![Left to right: step 1 shrunk photo, step 2 DICAM's output, step 3 color to add.](figures/dicam-steps-labels.svg)
+![The full-size trunkfish result with white sand and brown rock; a soft close-up of DICAM's output; and the same close-up of the result with fine detail.](figures/dicam-trunkfish-closeup.jpg)
 ![Left to right: result, close-up of DICAM's output, close-up of the result.](figures/dicam-closeup-labels.svg)
 
-**Very red-starved.** The trunkfish photo shows the limit. DICAM itself
-corrects it well (step 2), but that takes about 60× on red for a typical pixel.
-The cap stops it at 10×, so the full-size result stays cyan:
+**Plenty of red.** DICAM only darkens this photo a little, so there is almost no
+color to add and the map is black:
 
-![The trunkfish photo at DICAM's working size, DICAM's output with white sand and brown rock, and a ratio map that is red all over.](figures/dicam-trunkfish-steps.jpg)
-![Left to right: step 1 shrunk photo, step 2 DICAM's output, step 3 ratio (gray is 1×).](figures/dicam-steps-labels.svg)
-![The full-size trunkfish result, still cyan; a soft close-up of DICAM's neutral output; and a sharp but cyan close-up of the result.](figures/dicam-trunkfish-closeup.jpg)
+![The filefish photo at DICAM's working size, DICAM's slightly darker output, and an almost entirely black map of color to add.](figures/dicam-filefish-steps.jpg)
+![Left to right: step 1 shrunk photo, step 2 DICAM's output, step 3 color to add.](figures/dicam-steps-labels.svg)
+![The full-size filefish result, a soft close-up of DICAM's own output, and the same close-up of the result with fine detail.](figures/dicam-filefish-closeup.jpg)
 ![Left to right: result, close-up of DICAM's output, close-up of the result.](figures/dicam-closeup-labels.svg)
 
 *Photos: trunkfish by Matthew Kulukundis, filefish by Delia Kulukundis. The

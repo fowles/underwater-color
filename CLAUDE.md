@@ -113,6 +113,11 @@ web page links each tile to its doc on GitHub (so it renders).
 - **Video bakes ONE frozen filter per clip**, its parameters estimated from 12
   sampled frames and then held for the clip's whole length. Per-frame
   estimation breathes — the color visibly pulses shot to shot.
+- **`dicam.transfer` darkens by multiplying and brightens by adding**, never the
+  reverse. A gain large enough to restore near-zero red multiplies noise, and a
+  capped one leaves the photo cyan
+  (`test_transfer_restores_a_channel_that_is_nearly_zero`,
+  `test_transfer_takes_added_color_detail_from_brightness_not_noise`).
 - **`dicam.preflight()` fires only when `dicam` is in play**, and torch is
   imported lazily inside the functions that need it, so the `[dicam]` extra
   stays optional and a plain `import underwater_color` never pays torch's

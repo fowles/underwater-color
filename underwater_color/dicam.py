@@ -16,11 +16,13 @@ CHECKPOINT_FILE = "DICAM_60.pt"              # local cache filename (upstream na
 CHECKPOINT_SHA256 = "b747fe58a954fa6bd1c22a1e8a08a082506d097cd1814821abc8715fca793b7e"
 
 # DICAM is fully-convolutional (no spatial downsampling) so memory scales with
-# resolution; run it at a capped working size and transfer the color correction
-# to native res via a multiplicative ratio map (see enhance()).
+# resolution; run it at a capped working size and carry its color change up to
+# native resolution (see transfer()).
 WORK_LONGEST = 1024      # DICAM runs at this longest-side
-RATIO_EPS = 1e-3         # stabilizes the out/input ratio near black
-RATIO_CLIP = 10.0        # clamp ratio to avoid blowups from near-zero input
+GAIN_EPS = 1e-3          # stabilizes the darkening gain near black
+DETAIL_EPS = 1e-2        # stabilizes the brightness detail near black
+DETAIL_CLIP = 3.0        # ... and bounds it at a bright speck on black
+LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
 _LOCK = threading.Lock()
 _MODEL = None  # cached nn.Module
@@ -146,20 +148,31 @@ def work_input(arr: np.ndarray, longest: int = WORK_LONGEST) -> np.ndarray:
 
 def transfer(arr: np.ndarray, small_f: np.ndarray,
              out_small: np.ndarray) -> np.ndarray:
-    """Carry DICAM's color from the working resolution back to ``arr``'s:
-    the ratio of its output ``out_small`` to its input ``small_f`` (both
-    float HxWx3 in [0, 1]) is smooth, so it upsamples cleanly and is applied
-    to the full-res original, keeping native detail. Returns uint8 HxWx3."""
+    """Carry DICAM's color from the working resolution back to ``arr``'s,
+    given its input ``small_f`` and output ``out_small`` (both float HxWx3 in
+    [0, 1]), keeping the original's detail. Returns uint8 HxWx3.
+
+    Where DICAM darkens a channel, the original is multiplied. Where it
+    brightens one, the difference is ADDED, never multiplied: underwater red
+    is often within a few levels of zero, so reaching DICAM's red would take a
+    gain of 60 or more on what is mostly noise. The added color has no detail
+    of its own, so it follows the original's local brightness instead."""
     import cv2
     h, w = arr.shape[:2]
-    ratio_small = np.clip((out_small + RATIO_EPS) / (small_f + RATIO_EPS), 0.0, RATIO_CLIP)
-    ratio_full = cv2.resize(ratio_small, (w, h), interpolation=cv2.INTER_LINEAR)
-    enhanced = np.clip(arr.astype(np.float32) * ratio_full, 0, 255)
-    return np.rint(enhanced).astype(np.uint8)
+
+    def up(plane: np.ndarray) -> np.ndarray:
+        return cv2.resize(plane, (w, h), interpolation=cv2.INTER_LINEAR)
+
+    full = arr.astype(np.float32) / 255.0
+    gain = np.minimum((out_small + GAIN_EPS) / (small_f + GAIN_EPS), 1.0)
+    lift = np.maximum(out_small - small_f, 0.0)
+    detail = (full @ LUMA + DETAIL_EPS) / (up(small_f @ LUMA) + DETAIL_EPS)
+    enhanced = full * up(gain) + up(lift) * np.minimum(detail, DETAIL_CLIP)[..., None]
+    return np.rint(np.clip(enhanced, 0.0, 1.0) * 255.0).astype(np.uint8)
 
 
 def enhance(arr: np.ndarray) -> np.ndarray:
-    """DICAM color correction via ratio-map transfer: DICAM runs on
+    """DICAM color correction: DICAM runs on
     work_input(arr), and transfer() applies its color at native resolution.
     uint8 HxWx3 (RGB) in, uint8 HxWx3 out."""
     import torch

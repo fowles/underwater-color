@@ -92,8 +92,47 @@ def test_transfer_rounds_rather_than_truncates():
     """Truncating would darken every photo by about half a level."""
     arr = np.random.default_rng(9).integers(20, 180, size=(64, 64, 3), dtype=np.uint8)
     small = dc.work_input(arr)
-    out_small = np.clip(small * 1.237, 0, 1)
-    exact = arr * ((out_small + dc.RATIO_EPS) / (small + dc.RATIO_EPS))
+    out_small = small * 0.837
+    exact = arr * ((out_small + dc.GAIN_EPS) / (small + dc.GAIN_EPS))
     error = dc.transfer(arr, small, out_small) - exact
     assert np.abs(error).max() <= 0.501
     assert abs(error.mean()) < 0.02
+
+
+def test_transfer_reproduces_the_network_when_nothing_was_shrunk():
+    """At the working size there is no detail to add back, so the result is
+    DICAM's own output, however large the change."""
+    rng = np.random.default_rng(3)
+    arr = rng.integers(0, 256, size=(40, 60, 3), dtype=np.uint8)
+    arr[..., 0] //= 64  # almost no red
+    out_small = rng.random((40, 60, 3), dtype=np.float32)
+    got = dc.transfer(arr, dc.work_input(arr), out_small)
+    assert np.abs(got - out_small * 255).max() <= 1.0
+
+
+def _red_starved(noise: int):
+    """A gray scene seen through water that took all but a trace of red, with
+    pixel-level texture, and the neutral picture DICAM would make of it."""
+    rng = np.random.default_rng(5)
+    gray = np.tile(np.linspace(60, 180, 512), (512, 1)) + rng.normal(0, 12, (512, 512))
+    arr = np.stack([rng.integers(0, noise + 1, gray.shape), gray, gray], axis=2)
+    arr = np.clip(arr, 0, 255).astype(np.uint8)
+    small = dc.work_input(arr, longest=128)
+    return arr, small, np.repeat(small[..., 1:2], 3, axis=2)
+
+
+def test_transfer_restores_a_channel_that_is_nearly_zero():
+    """Any capped gain on red's 0-3 levels would leave the photo cyan."""
+    arr, small, neutral = _red_starved(noise=3)
+    means = dc.transfer(arr, small, neutral).reshape(-1, 3).mean(axis=0)
+    assert abs(means[0] - means[1]) < 2
+
+
+def test_transfer_takes_added_color_detail_from_brightness_not_noise():
+    """The rebuilt red follows the scene's texture; amplified, red's own noise
+    would swamp it."""
+    arr, small, neutral = _red_starved(noise=3)
+    out = dc.transfer(arr, small, neutral).astype(float)
+    red, green = (out[..., k] - out[..., k].mean(axis=0) for k in (0, 1))
+    assert np.corrcoef(red.ravel(), green.ravel())[0, 1] > 0.95
+    assert np.abs(out[..., 0] - out[..., 1]).max() < 30

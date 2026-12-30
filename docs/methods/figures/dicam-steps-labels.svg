@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 34" width="960" height="34" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-<title>1. Shrunk photo, 2. DICAM's output, 3. Ratio (gray = 1×)</title>
+<title>1. Shrunk photo, 2. DICAM's output, 3. Color to add</title>
 <rect width="960" height="34" fill="#ffffff"/>
 <text x="148.0" y="21.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">1. Shrunk photo</text>
 <text x="480.0" y="21.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">2. DICAM's output</text>
-<text x="812.0" y="21.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">3. Ratio (gray = 1×)</text>
+<text x="812.0" y="21.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">3. Color to add</text>
 </svg>

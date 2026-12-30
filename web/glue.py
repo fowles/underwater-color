@@ -9,7 +9,7 @@ imports cleanly under CPython too, which is how tests/test_web.py checks it.
 
 torch has no Pyodide build, so DICAM is the exception: worker.js runs the
 network (web/dicam.onnx, from export_dicam.py) under onnxruntime-web, and
-this file does the resize and ratio-map transfer around it with the library's
+this file does the resize and color transfer around it with the library's
 own dicam.work_input and dicam.transfer.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ ONNX_MODELS = {"dicam": "dicam.onnx"}
 # DICAM's working size on the page, in place of dicam.WORK_LONGEST (1024).
 # Memory scales with pixels, and at 1024 px one intermediate alone is ~2.4 GB,
 # past what onnxruntime-web's wasm32 heap can allocate (704x528 already fails).
-# 512 fits at any aspect ratio. Its ratio map is coarser, so the page's dicam
+# 512 fits at any aspect ratio. Its color map is coarser, so the page's dicam
 # differs from the library's by ~1.4 levels mean, ~7 at the 99th percentile.
 DICAM_WEB_LONGEST = 512
 
