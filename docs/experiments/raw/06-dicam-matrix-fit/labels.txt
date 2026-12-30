@@ -1,0 +1,7 @@
+records 198 missing photo 0
+mean red 0-256: n=198 dicam 113 hue-shift 145 clarity 153 | only dicam 30, only hue-shift 62 | favorites dicam 4 hue-shift 4
+mean red 0-10: n=52 dicam 18 hue-shift 40 clarity 38 | only dicam 6, only hue-shift 28 | favorites dicam 2 hue-shift 1
+mean red 10-30: n=16 dicam 9 hue-shift 12 clarity 15 | only dicam 3, only hue-shift 6 | favorites dicam 0 hue-shift 1
+mean red 30-60: n=55 dicam 36 hue-shift 38 clarity 42 | only dicam 9, only hue-shift 11 | favorites dicam 1 hue-shift 2
+mean red 60-256: n=75 dicam 50 hue-shift 55 clarity 58 | only dicam 12, only hue-shift 17 | favorites dicam 1 hue-shift 0
+mean red 30-256: n=130 dicam 86 hue-shift 93 clarity 100 | only dicam 21, only hue-shift 28 | favorites dicam 2 hue-shift 2

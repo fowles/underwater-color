@@ -25,6 +25,9 @@ other byte was altered. Because they are verbatim, these files are exempt
 from the repository's license-header rule, and are covered by its MIT
 license like everything else.
 
+Experiment 06 was saved directly from the session that ran it, with nothing
+recovered or altered.
+
 ## Re-running
 
 The scripts document the analyses; most will not run as they are. They
@@ -38,6 +41,7 @@ maintained to run from this repository.
 | `03-hue-shift-fit/` | [03](../03-hue-shift-fit.md) |
 | `04-scorer-and-removal/` | [04](../04-scorer-and-removal.md) |
 | `05-label-round-2/` | [05](../05-label-round-2.md) |
+| `06-dicam-matrix-fit/` | [06](../06-dicam-matrix-fit.md) |
 
 Experiment 01 has no directory: its raw output was not kept anywhere.
 Experiment 02 describes a protocol and has none.
