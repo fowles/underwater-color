@@ -36,8 +36,8 @@ filtering, so it should keep a clip-wide form for video like hue-shift's. That
 has not been built.
 
 Here are the same three frames as on the [hue-shift](hue-shift.md) page,
-beside hue-shift and DICAM's own output. The histograms show this method's
-steps 1 and 5, then hue-shift's result.
+beside hue-shift and DICAM's own output. The histograms show the
+same three results, in the same order.
 
 **Very red-starved.** hue-shift already looks similar here. The new version holds
 all three channels back from the top, as DICAM does, so the sand is slightly
@@ -45,7 +45,7 @@ darker and keeps more detail:
 
 ![The trunkfish three times, with white sand and brown rock in each. The adaptive and DICAM versions have slightly darker sand than hue-shift.](figures/hue-shift-adaptive-trunkfish.jpg)
 ![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
-![Levels: red 6 to 227, green −2 to 236, blue −11 to 251. Red and green stop short of 255, where hue-shift's reach it.](figures/hue-shift-adaptive-trunkfish-steps.svg)
+![Levels: red 6 to 227, green −2 to 236, blue −11 to 251. In the histograms, hue-shift's channels all reach 255, while red and green stop short of it in both the adaptive and DICAM results.](figures/hue-shift-adaptive-trunkfish-steps.svg)
 
 **Plenty of red.** The frame is a little brighter than hue-shift's, matching
 DICAM's. The white points are above 255, but the roll-off keeps the pale
@@ -53,7 +53,7 @@ background from clipping:
 
 ![The filefish three times. The body is orange in all of them; hue-shift's is the most saturated.](figures/hue-shift-adaptive-filefish.jpg)
 ![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
-![Levels: red 9 to 274, green 8 to 264, blue −8 to 263. The bright background peaks just below 255.](figures/hue-shift-adaptive-filefish-steps.svg)
+![Levels: red 9 to 274, green 8 to 264, blue −8 to 263. In all three histograms the bright background is a tall peak near the top; in the adaptive and DICAM results it stops just below 255.](figures/hue-shift-adaptive-filefish-steps.svg)
 
 **Open water.** The biggest change. hue-shift turns the water navy. Black
 points above 40 keep the haze, and a red white point of 328 brings the reef
@@ -61,7 +61,7 @@ and the ray back to neutral, close to DICAM:
 
 ![The eagle ray three times. hue-shift gives deep navy water and a blue reef; the adaptive and DICAM versions both give pale blue water and a neutral reef.](figures/hue-shift-adaptive-eagle-ray.jpg)
 ![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
-![Levels: red 41 to 328, green 45 to 306, blue 42 to 256. No channel reaches down to 0, and red spreads further up than in hue-shift's result.](figures/hue-shift-adaptive-eagle-ray-steps.svg)
+![Levels: red 41 to 328, green 45 to 306, blue 42 to 256. In the histograms, hue-shift's channels start at 0. The adaptive and DICAM ones start well above it, with DICAM's a little higher still.](figures/hue-shift-adaptive-eagle-ray-steps.svg)
 
 *Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
 Kulukundis. The figures are made by running the prototype on the full-size

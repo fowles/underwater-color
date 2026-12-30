@@ -67,13 +67,19 @@ def enhance(arr: np.ndarray) -> np.ndarray:
 
 def measure(arr: np.ndarray) -> dict:
     """What the graphs need beyond hue-shift's measurements: this method's own
-    rebuilt red, and the levels it picks."""
+    rebuilt red, the levels it picks, and DICAM's output at its working size."""
     mixed = rebuilt(arr)
     red = np.percentile(mixed[..., 0], STATS_PCT)
     black, white = levels(np.percentile(arr.reshape(-1, 3), STATS_PCT, axis=0), red)
+    target = as_uint8(network.run(arr)[1] * 255)
     return {"red": np.bincount(as_uint8(mixed[..., 0]).ravel(), minlength=256).tolist(),
             "red_span": [float(red[0]), float(red[-1])],
-            "black": black.tolist(), "white": white.tolist()}
+            "black": black.tolist(), "white": white.tolist(),
+            "dicam": {name: {"counts": np.bincount(target[..., k].ravel(),
+                                                   minlength=256).tolist(),
+                             "span": np.percentile(target[..., k],
+                                                   (STATS_PCT[0], STATS_PCT[-1])).tolist()}
+                      for k, (name, _) in enumerate(CHANNELS)}}
 
 
 def photo_levels(photo: dict) -> tuple[np.ndarray, np.ndarray]:
@@ -171,34 +177,36 @@ def carried(counts: list[int], lo: float, hi: float, black: float, white: float)
 
 
 def histograms(heading: str, photo: dict) -> str:
-    """This method's rebuilt frame and its result, with hue-shift's between."""
+    """The three results, in the order of the photos above them."""
     black, white = photo_levels(photo)
     stages, own = photo["stages"]["red rebuilt"], photo["adaptive"]
-    first, plain, adaptive = {}, {}, {}
+    plain, adaptive, target = {}, {}, {}
     for k, (name, _) in enumerate(CHANNELS):
         counts, (lo, hi) = stages[name]["counts"], stages[name]["span"]
         plain[name] = (spread(counts, lo, hi), 0, 255)
         if name == "R":
             counts, (lo, hi) = own["red"], own["red_span"]
-        first[name] = (np.reshape(counts, (64, 4)).sum(axis=1), lo, hi)
         adaptive[name] = (carried(counts, lo, hi, black[k], white[k]),
                           max(black[k], 0), float(roll_off(white[k])))
-    out = [text(18, 32, f"{heading}: levels for this photo", size=16, fill=INK, weight=600)]
+        target[name] = (np.reshape(own["dicam"][name]["counts"], (64, 4)).sum(axis=1),
+                        *own["dicam"][name]["span"])
+    out = [text(18, 32, f"{heading}: the levels hue-shift-adaptive picks", size=16, fill=INK, weight=600)]
     for k, (name, color) in enumerate(CHANNELS):
         x = 24 + k * 200
         out += [dot(x, 57, color), text(x + 14, 62, f"{name}: {signed(black[k])} to "
                                         f"{signed(white[k])}", size=15, fill=INK)]
     top = 128.0
-    for n, (title, channels) in enumerate((("1. Red rebuilt", first),
-                                           ("5. Result", adaptive),
-                                           ("hue-shift’s result", plain))):
+    for n, (title, channels) in enumerate((("hue-shift", plain),
+                                           ("hue-shift-adaptive", adaptive),
+                                           ("DICAM (the target)", target))):
         out += channel_panel(n * 332.0, top, 296.0, title, channels)
     width, height = photo["size"]
     out += [text(18, top + 254, "Bars: each channel from its 0.4th to its 99.9th percentile. "
-                 f"Curves are each scaled to their own peak. Measured at {width} × {height}."),
-            text(18, top + 272, "Stretched curves draw each 8-bit level across the width it was "
-                 "stretched to; the photo itself has gaps between levels.")]
-    return svg(413, f"{heading}: channel histograms of both methods", out)
+                 f"Curves are each scaled to their own peak. Measured at {width} × {height}, "
+                 "DICAM at 1024 px."),
+            text(18, top + 272, "The first two graphs draw each 8-bit level across the width it was "
+                 "stretched to; the photos themselves have gaps between levels.")]
+    return svg(413, f"{heading}: channel histograms of all three results", out)
 
 
 def graphs() -> dict[str, str]:
