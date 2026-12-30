@@ -6,9 +6,18 @@ and functions in underwater_color.correct, so they cannot drift from the code.
 
 Writes into this directory by default. The committed files must match a fresh
 run (tests/test_method_figures.py).
+
+The graphs describe the two example photos at full size. Those originals are
+not in this repo, only 1200 px copies for the photo strips, so their pixel
+counts are committed in samples/hue-shift-measured.json. After changing
+hue_shift, measure them again before drawing:
+
+    uv run python docs/methods/figures/hue_shift.py --measure \\
+        trunkfish=ORIGINAL filefish=ORIGINAL
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -17,9 +26,12 @@ import numpy as np
 from PIL import Image
 
 from underwater_color import correct
+from underwater_color._imageio import open_image
 
 HERE = Path(__file__).resolve().parent
 # (name, heading): one frame near each end of the table.
+MEASURED = HERE / "samples" / "hue-shift-measured.json"
+STAGES = ("original", "red rebuilt", "stretched")
 EXAMPLES = (("trunkfish", "Very red-starved"),
             ("filefish", "Plenty of red"))
 
@@ -178,7 +190,7 @@ def angle() -> str:
             text(px(136), py(20) + 24, "already red: small rotation",
                  anchor="middle")]
     for name, _ in EXAMPLES:
-        m = mean_red(load(name))
+        m = measured()[name]["mean_red"]
         h = correct._hue_shift_angle(m)
         out.append(dot(px(m), py(h), INK, 7))
         out.append(text(px(m) + 12, py(h) - 8, f"{name}, {h:.0f}°", fill=INK,
@@ -191,8 +203,32 @@ def load(name: str) -> np.ndarray:
         return np.asarray(im.convert("RGB"))
 
 
-def mean_red(arr: np.ndarray) -> float:
-    return float(arr[..., 0].mean())
+def measure(arr: np.ndarray) -> dict:
+    """What the graphs need from a full-size photo: its mean red, and per
+    stage and channel the 256 level counts and the percentile span."""
+    frames = {}
+    for stage, frame in zip(STAGES, stages(arr)):
+        los, his = correct._percentile_bounds(
+            frame, correct.HUE_SHIFT_LOW_PCT, correct.HUE_SHIFT_HIGH_PCT)
+        frames[stage] = {
+            name: {"span": [float(los[k]), float(his[k])],
+                   "counts": np.bincount(frame[..., k].ravel(), minlength=256).tolist()}
+            for k, (name, _) in enumerate(CHANNELS)}
+    return {"size": [arr.shape[1], arr.shape[0]],
+            "mean_red": float(arr[..., 0].mean()), "stages": frames}
+
+
+def measured() -> dict:
+    return json.loads(MEASURED.read_text(encoding="utf-8"))
+
+
+def measure_originals(paths: dict[str, str]) -> None:
+    names = {name for name, _ in EXAMPLES}
+    if set(paths) != names:
+        raise SystemExit(f"--measure needs exactly these photos: {sorted(names)}")
+    out = {name: measure(np.asarray(open_image(Path(paths[name])).convert("RGB")))
+           for name, _ in EXAMPLES}
+    MEASURED.write_text(json.dumps(out) + "\n", encoding="utf-8")
 
 
 def stages(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -201,9 +237,9 @@ def stages(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return arr, correct._mix_red(arr, row).astype(np.uint8), correct.hue_shift(arr)
 
 
-def dial(heading: str, arr: np.ndarray) -> list[str]:
+def dial(heading: str, photo: dict) -> list[str]:
     """The frame's own angle, on a small copy of the hue circle."""
-    m = mean_red(arr)
+    m = photo["mean_red"]
     h = correct._hue_shift_angle(m)
     a, b, c = correct._hue_shift_row(h)
     cx, cy = 88.0, 84.0
@@ -218,14 +254,15 @@ def dial(heading: str, arr: np.ndarray) -> list[str]:
             text(190, 116, equation, size=15, fill=INK)]
 
 
-def histograms(heading: str, frames: tuple[np.ndarray, ...]) -> str:
+def histograms(heading: str, photo: dict) -> str:
     """The frame's angle, then per-channel histograms of each stage with the
     percentile span below."""
     titles = ("Original", "1. Red rebuilt", "3. Stretched")
     lo_pct, hi_pct = correct.HUE_SHIFT_LOW_PCT, correct.HUE_SHIFT_HIGH_PCT
     panel, gap, top, bottom = 296.0, 36.0, 216.0, 358.0
-    out = dial(heading, frames[0])
-    for n, (title, frame) in enumerate(zip(titles, frames)):
+    width, height = photo["size"]
+    out = dial(heading, photo)
+    for n, (title, stage) in enumerate(zip(titles, STAGES)):
         left = n * (panel + gap)
 
         def px(v: float) -> float:
@@ -233,9 +270,10 @@ def histograms(heading: str, frames: tuple[np.ndarray, ...]) -> str:
 
         out.append(text(px(0), top - 22, title, size=16, fill=INK, weight=600))
         out.append(line(px(0), bottom, px(255), bottom, AXIS))
-        los, his = correct._percentile_bounds(frame, lo_pct, hi_pct)
         for k, (name, color) in enumerate(CHANNELS):
-            counts, _ = np.histogram(frame[..., k], bins=64, range=(0, 256))
+            channel = photo["stages"][stage][name]
+            counts = np.reshape(channel["counts"], (64, 4)).sum(axis=1)
+            lo, hi = channel["span"]
             # Each curve is scaled to its own peak: the figure is about where
             # a channel sits, not how many pixels share a level.
             pts = [(px(i * 4 + 2), bottom - c / counts.max() * (bottom - top))
@@ -244,13 +282,14 @@ def histograms(heading: str, frames: tuple[np.ndarray, ...]) -> str:
             y = bottom + 42 + k * 18
             out.append(text(px(0) - 6, y + 4, name, fill=INK, anchor="end"))
             out.append(line(px(0), y, px(255), y))
-            out.append(line(px(los[k]), y, px(his[k]), y, color, 6,
+            out.append(line(px(lo), y, px(hi), y, color, 6,
                             'stroke-linecap="round"'))
         for v in (0, 128, 255):
             out.append(text(px(v), bottom + 20, str(v), anchor="middle"))
     out.append(text(18, bottom + 112,
                     f"Bars: each channel from its {lo_pct}th to its {hi_pct}th "
-                    "percentile. Curves are each scaled to their own peak."))
+                    "percentile. Curves are each scaled to their own peak. "
+                    f"Measured at {width} × {height}."))
     return svg(483, f"{heading}: rotation angle and channel histograms", out)
 
 
@@ -270,11 +309,14 @@ def main(out_dir: Path) -> None:
     (out_dir / "hue-shift-rotation.svg").write_text(rotation(), encoding="utf-8")
     (out_dir / "hue-shift-angle.svg").write_text(angle(), encoding="utf-8")
     for name, heading in EXAMPLES:
-        frames = stages(load(name))
-        strip(frames).save(out_dir / f"hue-shift-{name}-stages.jpg", quality=88)
+        strip(stages(load(name))).save(out_dir / f"hue-shift-{name}-stages.jpg", quality=88)
         (out_dir / f"hue-shift-{name}-steps.svg").write_text(
-            histograms(heading, frames), encoding="utf-8")
+            histograms(heading, measured()[name]), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE)
+    args = sys.argv[1:]
+    if args[:1] == ["--measure"]:
+        measure_originals(dict(a.split("=", 1) for a in args[1:]))
+        args = []
+    main(Path(args[0]) if args else HERE)

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """The figures in docs/methods explain the shipped code, so they must be drawn
 from it: a changed constant has to change the picture."""
+import json
 import re
 import subprocess
 import sys
@@ -38,3 +39,26 @@ def test_every_figure_a_method_doc_shows_exists():
     assert len(shown) >= 6  # anti-vacuity: the pattern still matches images
     missing = [s for s in shown if not (METHODS / s[1]).is_file()]
     assert not missing, f"missing figure(s): {missing}"
+
+
+def test_the_measured_photos_still_match_the_code():
+    """The graphs come from counts of full-size originals that are not in the
+    repo. Green and blue only pass through the stretch, so their counts can be
+    replayed level by level: a changed percentile, stretch, or rounding means
+    the originals must be measured again."""
+    from underwater_color import correct
+
+    photos = json.loads((FIGURES / "samples" / "hue-shift-measured.json").read_text())
+    assert set(photos) == {"trunkfish", "filefish"}  # anti-vacuity
+    for photo in photos.values():
+        w, h = photo["size"]
+        assert w * h > 10_000_000  # full size, not the 1200 px copies
+        for name in "GB":
+            before, after = (np.array(photo["stages"][s][name]["counts"])
+                             for s in ("original", "stretched"))
+            assert before.sum() == after.sum() == w * h
+            plane = np.repeat(np.arange(256, dtype=np.uint8), before)
+            arr = np.repeat(plane[:, None, None], 3, axis=2)
+            replayed = np.bincount(correct.hue_shift(arr)[..., 1].ravel(), minlength=256)
+            assert np.array_equal(replayed, after), (
+                "measure the originals again: see docs/methods/figures/hue_shift.py")
