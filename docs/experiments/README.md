@@ -65,6 +65,9 @@ messages or design notes survive.
 - Anything about `hue-shift-clarity-near`, which has never been labeled.
 - Anything about the current linear-light `gray-world` and `white-patch`:
   the labels judged earlier sRGB versions.
+- Anything about the current `dicam`: every label judged it before the
+  2026-12-30 fix to `dicam.transfer()`, so its approval rates, here and in 04
+  and 05, describe the old version.
 - Agreement between people: no photo was labeled twice.
 
 ## Threats to validity

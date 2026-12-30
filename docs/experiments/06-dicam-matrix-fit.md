@@ -67,19 +67,6 @@ today's row beats `hue-shift` on 88% of held-out photos.
 DICAM does not stretch each photo to full black and white, and its output is
 brighter on average (mean red 99 against 86).
 
-**3. Labels do not show that DICAM is the better target.** On the 198 photos
-of [round 2](05-label-round-2.md) that showed both (`labels.py`):
-
-| mean red | photos | `dicam` approved | `hue-shift` approved | only `dicam` | only `hue-shift` |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| under 10 | 52 | 18 | 40 | 6 | 28 |
-| 10–30 | 16 | 9 | 12 | 3 | 6 |
-| 30 and up | 130 | 86 | 93 | 21 | 28 |
-
-The low-red rows judged the old `transfer()`, which left those photos cyan, so
-they say little about DICAM itself. At mean red 30 and up that defect should
-matter much less, and there DICAM is not ahead (21–28, sign test p = 0.39).
-
 ## Decision
 
 None: `hue-shift` is unchanged. Its matrix is about as good as one that can be
@@ -91,6 +78,10 @@ could keep a clip-wide form for video.
 
 - **This measures resemblance to DICAM, not quality.** Moving toward DICAM
   with adaptive levels also moves away from Dive+ (6.2 → 8.6).
+- **No label says whether DICAM is a better target than Dive+.** Every
+  existing `dicam` vote ([04](04-scorer-and-removal.md),
+  [05](05-label-round-2.md)) judged output from before the 2026-12-30 fix to
+  `dicam.transfer()`, so none of them counts for or against it.
 - About 6 levels of RMSE remain between the best closed form (8.6) and each
   photo's own matrix (2.8). A stronger predictor might recover some of it.
 - All the alternatives were compared on the same held-out folds, so the small
