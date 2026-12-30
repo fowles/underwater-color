@@ -163,7 +163,7 @@ def hue_shift_filter(row, los, his) -> str:
     frozen for the whole clip — never re-estimated per frame. The mixer clips
     to [0, 255] before the levels stage, matching correct._mix_red. ffmpeg
     truncates where correct.hue_shift rounds, so a clip sits up to about one
-    level darker than the same frame as a still.
+    level darker than the same frame as a still: a known, accepted difference.
     """
     a, b, c = (float(v) for v in row)
     mixer = ("colorchannelmixer="

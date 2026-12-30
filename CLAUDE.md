@@ -110,6 +110,11 @@ web page links each tile to its doc on GitHub (so it renders).
   `_hue_shift_exact` (`test_clarity_works_from_the_unrounded_hue_shift`), and
   ancuti's weights are measured in float
   (`test_ancuti_contrast_weight_sees_differences_below_one_level`).
+- **A corrected clip is up to about one level darker than the same frame as a
+  still, and that is accepted.** ffmpeg's `colorlevels` and
+  `colorchannelmixer` truncate where the photo path rounds. Do not compensate
+  with a negative `imin`: `colorlevels` reads a negative input bound as
+  "detect per frame", which breaks the frozen filter below.
 - **Video bakes ONE frozen filter per clip**, its parameters estimated from 12
   sampled frames and then held for the clip's whole length. Per-frame
   estimation breathes — the color visibly pulses shot to shot.
