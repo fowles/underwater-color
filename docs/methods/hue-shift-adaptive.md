@@ -59,8 +59,10 @@ against 0.3% with hue-shift:
 
 **Open water.** This is where it differs most from hue-shift. Black points of
 36 for green and 32 for blue keep the haze, so the water is a lighter blue
-instead of navy. DICAM goes further: it also turns the reef and the ray warm,
-which needs more red than hue-shift's matrix makes:
+instead of navy. DICAM goes much further and turns the reef and the ray
+warm. That is a miss in the predicted levels, not in the matrix: with the best
+levels for this photo (red 53 to 318), the same matrix lands within 2.6 RMSE of
+DICAM, against 33 here:
 
 ![The eagle ray three times. hue-shift gives deep navy water, the adaptive version a lighter blue, and DICAM a pale blue with a warm, neutral reef.](figures/hue-shift-adaptive-eagle-ray.jpg)
 ![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
@@ -98,8 +100,9 @@ The inputs are strongly correlated, so a single weight means little by itself.
 ## Known limits
 
 - It aims to match DICAM, and nothing yet shows that people prefer that.
-- It inherits hue-shift's matrix, so red-starved photos can stay bluer than
-  DICAM makes them, as the eagle ray does.
+- The predicted levels can miss badly, as they do on the eagle ray. The matrix
+  is not what holds it back: with ideal levels for each photo, hue-shift's red
+  row is 3.8 RMSE from DICAM, and the photo's own best row 3.4.
 - White points above 255 clip highlights, as the filefish shows.
 - It was fitted to photos shrunk to 1024 px. On these three, measuring at full
   size instead moves the levels by at most 10.

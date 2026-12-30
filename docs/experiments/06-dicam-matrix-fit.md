@@ -67,6 +67,20 @@ today's row beats `hue-shift` on 88% of held-out photos.
 DICAM does not stretch each photo to full black and white, and its output is
 brighter on average (mean red 99 against 86).
 
+**3. With the levels out of the way, today's matrix is already close.** Each
+photo is given its own ideal levels, so what is left is the red row's error
+(`matrix_only.py`; predicted rows are held out by dive):
+
+| red row, with ideal levels | all channels | red channel | red channel, mean red 60–100 |
+| --- | ---: | ---: | ---: |
+| today's | 3.8 | 4.7 | 6.3 |
+| new, by mean red | 3.6 | 4.0 | 4.3 |
+| new, by all statistics | 3.6 | 3.9 | 4.4 |
+| the photo's own | 3.4 | 3.4 | 3.9 |
+
+A new row is a real but small improvement, and only on photos with mean red
+above 30. Below that, today's row is as good as any predicted one.
+
 ## Decision
 
 None: `hue-shift` is unchanged. Its matrix is about as good as one that can be
@@ -83,7 +97,8 @@ could keep a clip-wide form for video.
   [05](05-label-round-2.md)) judged output from before the 2026-12-30 fix to
   `dicam.transfer()`, so none of them counts for or against it.
 - About 6 levels of RMSE remain between the best closed form (8.6) and each
-  photo's own matrix (2.8). A stronger predictor might recover some of it.
+  photo's own matrix (2.8). Nearly all of it is in predicting the levels, so
+  that is where a stronger predictor would help.
 - All the alternatives were compared on the same held-out folds, so the small
   differences between them (8.6–8.8) should not be used to pick one.
 - The matrices in table 1 are fitted and scored on the same pixels, but with
