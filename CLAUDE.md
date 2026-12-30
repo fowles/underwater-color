@@ -46,7 +46,8 @@ web/            the static demo page: index.html (UI), worker.js (boots Pyodide
                 and runs correct.py off the main thread), glue.py (RGBA <->
                 numpy and the menu; unit-tested under CPython in test_web.py),
                 dicam.onnx (DICAM for onnxruntime-web, from export_dicam.py)
-docs/methods/   one page per GENERATED_METHODS entry, citing its source
+docs/methods/   one page per GENERATED_METHODS entry, citing its source;
+                figures/ holds their generated figures and the scripts
 docs/experiments/  every eval behind the methods and menu: one page each,
                 the pseudonymized labels (data/), the script that recomputes
                 results/approvals.md from them (analysis/), and verbatim raw
@@ -146,6 +147,10 @@ web page links each tile to its doc on GitHub (so it renders).
   pseudonymized (`labeler-N`); `test_labelers_are_pseudonymous` keeps real
   names out. `raw/` is a verbatim record: never edit a file there, even to add
   the SPDX header (it is exempt for that reason).
+- **The figures in `docs/methods/figures/` are generated** by the script beside
+  them from `correct.py`'s own constants; after changing `hue_shift`, run
+  `uv run python docs/methods/figures/hue_shift.py`, or
+  `test_the_committed_hue_shift_figures_are_fresh` fails.
 - The suite is hermetic: `tests/conftest.py` stubs the DICAM model by default,
   so no test needs the downloaded checkpoint or runs real inference.
   `test_dicam.py` opts out and drives the real loader with its own fakes.

@@ -19,11 +19,28 @@ form for video.
 
    At `h = 0` this is the identity. At large `h`, green feeds red and blue is
    subtracted.
+
+   ![Left: a hue circle with an arrow marking the hues that feed red. It points near red at h = 0° and swings round to between yellow and green at h = 90°, away from blue. Right: the weights a, b, and c against h. The red weight falls, the green weight rises from 0 to about 0.9, and the blue weight goes negative.](figures/hue-shift-rotation.svg)
+
 2. **Pick the angle from the photo.** `h` is interpolated from the frame's
    mean red (`HUE_SHIFT_MEAN_RED` → `HUE_SHIFT_ANGLES`): about 90° for a
    red-starved frame, down to about 20° for one that already has red.
+
+   ![The rotation angle against the frame's mean red: 92° at 0, a plateau near 77° from 15 to 55, then a fall to 20° at 140 and above.](figures/hue-shift-angle.svg)
+
 3. **Stretch.** Map each channel's 0.4th / 99.9th percentile (measured after
    step 1) to 0 / 255.
+
+Here is one frame going through it (mean red about 45, so `h` is about 76°).
+Rebuilding red barely changes how the photo looks, but it gives red a wider
+spread of levels, borrowed from green. The stretch then lines the three
+channels up, and the color appears:
+
+![The same reef photo three times: as shot, flat and blue; after red is rebuilt, almost the same; and after the stretch, with brown coral and pale water.](figures/hue-shift-stages.jpg)
+![Histograms of the three photos above. As shot, red, green, and blue sit in separate narrow bands. Rebuilding red widens the red band. After the stretch, all three span the full 0 to 255 range.](figures/hue-shift-histograms.svg)
+
+*Photo: Delia Kulukundis. The figures are drawn from the library's own
+constants and code by [`figures/hue_shift.py`](figures/hue_shift.py).*
 
 Red is *synthesised* from green and blue rather than amplified, so unlike
 [channel-stretch](channel-stretch.md) it needs no gain cap and stays much

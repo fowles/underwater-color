@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="960" height="435" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>Rotating the hue makes green feed red and subtracts blue</title>
+<rect width="960" height="435" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Which hues feed red</text>
+<text x="30.0" y="50.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Hue circle (YIQ chroma plane). Hues near the arrow add to R′,</text>
+<text x="30.0" y="67.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">hues on the far side subtract from it.</text>
+<circle cx="235.0" cy="252.0" r="125.0" fill="none" stroke="#c2c2c2"/>
+<circle cx="352.8" cy="210.3" r="8" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text x="368.9" y="208.6" font-size="13" fill="#191919" text-anchor="start" font-weight="400">red</text>
+<circle cx="324.8" cy="339.0" r="8" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="337.0" y="354.8" font-size="13" fill="#191919" text-anchor="start" font-weight="400">yellow</text>
+<circle cx="177.0" cy="362.7" r="8" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="169.1" y="381.8" font-size="13" fill="#191919" text-anchor="end" font-weight="400">green</text>
+<circle cx="117.2" cy="293.7" r="8" fill="#00b8c4" stroke="#ffffff" stroke-width="2"/>
+<text x="101.1" y="303.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">cyan</text>
+<circle cx="145.2" cy="165.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="133.0" y="157.2" font-size="13" fill="#191919" text-anchor="end" font-weight="400">blue</text>
+<circle cx="293.0" cy="141.3" r="8" fill="#d94fc4" stroke="#ffffff" stroke-width="2"/>
+<text x="300.9" y="130.2" font-size="13" fill="#191919" text-anchor="start" font-weight="400">magenta</text>
+<path d="M278.6 223.7A52 52 0 0 1 263.3 295.6" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="295.6" y="269.9" font-size="15" fill="#191919" text-anchor="start" font-weight="600">h</text>
+<line x1="235.0" y1="252.0" x2="311.3" y2="202.4" stroke="#c2c2c2" stroke-width="3" /><polygon points="322.2,195.3 314.6,207.5 308.0,197.4" fill="#c2c2c2"/>
+<line x1="235.0" y1="252.0" x2="284.6" y2="328.3" stroke="#191919" stroke-width="3" /><polygon points="291.7,339.2 279.5,331.6 289.6,325.0" fill="#191919"/>
+<circle cx="235.0" cy="252.0" r="4" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="273.0" y="200.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">h = 0°</text>
+<text x="249.0" y="334.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">h = 90°</text>
+<text x="510.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">The weights that result</text>
+<text x="510.0" y="50.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">R′ = a·R + b·G + c·B</text>
+<line x1="550.0" y1="380.0" x2="850.0" y2="380.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="542.0" y="384.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">−0.5</text>
+<line x1="550.0" y1="283.3" x2="850.0" y2="283.3" stroke="#c2c2c2" stroke-width="1" />
+<text x="542.0" y="287.3" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0.0</text>
+<line x1="550.0" y1="186.7" x2="850.0" y2="186.7" stroke="#e7e7e7" stroke-width="1" />
+<text x="542.0" y="190.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<line x1="550.0" y1="90.0" x2="850.0" y2="90.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="542.0" y="94.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">1.0</text>
+<text x="550.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0°</text>
+<text x="610.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">20°</text>
+<text x="670.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">40°</text>
+<text x="730.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">60°</text>
+<text x="790.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">80°</text>
+<text x="850.0" y="400.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">100°</text>
+<text x="700.0" y="420.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">rotation angle h</text>
+<path d="M550.0 90.0L553.0 89.5L556.0 88.9L559.0 88.5L562.0 88.1L565.0 87.7L568.0 87.3L571.0 87.1L574.0 86.8L577.0 86.6L580.0 86.4L583.0 86.3L586.0 86.2L589.0 86.2L592.0 86.2L595.0 86.2L598.0 86.3L601.0 86.4L604.0 86.6L607.0 86.8L610.0 87.1L613.0 87.4L616.0 87.7L619.0 88.1L622.0 88.5L625.0 89.0L628.0 89.5L631.0 90.0L634.0 90.6L637.0 91.2L640.0 91.9L643.0 92.6L646.0 93.4L649.0 94.2L652.0 95.0L655.0 95.9L658.0 96.8L661.0 97.7L664.0 98.7L667.0 99.8L670.0 100.8L673.0 101.9L676.0 103.1L679.0 104.3L682.0 105.5L685.0 106.7L688.0 108.0L691.0 109.3L694.0 110.7L697.0 112.1L700.0 113.5L703.0 115.0L706.0 116.5L709.0 118.0L712.0 119.6L715.0 121.2L718.0 122.8L721.0 124.5L724.0 126.2L727.0 127.9L730.0 129.6L733.0 131.4L736.0 133.2L739.0 135.1L742.0 136.9L745.0 138.8L748.0 140.7L751.0 142.7L754.0 144.6L757.0 146.6L760.0 148.7L763.0 150.7L766.0 152.8L769.0 154.8L772.0 156.9L775.0 159.1L778.0 161.2L781.0 163.4L784.0 165.6L787.0 167.8L790.0 170.0L793.0 172.2L796.0 174.5L799.0 176.8L802.0 179.1L805.0 181.4L808.0 183.7L811.0 186.0L814.0 188.3L817.0 190.7L820.0 193.0L823.0 195.4L826.0 197.8L829.0 200.2L832.0 202.6L835.0 205.0L838.0 207.4L841.0 209.8L844.0 212.2L847.0 214.6L850.0 217.1" fill="none" stroke="#ec4647" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="850.0" cy="217.1" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text x="860.0" y="221.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400">a (from red)</text>
+<path d="M550.0 283.3L553.0 282.2L556.0 281.0L559.0 279.8L562.0 278.6L565.0 277.3L568.0 276.0L571.0 274.7L574.0 273.3L577.0 272.0L580.0 270.5L583.0 269.1L586.0 267.6L589.0 266.1L592.0 264.5L595.0 263.0L598.0 261.4L601.0 259.7L604.0 258.1L607.0 256.4L610.0 254.7L613.0 252.9L616.0 251.2L619.0 249.4L622.0 247.6L625.0 245.7L628.0 243.9L631.0 242.0L634.0 240.1L637.0 238.2L640.0 236.2L643.0 234.3L646.0 232.3L649.0 230.3L652.0 228.3L655.0 226.2L658.0 224.2L661.0 222.1L664.0 220.0L667.0 217.9L670.0 215.8L673.0 213.6L676.0 211.5L679.0 209.3L682.0 207.2L685.0 205.0L688.0 202.8L691.0 200.6L694.0 198.4L697.0 196.2L700.0 193.9L703.0 191.7L706.0 189.4L709.0 187.2L712.0 184.9L715.0 182.7L718.0 180.4L721.0 178.1L724.0 175.9L727.0 173.6L730.0 171.3L733.0 169.1L736.0 166.8L739.0 164.5L742.0 162.3L745.0 160.0L748.0 157.7L751.0 155.5L754.0 153.2L757.0 151.0L760.0 148.7L763.0 146.5L766.0 144.2L769.0 142.0L772.0 139.8L775.0 137.6L778.0 135.4L781.0 133.2L784.0 131.0L787.0 128.9L790.0 126.7L793.0 124.6L796.0 122.5L799.0 120.4L802.0 118.3L805.0 116.2L808.0 114.1L811.0 112.1L814.0 110.0L817.0 108.0L820.0 106.0L823.0 104.1L826.0 102.1L829.0 100.2L832.0 98.3L835.0 96.4L838.0 94.5L841.0 92.7L844.0 90.9L847.0 89.1L850.0 87.3" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="850.0" cy="87.3" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="860.0" y="91.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">b (from green)</text>
+<path d="M550.0 283.3L553.0 285.0L556.0 286.7L559.0 288.3L562.0 290.0L565.0 291.6L568.0 293.3L571.0 294.9L574.0 296.5L577.0 298.1L580.0 299.7L583.0 301.3L586.0 302.8L589.0 304.4L592.0 305.9L595.0 307.5L598.0 309.0L601.0 310.5L604.0 311.9L607.0 313.4L610.0 314.9L613.0 316.3L616.0 317.7L619.0 319.1L622.0 320.5L625.0 321.9L628.0 323.2L631.0 324.6L634.0 325.9L637.0 327.2L640.0 328.4L643.0 329.7L646.0 330.9L649.0 332.1L652.0 333.3L655.0 334.5L658.0 335.6L661.0 336.7L664.0 337.8L667.0 338.9L670.0 339.9L673.0 341.0L676.0 342.0L679.0 342.9L682.0 343.9L685.0 344.8L688.0 345.7L691.0 346.6L694.0 347.4L697.0 348.3L700.0 349.1L703.0 349.8L706.0 350.6L709.0 351.3L712.0 352.0L715.0 352.6L718.0 353.3L721.0 353.9L724.0 354.5L727.0 355.0L730.0 355.5L733.0 356.0L736.0 356.5L739.0 356.9L742.0 357.3L745.0 357.7L748.0 358.0L751.0 358.4L754.0 358.6L757.0 358.9L760.0 359.1L763.0 359.3L766.0 359.5L769.0 359.6L772.0 359.7L775.0 359.8L778.0 359.9L781.0 359.9L784.0 359.9L787.0 359.8L790.0 359.7L793.0 359.6L796.0 359.5L799.0 359.3L802.0 359.2L805.0 358.9L808.0 358.7L811.0 358.4L814.0 358.1L817.0 357.8L820.0 357.4L823.0 357.0L826.0 356.6L829.0 356.1L832.0 355.6L835.0 355.1L838.0 354.5L841.0 354.0L844.0 353.4L847.0 352.7L850.0 352.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="850.0" cy="352.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="860.0" y="356.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400">c (from blue)</text>
+</svg>
