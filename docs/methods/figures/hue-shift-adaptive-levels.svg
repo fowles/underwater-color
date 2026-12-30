@@ -21,10 +21,10 @@
 <line x1="199.2" y1="126.0" x2="199.2" y2="142.0" stroke="#ec4647" stroke-width="2" />
 <circle cx="192.8" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
 <text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="192.8" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
-<circle cx="209.1" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="209.1" y="172.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
-<circle cx="361.8" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="361.8" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
+<circle cx="209.2" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="209.2" y="172.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
+<circle cx="360.7" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="360.7" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
 <text x="54.0" y="227.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">G</text>
 <rect x="161.7" y="214.0" width="156.3" height="16" rx="3" fill="#008a17" fill-opacity="0.2"/>
 <line x1="199.7" y1="214.0" x2="199.7" y2="230.0" stroke="#008a17" stroke-width="2" />
@@ -32,13 +32,13 @@
 <text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="155.2" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
 <circle cx="201.8" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
 <text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="201.8" y="260.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
-<circle cx="380.7" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="380.7" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
+<circle cx="380.4" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="380.4" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
 <text x="54.0" y="315.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">B</text>
 <rect x="109.9" y="302.0" width="228.5" height="16" rx="3" fill="#257de0" fill-opacity="0.2"/>
 <line x1="168.8" y1="302.0" x2="168.8" y2="318.0" stroke="#257de0" stroke-width="2" />
-<circle cx="114.1" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="114.1" y="334.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
+<circle cx="114.2" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="114.2" y="334.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
 <circle cx="126.3" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="126.3" y="348.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
 <circle cx="364.8" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
@@ -63,28 +63,28 @@
 <text x="524.0" y="139.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">R</text>
 <rect x="539.0" y="126.0" width="365.8" height="16" rx="3" fill="#ec4647" fill-opacity="0.2"/>
 <line x1="742.3" y1="126.0" x2="742.3" y2="142.0" stroke="#ec4647" stroke-width="2" />
-<circle cx="561.7" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="561.7" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
-<circle cx="710.8" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="710.8" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
-<circle cx="881.7" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="881.7" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
+<circle cx="560.7" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="560.7" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
+<circle cx="710.9" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="710.9" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
+<circle cx="879.7" cy="134.0" r="6" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="879.7" y="158.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
 <text x="524.0" y="227.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">G</text>
 <rect x="577.7" y="214.0" width="203.9" height="16" rx="3" fill="#008a17" fill-opacity="0.2"/>
 <line x1="674.3" y1="214.0" x2="674.3" y2="230.0" stroke="#008a17" stroke-width="2" />
-<circle cx="590.2" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="590.2" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
-<circle cx="678.9" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="678.9" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
-<circle cx="812.2" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="812.2" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
+<circle cx="589.7" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="589.7" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
+<circle cx="678.8" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="678.8" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
+<circle cx="811.4" cy="222.0" r="6" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="811.4" y="246.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
 <text x="524.0" y="315.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">B</text>
 <rect x="607.5" y="302.0" width="191.3" height="16" rx="3" fill="#257de0" fill-opacity="0.2"/>
 <line x1="672.4" y1="302.0" x2="672.4" y2="318.0" stroke="#257de0" stroke-width="2" />
-<circle cx="639.3" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="639.3" y="334.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
-<circle cx="654.2" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="654.2" y="348.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
+<circle cx="638.8" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="638.8" y="334.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">trunkfish</text>
+<circle cx="654.3" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="654.3" y="348.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">eagle ray</text>
 <circle cx="677.3" cy="310.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text stroke="#ffffff" stroke-width="4" paint-order="stroke" x="677.3" y="362.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">filefish</text>
 </svg>

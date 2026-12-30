@@ -25,7 +25,7 @@ def test_levels_filter_expression_shape():
 
 
 def test_hue_shift_filter_is_a_mixer_then_levels_chain():
-    """The clip-wide hue-shift: one 3x3 mixer (red row from the fitted angle,
+    """The clip-wide hue-shift: one 3x3 mixer (red row from the fitted table,
     identity green/blue rows) followed by per-channel levels."""
     row = (0.5, 0.9, -0.4)
     los = np.array([10.0, 0.0, 5.1])

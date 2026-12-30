@@ -88,12 +88,13 @@ web page links each tile to its doc on GitHub (so it renders).
 ## Algorithms
 
 - **`hue_shift` is one GLOBAL 3×3 color matrix plus a stretch**: red is
-  reconstructed as a hue-shifted mix of all three channels
-  (`_hue_shift_row(h)`, the red row of the standard Rec.601-luma
-  hue-rotation matrix — a rotation of the red primary about the gray axis) with G/B untouched and the angle `h` interpolated from the
-  frame's mean red (~90° when red-starved, ~20° when already red), followed
-  by a 0.4/99.9 per-channel percentile stretch. The angle table and
-  percentiles were fitted to 100 hand-corrected pairs (plus 60 held out). Red is *synthesised*
+  reconstructed as a mix of all three channels (`_hue_shift_row(mean_red)`)
+  with G/B untouched and the weights interpolated from the frame's mean red
+  (mostly green less blue when red-starved, mostly its own red when already
+  red), followed by a 0.4/99.9 per-channel percentile stretch. Every row sums
+  to 1, so gray stays gray (`test_hue_shift_rows_keep_gray_gray`). The rows
+  were fitted to DICAM's output and checked against Dive+
+  (`docs/experiments/06-dicam-matrix-fit.md`). Red is *synthesised*
   from green/blue rather than gained, which is why it needs no gain ceiling
   and is markedly less noisy than `channel_stretch` on red-starved frames.
 - **`channel_stretch` caps per-channel gain at `MAX_CHANNEL_GAIN` 6.0**: a

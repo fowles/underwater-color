@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 393" width="960" height="393" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>The weights that rebuild red, against the frame's mean red</title>
+<rect width="960" height="393" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">How much of each channel goes into the new red</text>
+<text x="30.0" y="50.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">R′ = a·R + b·G + c·B. The less red in the frame, the more comes from green, and the more blue is subtracted.</text>
+<line x1="90.0" y1="310.7" x2="790.0" y2="310.7" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="314.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400">−0.5</text>
+<line x1="90.0" y1="256.0" x2="790.0" y2="256.0" stroke="#c2c2c2" stroke-width="1" />
+<text x="82.0" y="260.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0.0</text>
+<line x1="90.0" y1="201.3" x2="790.0" y2="201.3" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="205.3" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<line x1="90.0" y1="146.7" x2="790.0" y2="146.7" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="150.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400">1.0</text>
+<line x1="90.0" y1="92.0" x2="790.0" y2="92.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="82.0" y="96.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">1.5</text>
+<text x="90.0" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="177.5" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="265.0" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<text x="352.5" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">60</text>
+<text x="440.0" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">80</text>
+<text x="527.5" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="615.0" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">120</text>
+<text x="702.5" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">140</text>
+<text x="790.0" y="358.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">160</text>
+<text x="440.0" y="378.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">mean red of the frame (0–255)</text>
+<line x1="98.7" y1="92.0" x2="98.7" y2="338.0" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="656.5" y1="92.0" x2="656.5" y2="338.0" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="96.6" y1="92.0" x2="96.6" y2="338.0" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="104.7" y="96.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">trunkfish and eagle ray</text>
+<text x="662.5" y="96.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">filefish</text>
+<path d="M90.0 216.4L103.1 207.8L125.0 197.0L155.6 187.0L221.2 185.2L330.6 179.7L483.8 167.5L702.5 152.4L790.0 152.4" fill="none" stroke="#ec4647" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="216.4" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="103.1" cy="207.8" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="125.0" cy="197.0" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="155.6" cy="187.0" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="221.2" cy="185.2" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="330.6" cy="179.7" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="483.8" cy="167.5" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<circle cx="702.5" cy="152.4" r="5" fill="#ec4647" stroke="#ffffff" stroke-width="2"/>
+<text x="802.0" y="156.4" font-size="13" fill="#ec4647" text-anchor="start" font-weight="600">a (from red)</text>
+<path d="M90.0 130.6L103.1 140.5L125.0 158.5L155.6 176.6L221.2 184.7L330.6 196.3L483.8 223.6L702.5 252.3L790.0 252.3" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="130.6" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="103.1" cy="140.5" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="125.0" cy="158.5" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="155.6" cy="176.6" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="221.2" cy="184.7" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="330.6" cy="196.3" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="483.8" cy="223.6" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="702.5" cy="252.3" r="5" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="802.0" y="256.3" font-size="13" fill="#008a17" text-anchor="start" font-weight="600">b (from green)</text>
+<path d="M90.0 311.7L103.1 310.3L125.0 303.2L155.6 295.0L221.2 288.8L330.6 282.7L483.8 267.5L702.5 254.0L790.0 254.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="311.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="103.1" cy="310.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="125.0" cy="303.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="155.6" cy="295.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="221.2" cy="288.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="330.6" cy="282.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="483.8" cy="267.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="702.5" cy="254.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802.0" y="274.3" font-size="13" fill="#257de0" text-anchor="start" font-weight="600">c (from blue)</text>
+</svg>

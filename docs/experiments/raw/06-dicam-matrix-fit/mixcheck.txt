@@ -1,0 +1,15 @@
+locked: hue-shift vs DICAM 15.5 | new mix 15.5 closer on 51%
+Dive+ pairs all 523 hue-shift 6.0 new mix 4.9 closer on 77%
+Dive+ pairs locked 92 hue-shift 7.0 new mix 6.3 closer on 71%
+mean red 0-10: n=419 differs from hue-shift by 1.5 (red channel 2.6, mean red change -0.0); DICAM 16.9->16.7; Dive+ n=243 7.0->6.2
+mean red 10-30: n=264 differs from hue-shift by 1.2 (red channel 2.0, mean red change -1.0); DICAM 14.0->14.1; Dive+ n=45 6.5->6.5
+mean red 30-60: n=526 differs from hue-shift by 2.0 (red channel 3.5, mean red change -1.3); DICAM 14.2->14.1; Dive+ n=95 3.8->3.4
+mean red 60-100: n=603 differs from hue-shift by 2.7 (red channel 4.6, mean red change -0.0); DICAM 17.1->17.8; Dive+ n=111 5.8->4.3
+mean red 100-256: n=128 differs from hue-shift by 3.0 (red channel 5.2, mean red change +0.9); DICAM 10.7->9.9; Dive+ n=29 4.7->3.3
+
+DICAM locked 399 old med/p90 [15.5 32.2] new [15.5 31.8] new closer 51% dives 14
+Dive+ 523 old med/p90 [ 6.  18.1] new [ 4.9 17.9] new closer 77% dives 28
+Dive+ locked 92 old med/p90 [ 7.  15.7] new [ 6.3 15.4] new closer 71% dives 5
+Dive+ change in median, 95% [-1.34 -0.71]
+old vs new median rmse 2.0 p90 4.1
+2026-10-24-playa-lagun__c0b4d649f8a46851 old 15.1 new hue-shift 14.1 adaptive 3.4

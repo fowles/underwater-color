@@ -4,7 +4,6 @@ channel histogram panel, and the photo strips. Run draw.py to draw them."""
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import numpy as np
@@ -70,17 +69,6 @@ def svg(height: int, title: str, body: list[str]) -> str:
         f"<title>{title}</title>",
         f'<rect width="{WIDTH}" height="{height}" fill="#ffffff"/>',
         *body, "</svg>", ""])
-
-
-def arrow(cx: float, cy: float, angle: float, length: float, color: str) -> str:
-    """An arrow from (cx, cy) at ``angle`` radians, counter-clockwise from +x."""
-    ux, uy = math.cos(angle), -math.sin(angle)
-    tx, ty = cx + ux * length, cy + uy * length
-    bx, by = tx - ux * 13, ty - uy * 13
-    head = (f"{tx:.1f},{ty:.1f} {bx - uy * 6:.1f},{by + ux * 6:.1f} "
-            f"{bx + uy * 6:.1f},{by - ux * 6:.1f}")
-    return (line(cx, cy, bx, by, color, 3)
-            + f'<polygon points="{head}" fill="{color}"/>')
 
 
 def load(name: str) -> np.ndarray:

@@ -89,7 +89,7 @@ def test_channel_stretch_is_near_identity_on_balanced_image():
 
 def test_generated_methods_are_exactly_these_eight():
     # hue-shift was added 2026-08-15: one global matrix rebuilding red as a
-    # hue-rotated mix of R/G/B, angle from mean red, then a per-channel
+    # mix of R/G/B, weights from mean red, then a per-channel
     # stretch. hue-shift-clarity (2026-08-16) is
     # hue-shift plus a gated luminance-only clarity pass, in for a labeling
     # round. hue-shift-clarity-near (2026-08-17) is the same pass with the
@@ -286,38 +286,37 @@ def test_resolve_methods_empty_is_empty():
 # --- hue-shift ---------------------------------------------------------------
 
 
-def test_hue_shift_row_at_zero_degrees_is_identity():
+def test_hue_shift_rows_keep_gray_gray():
+    """Each row sums to 1, so a neutral pixel gets the red it already has;
+    interpolating between two such rows keeps that."""
     from underwater_color.correct import _hue_shift_row
 
-    a, b, c = _hue_shift_row(0.0)
-    assert abs(a - 1.0) < 1e-9 and abs(b) < 1e-9 and abs(c) < 1e-9
+    for mean_red in np.linspace(-10, 300, 400):
+        assert abs(sum(_hue_shift_row(mean_red)) - 1) < 1e-9
 
 
-def test_hue_shift_row_at_ninety_borrows_green_and_subtracts_blue():
+def test_hue_shift_row_on_a_starved_frame_borrows_green_and_subtracts_blue():
     from underwater_color.correct import _hue_shift_row
 
-    a, b, c = _hue_shift_row(90.0)
-    assert b > 0, "green must feed the reconstructed red"
-    assert c < 0, "blue must be subtracted from the reconstructed red"
-    # sin(90)=1, cos(90)=0: the closed forms.
-    assert abs(a - (0.299 + 0.168)) < 1e-9
-    assert abs(b - (0.587 + 0.330)) < 1e-9
-    assert abs(c - (0.114 - 0.497)) < 1e-9
+    a, b, c = _hue_shift_row(2.0)
+    assert b > a > 0, "green must feed the rebuilt red more than red does"
+    assert c < -0.3, "blue must be subtracted from the rebuilt red"
 
 
-def test_hue_shift_angle_hits_anchors_and_is_monotone_decreasing():
-    from underwater_color.correct import (
-        HUE_SHIFT_ANGLES, HUE_SHIFT_MEAN_RED, _hue_shift_angle,
-    )
+def test_hue_shift_row_hits_its_knots_and_leans_on_red_as_red_grows():
+    from underwater_color.correct import HUE_SHIFT_MEAN_RED, HUE_SHIFT_ROWS, _hue_shift_row
 
-    for mean_red, angle in zip(HUE_SHIFT_MEAN_RED, HUE_SHIFT_ANGLES):
-        assert _hue_shift_angle(mean_red) == angle
-    xs = np.linspace(-10, 300, 400)
-    ys = [_hue_shift_angle(x) for x in xs]
-    assert all(y1 >= y2 for y1, y2 in zip(ys, ys[1:]))
+    assert len(HUE_SHIFT_MEAN_RED) == len(HUE_SHIFT_ROWS)
+    for mean_red, row in zip(HUE_SHIFT_MEAN_RED, HUE_SHIFT_ROWS):
+        assert np.allclose(_hue_shift_row(mean_red), row)
+    rows = np.array([_hue_shift_row(x) for x in np.linspace(-10, 300, 400)])
+    steps = np.diff(rows, axis=0)
+    assert (steps[:, 0] >= -1e-9).all()  # more of the frame's own red
+    assert (steps[:, 1] <= 1e-9).all()   # less from green
+    assert (steps[:, 2] >= -1e-9).all()  # less blue subtracted
     # Clamped beyond both ends rather than extrapolated.
-    assert _hue_shift_angle(-5) == HUE_SHIFT_ANGLES[0]
-    assert _hue_shift_angle(255) == HUE_SHIFT_ANGLES[-1]
+    assert np.allclose(_hue_shift_row(-5), HUE_SHIFT_ROWS[0])
+    assert np.allclose(_hue_shift_row(255), HUE_SHIFT_ROWS[-1])
 
 
 def test_hue_shift_output_shape_dtype_range():
@@ -341,15 +340,15 @@ def test_hue_shift_restores_red_on_a_red_starved_frame():
     assert out[..., 0].mean() > arr[..., 0].mean() + 60
 
 
-def test_hue_shift_on_red_rich_frame_uses_small_angle_and_stays_near_stretch():
+def test_hue_shift_on_red_rich_frame_keeps_its_red_and_stays_near_stretch():
     from underwater_color.correct import (
-        HUE_SHIFT_HIGH_PCT, HUE_SHIFT_LOW_PCT, _hue_shift_angle, hue_shift,
+        HUE_SHIFT_HIGH_PCT, HUE_SHIFT_LOW_PCT, _hue_shift_row, hue_shift,
     )
 
     rng = np.random.default_rng(3)
     arr = rng.integers(0, 256, size=(48, 48, 3), dtype=np.uint8)
     arr[..., 0] = rng.integers(140, 256, size=(48, 48))   # red-rich frame
-    assert _hue_shift_angle(arr[..., 0].mean()) <= 25
+    assert _hue_shift_row(arr[..., 0].mean())[0] > 0.9
     out = hue_shift(arr)
     # A plain per-channel stretch at the same percentiles.
     f = arr.astype(np.float32)

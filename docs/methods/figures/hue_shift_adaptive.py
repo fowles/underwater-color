@@ -13,13 +13,12 @@ import numpy as np
 
 import network
 from common import (
-    AXIS, CHANNELS, EXAMPLES, GRID, HERE, INK, MUTED, as_uint8, channel_panel, dot, labels, line,
-    measured, path, shown, spread, svg, text,
+    CHANNELS, EXAMPLES, GRID, HERE, INK, MUTED, as_uint8, channel_panel, dot, labels, line,
+    measured, shown, spread, svg, text,
 )
 from underwater_color import correct
 
-# The fitted numbers: the red mix by mean red, and the network that picks the
-# levels. docs/experiments/06-dicam-matrix-fit.md says how they were fitted.
+# The fitted numbers of the network that picks the levels. docs/experiments/06-dicam-matrix-fit.md says how they were fitted.
 FIT = {k: np.array(v) for k, v in
        json.loads((HERE / "hue_shift_adaptive.json").read_text(encoding="utf-8")).items()}
 STATS_PCT = (0.4, 5, 25, 50, 75, 95, 99.9)
@@ -27,13 +26,6 @@ KNEE = 225.0  # output above this rolls off toward 255 instead of clipping
 # 10th, 50th and 90th percentile of each level over the experiment's 1,940 photos.
 FITTED = {"black": ((-1.2, 7.2, 24.0), (-0.7, 7.3, 32.2), (-11.6, 0.8, 36.5)),
           "white": ((219.7, 283.9, 335.2), (231.9, 262.4, 296.3), (241.3, 261.8, 301.7))}
-
-
-def red_row(mean_red: float) -> np.ndarray:
-    """(a, b, c) of R' = a*R + b*G + c*B; they sum to 1, so gray stays gray."""
-    row = np.array([1.0, *(np.interp(mean_red, correct.HUE_SHIFT_MEAN_RED, FIT["mix"][:, k])
-                           for k in (0, 1))])
-    return row / row.sum()
 
 
 def levels(pcts: np.ndarray, red_pcts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -53,7 +45,7 @@ def roll_off(v: np.ndarray) -> np.ndarray:
 
 
 def rebuilt(arr: np.ndarray) -> np.ndarray:
-    return correct._mix_red(arr, tuple(red_row(float(arr[..., 0].mean()))))
+    return correct._mix_red(arr, correct._hue_shift_row(float(arr[..., 0].mean())))
 
 
 def enhance(arr: np.ndarray) -> np.ndarray:
@@ -84,41 +76,6 @@ def measure(arr: np.ndarray) -> dict:
 
 def photo_levels(photo: dict) -> tuple[np.ndarray, np.ndarray]:
     return np.array(photo["adaptive"]["black"]), np.array(photo["adaptive"]["white"])
-
-
-def mix_chart() -> str:
-    """The new red mix against hue-shift's, over mean red."""
-    left, right, top, bottom = 90.0, 790.0, 84.0, 330.0
-
-    def px(m: float) -> float:
-        return left + m / 160 * (right - left)
-
-    def py(v: float) -> float:
-        return bottom - (v + 0.75) / 2.25 * (bottom - top)
-
-    out = [text(30, 30, "How much of each channel goes into the new red", size=16, fill=INK,
-                weight=600),
-           text(30, 50, "R′ = a·R + b·G + c·B. Solid: hue-shift-adaptive. Dashed: hue-shift.")]
-    for v in (-0.5, 0.0, 0.5, 1.0, 1.5):
-        out += [line(left, py(v), right, py(v), AXIS if v == 0 else GRID),
-                text(left - 8, py(v) + 4, f"{v:.1f}".replace("-", "−"), anchor="end")]
-    out += [text(px(m), bottom + 20, str(m), anchor="middle") for m in range(0, 161, 20)]
-    out.append(text((left + right) / 2, bottom + 40, "mean red of the frame (0–255)",
-                    anchor="middle"))
-    new = [red_row(m) for m in range(161)]
-    old = [correct._hue_shift_row(correct._hue_shift_angle(m)) for m in range(161)]
-    for k, (name, (_, color)) in enumerate(zip(
-            ("a (from red)", "b (from green)", "c (from blue)"), CHANNELS)):
-        out.append(path([(px(m), py(r[k])) for m, r in enumerate(old)], color).replace(
-            "/>", ' stroke-dasharray="3 6" stroke-opacity="0.7"/>'))
-        out += [path([(px(m), py(r[k])) for m, r in enumerate(new)], color)]
-    ends = sorted(range(3), key=lambda k: -new[-1][k])
-    y = -1e9
-    for k in ends:  # the solid lines' names, kept apart where they converge
-        y = max(py(new[-1][k]) + 4, y + 18)
-        out.append(text(right + 12, y, ("a (from red)", "b (from green)", "c (from blue)")[k],
-                        fill=CHANNELS[k][1], weight=600))
-    return svg(385, "The red mix against mean red, for both methods", out)
 
 
 def signed(v: float) -> str:
@@ -210,8 +167,7 @@ def histograms(heading: str, photo: dict) -> str:
 
 
 def graphs() -> dict[str, str]:
-    return {"hue-shift-adaptive-mix": mix_chart(),
-            "hue-shift-adaptive-levels": level_chart(),
+    return {"hue-shift-adaptive-levels": level_chart(),
             "hue-shift-adaptive-labels": labels(["hue-shift", "hue-shift-adaptive",
                                                  "DICAM (the target)"]),
             **{f"hue-shift-adaptive-{name}-steps": histograms(heading, measured()[name])

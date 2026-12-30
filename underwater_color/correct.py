@@ -106,51 +106,46 @@ def white_patch(arr: np.ndarray) -> np.ndarray:
 # One GLOBAL 3x3 color matrix, applied identically to every pixel, in two steps:
 #
 #   1. Red reconstruction. R' = clip(a*R + b*G + c*B), with G and B passed
-#      through untouched. (a, b, c) is the red row of the standard
-#      hue-rotation color matrix built on Rec.601 luma weights
-#      (0.299/0.587/0.114): the red primary rotated by an angle h about the
-#      gray axis. The angle is looked up from
-#      the frame's mean red (HUE_SHIFT_MEAN_RED -> HUE_SHIFT_ANGLES,
-#      piecewise-linear): a red-starved frame gets ~90 degrees, where green
-#      feeds red and blue is subtracted; an already-red frame gets ~20.
+#      through untouched. (a, b, c) is looked up from the frame's mean red
+#      (HUE_SHIFT_MEAN_RED -> HUE_SHIFT_ROWS, piecewise-linear): in a
+#      red-starved frame green feeds red and blue is subtracted; an already-red
+#      frame keeps nearly all of its own red. Every row sums to 1, so gray
+#      stays gray.
 #   2. Per-channel level stretch. Each channel's HUE_SHIFT_LOW_PCT /
 #      HUE_SHIFT_HIGH_PCT percentiles, measured AFTER step 1, map to 0 / 255.
 #
-# The angle table and the 0.4/99.9 percentiles were fitted on 2026-08-15 to
-# 100 hand-corrected original->corrected pairs in this library, which a free
-# linear fit showed to be a single global matrix + offset (1.1 RMSE, no
-# spatial structure left in the residual). This form matches them at median
-# 5.2 RMSE on the fitted pairs and 4.2 on 60 held-out pairs (p90 ~11-24),
-# against 23-30 for a pure per-channel stretch (~channel_stretch); a fixed
-# h=80 still lands at 5.3-5.9. Red is *synthesised* from green/blue rather than
-# gained, which is why it needs no MAX_CHANNEL_GAIN and is markedly less noisy
-# than channel_stretch on red-starved frames. The fit, its raw output and its
-# caveats: docs/experiments/03-hue-shift-fit.md.
+# The rows were fitted on 2026-12-30 to DICAM's own output on 1,541 photos,
+# which is nearly one global matrix per photo. Tested against the Dive+ app on
+# 523 photos, whose corrections the fit never saw, they land at median RMSE
+# 4.9: docs/experiments/06-dicam-matrix-fit.md. The percentiles were fitted to
+# Dive+ on 2026-08-15: docs/experiments/03-hue-shift-fit.md. Red is
+# *synthesised* from green/blue rather than gained, which is why it needs no
+# MAX_CHANNEL_GAIN and is markedly less noisy than channel_stretch on
+# red-starved frames.
 
 HUE_SHIFT_LOW_PCT = 0.4     # hue-shift stretch: low percentile mapped to 0
 HUE_SHIFT_HIGH_PCT = 99.9   # hue-shift stretch: high percentile mapped to 255
-# Frame mean red (0-255) -> hue-shift angle in degrees, piecewise-linear
-# (np.interp; clamped beyond both ends). Redder frames need less shift.
+# Frame mean red (0-255) -> red row (a, b, c), piecewise-linear (np.interp;
+# clamped beyond both ends). Redder frames borrow less from green and blue.
 HUE_SHIFT_MEAN_RED = (0.0, 3.0, 8.0, 15.0, 30.0, 55.0, 90.0, 140.0)
-HUE_SHIFT_ANGLES = (92.0, 90.0, 81.0, 78.0, 77.0, 76.0, 62.0, 20.0)
+HUE_SHIFT_ROWS = (
+    (0.362, 1.147, -0.509),  # 0
+    (0.441, 1.056, -0.497),  # 3
+    (0.540, 0.892, -0.432),  # 8
+    (0.631, 0.726, -0.357),  # 15
+    (0.648, 0.652, -0.300),  # 30
+    (0.698, 0.546, -0.244),  # 55
+    (0.809, 0.296, -0.105),  # 90
+    (0.948, 0.034, 0.018),  # 140
+)
 
 
-def _hue_shift_row(h: float) -> tuple[float, float, float]:
-    """(a, b, c) such that R' = a*R + b*G + c*B — the red row of the standard
-    Rec.601-luma hue-rotation matrix, a rotation of the red primary about the
-    gray axis. h=0 is the identity (1, 0, 0); at large h green feeds red
-    and blue is subtracted (c < 0)."""
-    u = np.cos(np.radians(h))
-    w = np.sin(np.radians(h))
-    a = 0.299 + 0.701 * u + 0.168 * w
-    b = 0.587 - 0.587 * u + 0.330 * w
-    c = 0.114 - 0.114 * u - 0.497 * w
-    return float(a), float(b), float(c)
-
-
-def _hue_shift_angle(mean_red: float) -> float:
-    """Shift angle for a frame whose mean red channel is ``mean_red``."""
-    return float(np.interp(mean_red, HUE_SHIFT_MEAN_RED, HUE_SHIFT_ANGLES))
+def _hue_shift_row(mean_red: float) -> tuple[float, float, float]:
+    """(a, b, c) such that R' = a*R + b*G + c*B, for a frame whose mean red
+    channel is ``mean_red``."""
+    a, b, c = (float(np.interp(mean_red, HUE_SHIFT_MEAN_RED, weights))
+               for weights in zip(*HUE_SHIFT_ROWS))
+    return a, b, c
 
 
 def _mix_red(arr: np.ndarray, row: tuple[float, float, float]) -> np.ndarray:
@@ -170,7 +165,7 @@ def hue_shift_params(arr: np.ndarray) -> tuple[tuple[float, float, float],
     red row. The video path bakes these into one ffmpeg filter chain; the
     photo path applies them in numpy. ``arr`` may be a stack of sampled
     frames — mean red is taken over whatever it is handed."""
-    row = _hue_shift_row(_hue_shift_angle(float(arr[..., 0].mean())))
+    row = _hue_shift_row(float(arr[..., 0].mean()))
     los, his = _percentile_bounds(_mix_red(arr, row), HUE_SHIFT_LOW_PCT,
                                   HUE_SHIFT_HIGH_PCT)
     return row, los, his
@@ -185,8 +180,8 @@ def _hue_shift_exact(arr: np.ndarray) -> np.ndarray:
 
 
 def hue_shift(arr: np.ndarray) -> np.ndarray:
-    """Red rebuilt as a luma-axis rotation of the red primary (angle from the
-    frame's mean red), then a per-channel [HUE_SHIFT_LOW_PCT,
+    """Red rebuilt as a mix of all three channels (weights from the frame's
+    mean red), then a per-channel [HUE_SHIFT_LOW_PCT,
     HUE_SHIFT_HIGH_PCT] -> [0, 255] stretch. uint8 in/out."""
     return np.rint(_hue_shift_exact(arr)).astype(np.uint8)
 

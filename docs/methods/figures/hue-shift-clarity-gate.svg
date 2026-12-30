@@ -24,15 +24,15 @@
 <text x="262.0" y="96.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">textured: full clarity</text>
 <text x="82.0" y="290.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">trunkfish</text>
 <line x1="90.0" y1="286.0" x2="900.0" y2="286.0" stroke="#e7e7e7" stroke-width="1" />
-<line x1="161.4" y1="286.0" x2="528.1" y2="286.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
-<circle cx="253.9" cy="286.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<line x1="161.7" y1="286.0" x2="528.6" y2="286.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
+<circle cx="254.4" cy="286.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
 <text x="82.0" y="316.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">filefish</text>
 <line x1="90.0" y1="312.0" x2="900.0" y2="312.0" stroke="#e7e7e7" stroke-width="1" />
-<line x1="251.9" y1="312.0" x2="504.4" y2="312.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
-<circle cx="350.3" cy="312.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<line x1="252.0" y1="312.0" x2="505.5" y2="312.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
+<circle cx="350.1" cy="312.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
 <text x="82.0" y="342.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">eagle ray</text>
 <line x1="90.0" y1="338.0" x2="900.0" y2="338.0" stroke="#e7e7e7" stroke-width="1" />
-<line x1="118.8" y1="338.0" x2="807.5" y2="338.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
-<circle cx="466.2" cy="338.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<line x1="118.5" y1="338.0" x2="809.2" y2="338.0" stroke="#666666" stroke-width="6" stroke-linecap="round"/>
+<circle cx="467.2" cy="338.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
 <text x="90.0" y="368.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Bars: the middle 80% of each photo. Dots: its median.</text>
 </svg>

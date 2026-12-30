@@ -1,18 +1,13 @@
 # hue-shift-adaptive
 
-**Proposed, not in the library.** [hue-shift](hue-shift.md) refitted to imitate
-[DICAM](dicam.md): a slightly different red mix, and a stretch whose black and
-white points depend on the photo. On dives it never saw, it lands three times
-closer to DICAM than hue-shift does. No one has labeled its results yet.
+**Proposed, not in the library.** [hue-shift](hue-shift.md) with a stretch that
+imitates [DICAM](dicam.md): its black and white points depend on the photo. On
+dives it never saw, it lands three times closer to DICAM than hue-shift does.
+No one has labeled its results yet.
 
 ## What it does
 
-1. **Rebuild red** as hue-shift does, `R' = clip(a·R + b·G + c·B)`, with new
-   weights looked up from the frame's mean red. They always sum to 1, so gray
-   stays gray. Very red-starved frames take a little more from green than
-   hue-shift; frames with more red take less, and subtract less blue:
-
-   ![The weights a, b and c against mean red, for both methods. At mean red 0 the new green weight is 1.15 against hue-shift's 0.94. From about 15 up the new green and blue weights are closer to zero than hue-shift's, and both reach about 0 at 140.](figures/hue-shift-adaptive-mix.svg)
+1. **Rebuild red** exactly as [hue-shift](hue-shift.md) does.
 
 2. **Measure the photo.** Seven percentiles (0.4, 5, 25, 50, 75, 95 and 99.9)
    of each original channel and of the rebuilt red: 28 numbers.
@@ -56,12 +51,12 @@ background from clipping:
 ![Levels: red 9 to 274, green 8 to 264, blue −8 to 263. In all three histograms the bright background is a tall peak near the top; in the adaptive and DICAM results it stops just below 255.](figures/hue-shift-adaptive-filefish-steps.svg)
 
 **Open water.** The biggest change. hue-shift turns the water navy. Black
-points above 40 keep the haze, and a red white point of 328 brings the reef
+points above 40 keep the haze, and a red white point of 327 brings the reef
 and the ray back to neutral, close to DICAM:
 
 ![The eagle ray three times. hue-shift gives deep navy water and a blue reef; the adaptive and DICAM versions both give pale blue water and a neutral reef.](figures/hue-shift-adaptive-eagle-ray.jpg)
 ![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
-![Levels: red 41 to 328, green 45 to 306, blue 42 to 256. In the histograms, hue-shift's channels start at 0. The adaptive and DICAM ones start well above it, with DICAM's a little higher still.](figures/hue-shift-adaptive-eagle-ray-steps.svg)
+![Levels: red 41 to 327, green 45 to 306, blue 42 to 256. In the histograms, hue-shift's channels start at 0. The adaptive and DICAM ones start well above it, with DICAM's a little higher still.](figures/hue-shift-adaptive-eagle-ray-steps.svg)
 
 *Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
 Kulukundis. The figures are made by running the prototype on the full-size
@@ -74,9 +69,9 @@ trained on the trunkfish photo and on the other two photos' dives:
 
 | | hue-shift | final fit | held out |
 | --- | ---: | ---: | ---: |
-| trunkfish | 15.1 | 3.5 | 3.7 |
-| filefish | 7.8 | 6.5 | 6.7 |
-| eagle ray | 46.7 | 10.4 | 10.7 |
+| trunkfish | 14.1 | 3.4 | 3.7 |
+| filefish | 7.9 | 6.4 | 6.7 |
+| eagle ray | 47.8 | 10.7 | 10.7 |
 
 (Held-out figures are without step 5, which changes them little.)
 
@@ -87,8 +82,8 @@ trained on the trunkfish photo and on the other two photos' dives:
   hue-shift's, which is a matter of taste.
 - It is weakest on the most red-starved photos: 6.5 median RMSE for mean red
   under 10, where ideal levels would give 2.8.
-- The network's numbers have no individual meaning, unlike hue-shift's angle
-  table.
+- The network's numbers have no individual meaning, unlike hue-shift's
+  weights.
 - It was fitted to photos shrunk to 1024 px. Measuring at full size moves the
   levels by 2 or less on the trunkfish and filefish, but by up to 27 on the
   eagle ray's white points, where a few bright specks set the top percentile.

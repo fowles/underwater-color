@@ -90,6 +90,10 @@ Ship the lookup + 0.4/99.9 stretch as `hue-shift`. Its accuracy against Dive+
 is close to the per-photo best angle, and far better than a per-channel
 stretch.
 
+The angle table was replaced on 2026-12-30 by weights fitted to DICAM, which
+land closer to Dive+ ([06](06-dicam-matrix-fit.md), section 6). The percentiles
+and the overall form still stand.
+
 ## Caveats
 
 - **This measures resemblance to Dive+, not quality.** Whether people prefer

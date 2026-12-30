@@ -17,10 +17,10 @@ page says where that applies.
 | --- | --- | --- | --- |
 | [01](01-automatic-scorers.md) | automatic no-reference scorers (CLIP-IQA, UCIQE, `uciqe-nr`) | scorers could not be trusted without labels | reported |
 | [02](02-labeling-protocol.md) | the human labeling protocol | how 04–05 were judged | method |
-| [03](03-hue-shift-fit.md) | fitting a closed form to app-corrected pairs | `hue-shift` and its constants | raw |
+| [03](03-hue-shift-fit.md) | fitting a closed form to app-corrected pairs | the form of `hue-shift`, and its stretch | raw |
 | [04](04-scorer-and-removal.md) | scorers against round-1 labels | removing `gray-world` / `white-patch` | raw + data |
 | [05](05-label-round-2.md) | round-2 labels | the fixed menu, `DEFAULT_VARIANTS` | **reproducible** |
-| [06](06-dicam-matrix-fit.md) | fitting `hue-shift` to raw DICAM | nothing yet: `hue-shift-adaptive` is a candidate for labeling | raw |
+| [06](06-dicam-matrix-fit.md) | fitting `hue-shift` to raw DICAM | `hue-shift`'s red weights; `hue-shift-adaptive` is a candidate for labeling | raw |
 
 **Evidence tiers.** *Reproducible:* recomputed from committed data by a
 committed script, and checked by the test suite. *Raw:* the original tool
@@ -50,9 +50,9 @@ messages or design notes survive.
 
 - People almost never accepted the uncorrected photo (4–6%), so correcting
   by default is right.
-- `hue-shift` reproduces the Dive+ app closely (median RMSE 4.2 on held-out
-  pairs, against 30.2 for a per-channel stretch) and people rated it level
-  with the app (11–15 head to head).
+- `hue-shift` reproduces the Dive+ app closely (median RMSE 4.9 on 523
+  photos), and people rated its earlier version level with the app (11–15 head
+  to head).
 - The hue-shift family was approved more often than `channel-stretch`,
   `dicam` or `ancuti-fusion` (73–77% against 57%, 57% and 22%), and by a
   wide margin on noise-prone photos.
@@ -68,6 +68,8 @@ messages or design notes survive.
 - Anything about the current `dicam`: every label judged it before the
   2026-12-30 fix to `dicam.transfer()`, so its approval rates, here and in 04
   and 05, describe the old version.
+- The current `hue-shift` family directly: the labels judged the red weights
+  used before 2026-12-30. The change is small (a median of 2 levels).
 - Agreement between people: no photo was labeled twice.
 
 ## Threats to validity

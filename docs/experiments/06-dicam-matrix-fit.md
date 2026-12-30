@@ -122,9 +122,28 @@ Bootstrapped over the 14 dives, the change in median is −12.5 to −8.5 agains
 0.01% and moved the median from 5.16 to 5.00. Capping the white point at 270
 instead raised it to 7.61.
 
+**6. The new red row alone is a better `hue-shift`.** Keep the 0–255 stretch and
+change only the red row, to the one round 2 uses, fitted to the 1,541 photos
+outside the locked dives and rounded to three decimals (`mixcheck.py`,
+`nums.py`). Dive+ corrections played no part in that fit:
+
+| | old row: median / p90 | new row: median / p90 | new row closer |
+| --- | ---: | ---: | ---: |
+| to DICAM, 399 photos of the locked dives | 15.5 / 32.2 | 15.5 / 31.8 | 51% |
+| **to Dive+, all 523 photos with a correction** | **6.0 / 18.1** | **4.9 / 17.9** | **77%** |
+| to Dive+, the 92 of those in the locked dives | 7.0 / 15.7 | 6.3 / 15.4 | 71% |
+
+Bootstrapped over the 28 dives with a Dive+ correction, the change in median is
+−1.3 to −0.7. The gain is largest above mean red 60 (5.8 to 4.3 for 60–100),
+where the old angle table had been extended by hand. The two versions differ by
+a median of 2.0 levels and are hard to tell apart by eye. So DICAM and Dive+
+largely agree on how to rebuild red, and disagree about the stretch.
+
 ## Decision
 
-`hue-shift` is unchanged. Round 2 with the roll-off is documented as
+`hue-shift` takes the new red row (section 6), and so do the clarity variants
+built on it. Everywhere above, "today's" row and `hue-shift` mean the angle
+table it replaced. Round 2 with the roll-off is documented as
 [hue-shift-adaptive](../methods/hue-shift-adaptive.md), a candidate for a
 labeling round, and is not in the library.
 
@@ -138,6 +157,9 @@ labeling round, and is not in the library.
   `dicam.transfer()`, so none of them counts for or against it.
 - The roll-off was chosen after the locked dives were scored, and on the
   search dives only, so the locked result does not include it.
+- The Dive+ pairs in section 6 include photos whose DICAM output helped fit the
+  row, and some that the old angle table was itself fitted to. The second
+  favors the old row.
 - All the alternatives were compared on the same held-out folds, so the small
   differences between them (8.6–8.8) should not be used to pick one.
 - The matrices in table 1 are fitted and scored on the same pixels, but with
