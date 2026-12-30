@@ -28,12 +28,13 @@ import clarity
 import common
 import fusion
 import hue_shift
+import hue_shift_adaptive
 import network
 from underwater_color import correct
 from underwater_color._imageio import open_image
 from underwater_color._pool import interruptible_pool
 
-MODULES = (hue_shift, classical, clarity, fusion, network)
+MODULES = (hue_shift, hue_shift_adaptive, classical, clarity, fusion, network)
 
 
 def digest(name: str) -> dict[str, list[float]]:
@@ -42,7 +43,8 @@ def digest(name: str) -> dict[str, list[float]]:
     without the originals. DICAM is left out: it needs its checkpoint."""
     arr = common.load(name)
     out = {}
-    for method, run in correct.GENERATED_METHODS.items():
+    methods = {**correct.GENERATED_METHODS, "hue-shift-adaptive": hue_shift_adaptive.enhance}
+    for method, run in methods.items():
         if method != "dicam":
             result = run(arr).reshape(-1, 3)
             out[method] = [round(float(v), 3) for v in

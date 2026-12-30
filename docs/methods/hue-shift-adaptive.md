@@ -24,23 +24,52 @@ range. No one has labeled its results yet.
 
    Black = 0 and white = 1 would give hue-shift exactly.
 
-What the levels do in practice, over the 546 photos it was fitted to
-(in 8-bit levels, where hue-shift always uses 0 and 255):
+   From here on, both are given in 8-bit levels, so hue-shift's are 0 and 255.
+   The black point usually sits a little above 0, which keeps some haze. The
+   white point often sits above 255, so the brightest pixels clip and
+   everything below them is lifted, mostly in red:
 
-| channel | black point: p10 / median / p90 | white point: p10 / median / p90 |
-| --- | ---: | ---: |
-| red | 3 / 9 / 19 | 226 / 278 / 322 |
-| green | −1 / 11 / 29 | 237 / 261 / 281 |
-| blue | −12 / 4 / 26 | 245 / 266 / 284 |
-
-- **A black point above 0 keeps some haze.** Open water stays lighter where
-  hue-shift would push it to deep navy.
-- **A white point above 255 brightens.** The brightest pixels clip and
-  everything below them is lifted, mostly in red.
+   ![Black and white points per channel against hue-shift's fixed 0 and 255. Black points mostly fall between 0 and 30, with blue also going below 0. White points mostly fall between 225 and 320 for red and 240 and 285 for green and blue. The trunkfish has the lowest black points in green and blue, and the eagle ray the highest.](figures/hue-shift-adaptive-levels.svg)
 
 It is still one matrix and one set of levels per frame, with no spatial
 filtering, so it should keep a clip-wide form for video like hue-shift's. That
 has not been built.
+
+Here are the same three frames as on the [hue-shift](hue-shift.md) page. The
+photos compare hue-shift, this method, and DICAM's own output, which it was
+fitted to imitate. The histograms show the frame after step 1, then the two
+stretches of it.
+
+**Very red-starved.** Black points of −5 for green and −22 for blue push the
+darkest rock to black, and a red white point of 233 holds red back from the
+top. All three versions end up close, with white sand and brown rock:
+
+![The trunkfish three times. All have white sand and brown rock and are hard to tell apart.](figures/hue-shift-adaptive-trunkfish.jpg)
+![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
+![Levels: red 7 to 233, green −5 to 244, blue −22 to 249. Against hue-shift's stretch, the adaptive one stops red short of 255 and piles some dark blue at 0.](figures/hue-shift-adaptive-trunkfish-steps.svg)
+
+**Plenty of red.** Here it overshoots. White points above 270 make the frame
+brighter than DICAM does (mean level 129, against DICAM's 119 and hue-shift's
+115), and the pale background blows out: 11.5% of blue pixels clip to 255,
+against 0.3% with hue-shift:
+
+![The filefish three times, with an orange body in all of them. The adaptive version is the brightest, with a whiter background.](figures/hue-shift-adaptive-filefish.jpg)
+![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
+![Levels: red 22 to 277, green 14 to 271, blue 3 to 273. The adaptive stretch has a tall spike at 255 in the three channels.](figures/hue-shift-adaptive-filefish-steps.svg)
+
+**Open water.** This is where it differs most from hue-shift. Black points of
+36 for green and 32 for blue keep the haze, so the water is a lighter blue
+instead of navy. DICAM goes further: it also turns the reef and the ray warm,
+which needs more red than hue-shift's matrix makes:
+
+![The eagle ray three times. hue-shift gives deep navy water, the adaptive version a lighter blue, and DICAM a pale blue with a warm, neutral reef.](figures/hue-shift-adaptive-eagle-ray.jpg)
+![Left to right: hue-shift, hue-shift-adaptive, DICAM (the target).](figures/hue-shift-adaptive-labels.svg)
+![Levels: red 17 to 245, green 36 to 245, blue 32 to 253. After the adaptive stretch no channel reaches down to 0.](figures/hue-shift-adaptive-eagle-ray-steps.svg)
+
+*Photos: trunkfish and eagle ray by Matthew Kulukundis, filefish by Delia
+Kulukundis. The figures are made by running the prototype on the full-size
+photos, with [`figures/draw.py`](figures/draw.py). DICAM's output is shown at
+its working size, 1024 px.*
 
 ## Weights
 
@@ -69,8 +98,11 @@ The inputs are strongly correlated, so a single weight means little by itself.
 ## Known limits
 
 - It aims to match DICAM, and nothing yet shows that people prefer that.
-- It inherits hue-shift's matrix, so very red-starved photos can stay bluer
-  than DICAM makes them.
+- It inherits hue-shift's matrix, so red-starved photos can stay bluer than
+  DICAM makes them, as the eagle ray does.
+- White points above 255 clip highlights, as the filefish shows.
+- It was fitted to photos shrunk to 1024 px. On these three, measuring at full
+  size instead moves the levels by at most 10.
 - It does not always follow DICAM: some frames come out greener, or darker and
   more orange.
 - Twelve inputs for six outputs is probably more than it needs. A smaller set
@@ -87,5 +119,8 @@ nothing (8.6). The full comparison is
 
 ## Code
 
-None in the library yet. The experiment's version is the `levels_stats` model
-in [`closed_form.py`](../experiments/raw/06-dicam-matrix-fit/closed_form.py).
+Not in the library, so no menu offers it. The prototype that draws this page
+is `enhance` in
+[`figures/hue_shift_adaptive.py`](figures/hue_shift_adaptive.py); the fit is
+the `levels_stats` model in
+[`closed_form.py`](../experiments/raw/06-dicam-matrix-fit/closed_form.py).

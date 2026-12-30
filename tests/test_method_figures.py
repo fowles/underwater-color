@@ -59,7 +59,8 @@ def test_every_method_doc_shows_every_photo_and_every_figure_is_used():
     from underwater_color.correct import GENERATED_METHODS
 
     used = set()
-    for method in GENERATED_METHODS:
+    # hue-shift-adaptive is documented and drawn, but only proposed.
+    for method in (*GENERATED_METHODS, "hue-shift-adaptive"):
         shown = IMAGE.findall((METHODS / f"{method}.md").read_text())
         assert all(alt.strip() for alt, _ in shown), f"{method}: figure with no alt text"
         targets = {target for _, target in shown}
