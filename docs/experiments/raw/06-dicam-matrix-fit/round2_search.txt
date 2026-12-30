@@ -1,0 +1,28 @@
+## first search: round2.py, 546 photos (param_feats_model_fraction of training dives)
+lvl_base_lin_1.0       search   7.6 p90  15.1  clipped hi 1.8%
+lvl_base_mlp32_1.0     search   6.7 p90  12.5  clipped hi 1.7%
+lvl_pct5_mlp32_1.0     search   6.1 p90  11.4  clipped hi 1.6%
+lvl_pct_lin_1.0        search   7.0 p90  14.7  clipped hi 1.5%
+lvl_pct_mlp16_1.0      search   6.0 p90  11.8  clipped hi 1.6%
+lvl_pct_mlp32_1.0      search   5.7 p90  11.6  clipped hi 1.6%
+lvl_pctmix_mlp32_1.0   search   5.4 p90  10.4  clipped hi 1.6%
+lvl_pctmix_mlp8_1.0    search   6.2 p90  11.2  clipped hi 1.6%
+lvl_rich_lin_1.0       search   6.4 p90  12.9  clipped hi 1.6%
+lvl_rich_mlp8_1.0      search   6.1 p90  11.1  clipped hi 1.6%
+lvl_rich_mlp_1.0       search   5.3 p90   9.7  clipped hi 1.6%
+ms_base_lin_1.0        search   8.8 p90  18.0  clipped hi 1.8%
+ms_base_mlp_1.0        search   7.9 p90  14.1  clipped hi 1.8%
+ms_rich_lin_0.5        search   7.2 p90  13.8  clipped hi 1.7%
+ms_rich_lin_1.0        search   6.8 p90  13.7  clipped hi 1.8%
+ms_rich_mlp_0.5        search   5.5 p90  11.7  clipped hi 1.8%
+ms_rich_mlp_1.0        search   5.2 p90   9.4  clipped hi 1.6%
+
+## finalists: final.py, 1,940 photos (feats_model_xseeds_fraction of training photos_steps)
+pct_mlp32_x1_1.0_2000  search   5.4 p90  10.1  clipped hi 1.4%
+pctmix_lin_x1_1.0_2000 search   6.7 p90  14.2  clipped hi 1.4%
+pctmix_mlp16_x1_1.0_2000 search   5.6 p90  10.2  clipped hi 1.4%
+pctmix_mlp32_x1_0.25_2000 search   5.5 p90  10.4  clipped hi 1.5%
+pctmix_mlp32_x1_0.5_2000 search   5.3 p90  10.1  clipped hi 1.5%
+pctmix_mlp32_x1_1.0_2000 search   5.2 p90   9.6  clipped hi 1.4%
+pctmix_mlp64_x1_1.0_2000 search   5.1 p90   9.3  clipped hi 1.4%
+rich_mlp32_x1_1.0_2000 search   5.0 p90   9.3  clipped hi 1.5%

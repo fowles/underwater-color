@@ -6,65 +6,113 @@ it joins the library, its code moves to underwater_color/correct.py and this
 module draws from there, as the other figure modules do."""
 from __future__ import annotations
 
+import json
+import math
+
 import numpy as np
 
 import network
 from common import (
-    CHANNELS, EXAMPLES, INK, MUTED, as_uint8, channel_panel, dot, labels, line,
-    measured, shown, spread, svg, text,
+    AXIS, CHANNELS, EXAMPLES, GRID, HERE, INK, MUTED, as_uint8, channel_panel, dot, labels, line,
+    measured, path, shown, spread, svg, text,
 )
 from underwater_color import correct
 
-STATS_PCT = (correct.HUE_SHIFT_LOW_PCT, 50.0, correct.HUE_SHIFT_HIGH_PCT)
-# Rows: black point R, G, B, then white point R, G, B. Columns: a constant, then
-# the original frame's R, G, B at each STATS_PCT, then its R, G, B means.
-WEIGHTS = np.array([
-    [-0.0134, 0.6426, 0.1299, -0.0162, 0.0197, -0.0531, 0.0366,
-     -0.0006, 0.0118, 0.0462, -0.0778, -0.0793, 0.0354],
-    [0.0384, 0.0674, 0.3359, 0.1763, 0.0161, -0.1405, 0.0427,
-     0.0215, 0.0198, 0.0332, 0.0172, -0.1858, -0.0173],
-    [-0.0039, -0.0113, 0.2218, 0.4085, -0.0892, -0.1077, -0.0432,
-     0.0847, 0.0103, 0.0202, 0.0388, -0.0981, -0.0651],
-    [0.8498, 0.1364, -0.1416, 0.0057, -0.4313, -0.2238, -0.0132,
-     0.5798, 0.1615, 0.0699, -0.3091, -0.1878, 0.0153],
-    [0.9763, 0.2086, 0.0749, -0.0189, -0.0237, -0.1510, -0.0681,
-     0.0968, 0.1846, 0.0701, -0.0606, -0.1834, -0.1054],
-    [0.9579, -0.1427, 0.0094, 0.1029, -0.0598, -0.0553, -0.1189,
-     0.0945, 0.1137, 0.1019, 0.0473, -0.0538, -0.1402],
-])
-# 10th, 50th and 90th percentile of each level over the 546 photos of
-# docs/experiments/06-dicam-matrix-fit.md.
-FITTED = {"black": ((3.2, 9.0, 19.5), (-0.8, 10.8, 28.9), (-12.0, 3.6, 25.8)),
-          "white": ((226.0, 277.6, 322.1), (237.0, 260.5, 280.7), (244.9, 266.3, 283.8))}
+# The fitted numbers: the red mix by mean red, and the network that picks the
+# levels. docs/experiments/06-dicam-matrix-fit.md says how they were fitted.
+FIT = {k: np.array(v) for k, v in
+       json.loads((HERE / "hue_shift_adaptive.json").read_text(encoding="utf-8")).items()}
+STATS_PCT = (0.4, 5, 25, 50, 75, 95, 99.9)
+KNEE = 225.0  # output above this rolls off toward 255 instead of clipping
+# 10th, 50th and 90th percentile of each level over the experiment's 1,940 photos.
+FITTED = {"black": ((-1.2, 7.2, 24.0), (-0.7, 7.3, 32.2), (-11.6, 0.8, 36.5)),
+          "white": ((219.7, 283.9, 335.2), (231.9, 262.4, 296.3), (241.3, 261.8, 301.7))}
 
 
-def levels(pcts: np.ndarray, means: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def red_row(mean_red: float) -> np.ndarray:
+    """(a, b, c) of R' = a*R + b*G + c*B; they sum to 1, so gray stays gray."""
+    row = np.array([1.0, *(np.interp(mean_red, correct.HUE_SHIFT_MEAN_RED, FIT["mix"][:, k])
+                           for k in (0, 1))])
+    return row / row.sum()
+
+
+def levels(pcts: np.ndarray, red_pcts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(black points, white points) per channel, in 8-bit levels, from the
-    original frame's STATS_PCT percentiles (3 x RGB) and channel means."""
-    out = WEIGHTS @ np.concatenate([[1.0], np.ravel(pcts) / 255, np.ravel(means) / 255])
-    return out[:3] * 255, out[3:] * 255
+    original's STATS_PCT percentiles (7 x RGB) and the rebuilt red's (7)."""
+    stats = np.concatenate([np.ravel(pcts), red_pcts]) / 255
+    x = np.clip((stats - FIT["mean"]) / FIT["std"], -4, 4)
+    h = FIT["w1"] @ x + FIT["b1"]
+    h *= [0.5 * (1 + math.erf(v / math.sqrt(2))) for v in h]  # GELU
+    out = (FIT["w2"] @ h + FIT["b2"]) * 255
+    return out[:3], out[3:]
+
+
+def roll_off(v: np.ndarray) -> np.ndarray:
+    room = 255 - KNEE
+    return np.where(v > KNEE, 255 - room * np.exp(-np.maximum(v - KNEE, 0) / room), v)
+
+
+def rebuilt(arr: np.ndarray) -> np.ndarray:
+    return correct._mix_red(arr, tuple(red_row(float(arr[..., 0].mean()))))
 
 
 def enhance(arr: np.ndarray) -> np.ndarray:
     """uint8 HxWx3 in and out."""
-    flat = arr.reshape(-1, 3)
-    black, white = levels(np.percentile(flat, STATS_PCT, axis=0), flat.mean(axis=0))
-    row, los, his = correct.hue_shift_params(arr)
-    return as_uint8(black + (correct._mix_red(arr, row) - los) * (white - black) / (his - los))
+    mixed = rebuilt(arr)
+    black, white = levels(np.percentile(arr.reshape(-1, 3), STATS_PCT, axis=0),
+                          np.percentile(mixed[..., 0], STATS_PCT))
+    los, his = correct._percentile_bounds(mixed, STATS_PCT[0], STATS_PCT[-1])
+    return as_uint8(roll_off(black + (mixed - los) * (white - black) / (his - los)))
 
 
-def percentile(counts: list[int], pct: float) -> float:
-    """np.percentile of the pixels whose 256 level counts these are."""
-    total = np.cumsum(counts)
-    at = pct / 100 * (total[-1] - 1)
-    below, above = np.searchsorted(total, [np.floor(at), np.ceil(at)], side="right")
-    return float(below + (at - np.floor(at)) * (above - below))
+def measure(arr: np.ndarray) -> dict:
+    """What the graphs need beyond hue-shift's measurements: this method's own
+    rebuilt red, and the levels it picks."""
+    mixed = rebuilt(arr)
+    red = np.percentile(mixed[..., 0], STATS_PCT)
+    black, white = levels(np.percentile(arr.reshape(-1, 3), STATS_PCT, axis=0), red)
+    return {"red": np.bincount(as_uint8(mixed[..., 0]).ravel(), minlength=256).tolist(),
+            "red_span": [float(red[0]), float(red[-1])],
+            "black": black.tolist(), "white": white.tolist()}
 
 
 def photo_levels(photo: dict) -> tuple[np.ndarray, np.ndarray]:
-    counts = [photo["stages"]["original"][c]["counts"] for c, _ in CHANNELS]
-    return levels(np.array([[percentile(c, p) for c in counts] for p in STATS_PCT]),
-                  np.array([np.average(np.arange(256), weights=c) for c in counts]))
+    return np.array(photo["adaptive"]["black"]), np.array(photo["adaptive"]["white"])
+
+
+def mix_chart() -> str:
+    """The new red mix against hue-shift's, over mean red."""
+    left, right, top, bottom = 90.0, 790.0, 84.0, 330.0
+
+    def px(m: float) -> float:
+        return left + m / 160 * (right - left)
+
+    def py(v: float) -> float:
+        return bottom - (v + 0.75) / 2.25 * (bottom - top)
+
+    out = [text(30, 30, "How much of each channel goes into the new red", size=16, fill=INK,
+                weight=600),
+           text(30, 50, "R′ = a·R + b·G + c·B. Solid: hue-shift-adaptive. Dashed: hue-shift.")]
+    for v in (-0.5, 0.0, 0.5, 1.0, 1.5):
+        out += [line(left, py(v), right, py(v), AXIS if v == 0 else GRID),
+                text(left - 8, py(v) + 4, f"{v:.1f}".replace("-", "−"), anchor="end")]
+    out += [text(px(m), bottom + 20, str(m), anchor="middle") for m in range(0, 161, 20)]
+    out.append(text((left + right) / 2, bottom + 40, "mean red of the frame (0–255)",
+                    anchor="middle"))
+    new = [red_row(m) for m in range(161)]
+    old = [correct._hue_shift_row(correct._hue_shift_angle(m)) for m in range(161)]
+    for k, (name, (_, color)) in enumerate(zip(
+            ("a (from red)", "b (from green)", "c (from blue)"), CHANNELS)):
+        out.append(path([(px(m), py(r[k])) for m, r in enumerate(old)], color).replace(
+            "/>", ' stroke-dasharray="3 6" stroke-opacity="0.7"/>'))
+        out += [path([(px(m), py(r[k])) for m, r in enumerate(new)], color)]
+    ends = sorted(range(3), key=lambda k: -new[-1][k])
+    y = -1e9
+    for k in ends:  # the solid lines' names, kept apart where they converge
+        y = max(py(new[-1][k]) + 4, y + 18)
+        out.append(text(right + 12, y, ("a (from red)", "b (from green)", "c (from blue)")[k],
+                        fill=CHANNELS[k][1], weight=600))
+    return svg(385, "The red mix against mean red, for both methods", out)
 
 
 def signed(v: float) -> str:
@@ -73,14 +121,14 @@ def signed(v: float) -> str:
 
 def level_chart() -> str:
     """Where the black and white points land, against hue-shift's 0 and 255."""
-    top, row = 112.0, 74.0
+    top, row = 112.0, 88.0
     out = [text(30, 30, "Where each channel’s black and white points land", size=16,
                 fill=INK, weight=600),
-           text(30, 50, "Pale bars: the middle 80% of the 546 photos it was fitted to, "
+           text(30, 50, "Pale bars: the middle 80% of the 1,940 photos in the experiment, "
                 "with a tick at the median. Dots: the three example photos.")]
     bottom = top + 3 * row - 10
     for title, key, left, lo, hi, fixed, step in (
-            ("Black point", "black", 70.0, -30, 40, 0, 10),
+            ("Black point", "black", 70.0, -20, 60, 0, 20),
             ("White point", "white", 540.0, 220, 340, 255, 20)):
         def px(v: float) -> float:
             return left + (v - lo) / (hi - lo) * 380
@@ -98,12 +146,12 @@ def level_chart() -> str:
                     f'<rect x="{px(p10):.1f}" y="{y - 8:.1f}" width="{px(p90) - px(p10):.1f}" '
                     f'height="16" rx="3" fill="{color}" fill-opacity="0.2"/>',
                     line(px(mid), y - 8, px(mid), y + 8, color, 2)]
-            last = [-1e9, -1e9]  # right edge of the last label on each line
+            last = [-1e9] * 3  # right edge of the last label on each line
             points = sorted((float(photo_levels(measured()[n])[key == "white"][k]), shown(n))
                             for n, _ in EXAMPLES)
             for v, name in points:
                 half = len(name) * 3.4
-                n = 0 if px(v) - half > last[0] else 1
+                n = next((i for i in (0, 1) if px(v) - half > last[i]), 2)
                 last[n] = px(v) + half + 6
                 out += [dot(px(v), y, color, 6),
                         # a white halo, so the dashed line does not cross the name
@@ -113,38 +161,49 @@ def level_chart() -> str:
     return svg(int(bottom + 40), "Black and white points per channel", out)
 
 
+def carried(counts: list[int], lo: float, hi: float, black: float, white: float) -> np.ndarray:
+    """common.spread, for a stretch to [black, white] with the roll-off."""
+    edges = roll_off(black + (np.arange(257) - 0.5 - lo) * (white - black) / (hi - lo))
+    total = np.concatenate([[0], np.cumsum(counts)])
+    at = np.interp(np.linspace(-0.5, 255.5, 65), edges, total)
+    at[0], at[-1] = 0, total[-1]
+    return np.diff(at)
+
+
 def histograms(heading: str, photo: dict) -> str:
-    """The rebuilt frame, then hue-shift's stretch of it beside this one's."""
+    """This method's rebuilt frame and its result, with hue-shift's between."""
     black, white = photo_levels(photo)
-    rebuilt, plain, adaptive = {}, {}, {}
+    stages, own = photo["stages"]["red rebuilt"], photo["adaptive"]
+    first, plain, adaptive = {}, {}, {}
     for k, (name, _) in enumerate(CHANNELS):
-        counts, (lo, hi) = (photo["stages"]["red rebuilt"][name][f] for f in ("counts", "span"))
-        rebuilt[name] = (np.reshape(counts, (64, 4)).sum(axis=1), lo, hi)
+        counts, (lo, hi) = stages[name]["counts"], stages[name]["span"]
         plain[name] = (spread(counts, lo, hi), 0, 255)
-        scale = (hi - lo) / (white[k] - black[k])
-        zero = lo - black[k] * scale  # the input level this stretch sends to 0
-        adaptive[name] = (spread(counts, zero, zero + 255 * scale),
-                          max(black[k], 0), min(white[k], 255))
+        if name == "R":
+            counts, (lo, hi) = own["red"], own["red_span"]
+        first[name] = (np.reshape(counts, (64, 4)).sum(axis=1), lo, hi)
+        adaptive[name] = (carried(counts, lo, hi, black[k], white[k]),
+                          max(black[k], 0), float(roll_off(white[k])))
     out = [text(18, 32, f"{heading}: levels for this photo", size=16, fill=INK, weight=600)]
     for k, (name, color) in enumerate(CHANNELS):
         x = 24 + k * 200
         out += [dot(x, 57, color), text(x + 14, 62, f"{name}: {signed(black[k])} to "
                                         f"{signed(white[k])}", size=15, fill=INK)]
     top = 128.0
-    for n, (title, channels) in enumerate((("1. Red rebuilt", rebuilt),
-                                           ("hue-shift’s stretch", plain),
-                                           ("4. Adaptive stretch", adaptive))):
+    for n, (title, channels) in enumerate((("1. Red rebuilt", first),
+                                           ("5. Result", adaptive),
+                                           ("hue-shift’s result", plain))):
         out += channel_panel(n * 332.0, top, 296.0, title, channels)
     width, height = photo["size"]
     out += [text(18, top + 254, "Bars: each channel from its 0.4th to its 99.9th percentile. "
                  f"Curves are each scaled to their own peak. Measured at {width} × {height}."),
-            text(18, top + 272, "A spike at either end is pixels clipped to 0 or 255. "
-                 "Stretched curves draw each 8-bit level across the width it was stretched to.")]
-    return svg(413, f"{heading}: channel histograms under both stretches", out)
+            text(18, top + 272, "Stretched curves draw each 8-bit level across the width it was "
+                 "stretched to; the photo itself has gaps between levels.")]
+    return svg(413, f"{heading}: channel histograms of both methods", out)
 
 
 def graphs() -> dict[str, str]:
-    return {"hue-shift-adaptive-levels": level_chart(),
+    return {"hue-shift-adaptive-mix": mix_chart(),
+            "hue-shift-adaptive-levels": level_chart(),
             "hue-shift-adaptive-labels": labels(["hue-shift", "hue-shift-adaptive",
                                                  "DICAM (the target)"]),
             **{f"hue-shift-adaptive-{name}-steps": histograms(heading, measured()[name])

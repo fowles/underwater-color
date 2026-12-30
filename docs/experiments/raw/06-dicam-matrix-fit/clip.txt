@@ -1,0 +1,8 @@
+as fitted              RMSE 5.16 p90 9.7 | clipped mean 1.51%, photos with >2% clipped 26.8%
+roll-off above 215     RMSE 5.03 p90 9.6 | clipped mean 0.00%, photos with >2% clipped 0.0%
+roll-off above 225     RMSE 5.00 p90 9.6 | clipped mean 0.01%, photos with >2% clipped 0.0%
+roll-off above 235     RMSE 4.99 p90 9.7 | clipped mean 0.11%, photos with >2% clipped 1.5%
+roll-off above 245     RMSE 5.10 p90 9.7 | clipped mean 0.53%, photos with >2% clipped 6.3%
+white capped at 255    RMSE 10.45 p90 20.9 | clipped mean 0.17%, photos with >2% clipped 0.7%
+white capped at 262    RMSE 8.70 p90 18.6 | clipped mean 0.54%, photos with >2% clipped 5.2%
+white capped at 270    RMSE 7.61 p90 16.4 | clipped mean 0.78%, photos with >2% clipped 9.0%

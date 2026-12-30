@@ -20,7 +20,7 @@ page says where that applies.
 | [03](03-hue-shift-fit.md) | fitting a closed form to app-corrected pairs | `hue-shift` and its constants | raw |
 | [04](04-scorer-and-removal.md) | scorers against round-1 labels | removing `gray-world` / `white-patch` | raw + data |
 | [05](05-label-round-2.md) | round-2 labels | the fixed menu, `DEFAULT_VARIANTS` | **reproducible** |
-| [06](06-dicam-matrix-fit.md) | fitting `hue-shift` to raw DICAM | nothing yet: the matrix stays, adaptive levels are a candidate | raw |
+| [06](06-dicam-matrix-fit.md) | fitting `hue-shift` to raw DICAM | nothing yet: `hue-shift-adaptive` is a candidate for labeling | raw |
 
 **Evidence tiers.** *Reproducible:* recomputed from committed data by a
 committed script, and checked by the test suite. *Raw:* the original tool

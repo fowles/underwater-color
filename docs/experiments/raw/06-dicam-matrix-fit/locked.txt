@@ -1,0 +1,12 @@
+LOCKED n=399 dives=14  median (p90); by mean red
+                        0-256: n=399     0-10: n=102     10-30: n=64    30-60: n=106    60-100: n=99   100-256: n=28
+hue-shift               15.5 (32.3)    16.9 (37.2)    14.0 (34.4)    14.1 (26.1)    17.2 (36.7)    10.7 (31.4)
+adaptive round 1         8.8 (17.4)    10.8 (21.9)     9.4 (19.1)     7.6 (12.0)     8.8 (14.0)     9.1 (19.0)
+adaptive round 2         5.3 ( 9.4)     6.5 (13.0)     5.3 ( 8.3)     4.8 ( 7.0)     5.3 ( 8.0)     6.0 ( 9.4)
+ideal levels             3.4 ( 5.3)     2.8 ( 3.7)     3.5 ( 4.4)     3.3 ( 5.4)     4.1 ( 6.3)     3.5 ( 4.8)
+beats hue-shift 96% beats round 1 93% clipped at 255: round 2, DICAM, hue-shift [0.0146 0.0001 0.0042]
+change in median vs hue-shift [-12.5  -8.5]
+change in median vs round 1 [-4.2 -3. ]
+trunkfish fold 2 | hue-shift, r1, r2, ideal [15.1  7.8  3.7  2.8] | levels [  7.  -0. -10.] [222. 234. 251.] | clipped r2 / DICAM / hs [0.    0.    0.014] in data True
+filefish fold 1 | hue-shift, r1, r2, ideal [ 7.8 12.   6.7  2.6] | levels [11.  8. -5.] [271. 262. 261.] | clipped r2 / DICAM / hs [0.068 0.    0.001] in data False
+eagle-ray fold 1 | hue-shift, r1, r2, ideal [46.7 33.2 10.7  2.3] | levels [42. 49. 46.] [302. 284. 254.] | clipped r2 / DICAM / hs [0.002 0.    0.001] in data False

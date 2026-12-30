@@ -59,6 +59,7 @@ def from_original(name: str, path: str) -> dict:
             common.strip(frames).save(common.HERE / f"{stem}.jpg", quality=88)
     return {"size": [arr.shape[1], arr.shape[0]], "digest": digest(name),
             **hue_shift.measure(arr), **classical.measure(arr),
+            "adaptive": hue_shift_adaptive.measure(arr),
             "clarity": clarity.measure(arr), "fusion": fusion.measure(arr),
             "network": network.measure(arr)}
 
