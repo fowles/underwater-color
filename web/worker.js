@@ -12,7 +12,7 @@
 //                             {type: "error", id?, name?, text}
 //                             {type: "done", id}
 
-import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs";
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 
 // Must cover every module-level third-party import of correct.py:
 // tests/test_repo_contracts.py checks it.
@@ -25,7 +25,7 @@ const SOURCES = {
 };
 
 // The wasm-only build: the page needs no WebGPU, and wasm is what was sized.
-const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.wasm.min.mjs";
+const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs";
 
 let glue = null;
 let latestId = 0;
