@@ -24,9 +24,6 @@ dependencies = [
 ]
 
 [project.urls]
-# This repo has NO GitHub remote yet — it is a local jj repo, and the URL
-# below is the intended home, not an existing page. Confirm (or create) it
-# before the first upload to PyPI; a dead Homepage link ships otherwise.
 Homepage = "https://github.com/fowles/underwater-color"
 Source = "https://github.com/fowles/underwater-color"
 
